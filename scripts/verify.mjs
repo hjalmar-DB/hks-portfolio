@@ -242,8 +242,15 @@ check(live.response.status === 200, "home did not return 200");
 check(live.response.headers.get("x-content-type-options") === "nosniff", "nosniff header missing");
 check(live.response.headers.get("referrer-policy") === "strict-origin-when-cross-origin", "referrer policy missing");
 check(live.response.headers.get("x-frame-options") === "DENY", "frame options missing");
-check(live.response.headers.get("content-security-policy") === "frame-ancestors 'none'", "frame-ancestors missing");
-check(live.response.headers.get("strict-transport-security") === "max-age=31536000", "hsts missing");
+check(
+  live.response.headers.get("content-security-policy") ===
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+  "content security policy missing",
+);
+check(
+  live.response.headers.get("strict-transport-security") === "max-age=63072000; includeSubDomains",
+  "hsts missing",
+);
 check((live.response.headers.get("permissions-policy") || "").includes("camera=()"), "permissions policy missing");
 
 const missing = await get("/ekki-til-sida");
