@@ -12,7 +12,7 @@ const out = path.join(root, "public");
 const SKIP_DIRS = new Set([".git", ".github", "node_modules", "scripts", "content", "public"]);
 const SKIP_FILES = new Set(["package.json", "package-lock.json", "render.yaml", ".gitignore"]);
 const ALLOW_EXT = new Set([
-  ".html", ".css", ".js", ".webp", ".png", ".jpg", ".jpeg", ".svg", ".ico", ".gif", ".avif",
+  ".html", ".css", ".js", ".webp", ".png", ".jpg", ".jpeg", ".svg", ".ico", ".gif", ".avif", ".mp4", ".webm",
   ".woff", ".woff2", ".xml", ".txt", ".webmanifest",
 ]);
 

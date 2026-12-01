@@ -1,0 +1,24 @@
+.shot-phone {
+  margin: 0;
+}
+.shot-phone .shot-video {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 390 / 844;
+  object-fit: cover;
+  background: #16163a;
+}
+.shot-phone .shot-fallback {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shot-phone .shot-video {
+    display: none;
+  }
+  .shot-phone .shot-fallback {
+    display: block;
+  }
+}

@@ -18,6 +18,9 @@ const IMG = {
   hero: { src: "/assets/hero-2BSGACTj.webp", width: 1400, height: 875 },
   services: { src: "/assets/services-3sYGQDQB.webp", width: 1400, height: 875 },
   mobile: { src: "/assets/mobile-LpRGUheS.webp", width: 390, height: 844 },
+  poster: "/assets/kjarnaverk-grid-poster.webp",
+  videoWebm: "/assets/kjarnaverk-grid.webm",
+  videoMp4: "/assets/kjarnaverk-grid.mp4",
 };
 
 const P = {
@@ -134,8 +137,17 @@ function patchBundle(js) {
     "case data",
   );
 
-  const shots = `${ID}:{logo:${t(IMG.logo)},shots:[{src:${t(IMG.hero.src)},label:\`Home\`,device:\`desktop\`,width:${IMG.hero.width},height:${IMG.hero.height}},{src:${t(IMG.services.src)},label:\`Services\`,device:\`desktop\`,width:${IMG.services.width},height:${IMG.services.height}},{src:${t(IMG.mobile.src)},label:\`Home\`,device:\`mobile\`,width:${IMG.mobile.width},height:${IMG.mobile.height}}]}`;
-  js = mustReplace(js, "]},jarnverk:{logo:`/assets/logo-Cw7Hhn3I.svg`", `]},${shots},jarnverk:{logo:\`/assets/logo-Cw7Hhn3I.svg\``, "screenshots");
+  const shots = `${ID}:{logo:${t(IMG.logo)},shots:[{src:${t(IMG.hero.src)},label:\`Home\`,device:\`desktop\`,width:${IMG.hero.width},height:${IMG.hero.height}},{src:${t(IMG.services.src)},label:\`Services\`,device:\`desktop\`,width:${IMG.services.width},height:${IMG.services.height}},{src:${t(IMG.mobile.src)},label:\`Home\`,device:\`mobile\`,width:${IMG.mobile.width},height:${IMG.mobile.height},video:${t(IMG.videoMp4)},videoWebm:${t(IMG.videoWebm)},poster:${t(IMG.poster)},caption:\`Forsíða · Hnitanet til viðmiðunar\`}]}`;
+  js = mustReplace(js, "]},jarnverk:{logo:`/assets/logo-Cw7Hhn3I.svg`", `]},${shots},jarnverk:{logo:\`/assets/logo-Cw7Hhn3I.svg\``, "screenshots", "kjarnaverk:{logo:");
+
+  const mobileShotFrom = `{src:${t(IMG.mobile.src)},label:\`Home\`,device:\`mobile\`,width:${IMG.mobile.width},height:${IMG.mobile.height}}`;
+  const mobileShotTo = `{src:${t(IMG.mobile.src)},label:\`Home\`,device:\`mobile\`,width:${IMG.mobile.width},height:${IMG.mobile.height},video:${t(IMG.videoMp4)},videoWebm:${t(IMG.videoWebm)},poster:${t(IMG.poster)},caption:\`Forsíða · Hnitanet til viðmiðunar\`}`;
+  js = mustReplace(js, mobileShotFrom, mobileShotTo, "kjarnaverk mobile video shot");
+
+  const phoneRenderFrom = "o.map(e=>(0,A.jsxs)(`figure`,{children:[(0,A.jsx)(`img`,{src:e.src,width:e.width,height:e.height,loading:`lazy`,decoding:`async`,alt:`${t.name}, ${pr[e.label]??e.label}, farsími`}),(0,A.jsx)(`figcaption`,{className:`meta`,children:pr[e.label]??e.label})]},`${e.label}-phone`))";
+  const phoneRenderTo = 'o.map(e=>e.video?(0,A.jsxs)(`figure`,{className:`shot-phone`,children:[(0,A.jsxs)(`video`,{className:`shot-video`,width:e.width,height:e.height,autoPlay:!0,muted:!0,loop:!0,playsInline:!0,preload:`metadata`,poster:e.poster,"data-shot-video":"",children:[(0,A.jsx)(`source`,{src:e.videoWebm,type:`video/webm`}),(0,A.jsx)(`source`,{src:e.video,type:`video/mp4`})]}),(0,A.jsx)(`img`,{className:`shot-fallback`,src:e.src,width:e.width,height:e.height,loading:`lazy`,decoding:`async`,alt:`${t.name}, ${pr[e.label]??e.label}, farsími`}),(0,A.jsx)(`figcaption`,{className:`meta`,children:e.caption??pr[e.label]??e.label})]},`${e.label}-phone`):(0,A.jsxs)(`figure`,{children:[(0,A.jsx)(`img`,{src:e.src,width:e.width,height:e.height,loading:`lazy`,decoding:`async`,alt:`${t.name}, ${pr[e.label]??e.label}, farsími`}),(0,A.jsx)(`figcaption`,{className:`meta`,children:pr[e.label]??e.label})]},`${e.label}-phone`))';
+  js = mustReplace(js, phoneRenderFrom, phoneRenderTo, "phone video renderer");
+
 
   const dr = P.integrations.map((i) => `${JSON.stringify(i.key)}:{title:${t(i.title)},description:${t(i.description)}}`).join(",");
   js = mustReplace(js, '"Service pages":{title:`Þjónustusíður`', `${dr},"Service pages":{title:\`Þjónustusíður\``, "integration text");
@@ -247,9 +259,13 @@ function writeProjectPage() {
   const fig = (s, label, name, loc) =>
     `<figure><img width="${s.width}" height="${s.height}" loading="lazy" decoding="async" alt="${P.name}, ${label}, ${loc}" src="${s.src}"><figcaption class="meta">${label}</figcaption></figure>`;
   const swatches = P.colors.map((c) => `<li><span class="swatch" style="background: ${hexRgb(c)};"></span><span class="meta">${c}</span></li>`).join("");
-  const main = `<main id="efni" tabindex="-1"><article class="project-page"><nav class="crumbs" aria-label="Brauðmolaslóð"><ol><li><a href="/" data-discover="true">Forsíða</a></li><li><a href="/#verkefni" data-discover="true">Verkefni</a></li><li><span aria-current="page">${P.name}</span></li></ol></nav><img class="project-cover" width="${IMG.hero.width}" height="${IMG.hero.height}" alt="${P.name}, forsíða á tölvuskjá" decoding="async" src="${IMG.hero.src}"><p class="meta">${esc(P.category)}</p><h1>${P.name}</h1><section><h2>Þörfin</h2><p>${esc(P.need)}</p></section><section><h2>Hvað við gerðum</h2><p>${esc(P.did)}</p></section><section><h2>Hvað síðan gerir núna</h2><p>${esc(P.now)}</p><ul class="feature-list">${feature}</ul></section><section><h2>Tölva</h2><div class="shot-grid">${fig(IMG.hero, "Forsíða", P.name, "tölva")}${fig(IMG.services, "Þjónusta", P.name, "tölva")}</div></section><section><h2>Farsími</h2><div class="shot-grid phones">${fig(IMG.mobile, "Forsíða", P.name, "farsími")}</div></section><section><h2>Litir og letur</h2><ul class="swatches">${swatches}</ul><p>Letur: ${P.fonts.join(", ")}</p></section><section><h2>Tækni</h2><ul><li>HTML, CSS og JavaScript</li><li>Cloudflare</li></ul></section><p><a class="button solid" href="${P.url}" target="_blank" rel="noopener noreferrer">Heimsækja vefsíðuna <span aria-hidden="true">↗</span><span class="sr-only"> (opnast í nýjum flipa)</span></a></p></article></main>`;
+  const phoneFig = `<figure class="shot-phone"><video class="shot-video" width="390" height="844" autoplay="" loop="" playsinline="" preload="metadata" poster="${IMG.poster}" data-shot-video=""><source src="${IMG.videoWebm}" type="video/webm"><source src="${IMG.videoMp4}" type="video/mp4"></video><img class="shot-fallback" width="${IMG.mobile.width}" height="${IMG.mobile.height}" loading="lazy" decoding="async" alt="Kjarnaverk, Forsíða, farsími" src="${IMG.mobile.src}"><figcaption class="meta">Forsíða · Hnitanet til viðmiðunar</figcaption></figure>`;
+  const main = `<main id="efni" tabindex="-1"><article class="project-page"><nav class="crumbs" aria-label="Brauðmolaslóð"><ol><li><a href="/" data-discover="true">Forsíða</a></li><li><a href="/#verkefni" data-discover="true">Verkefni</a></li><li><span aria-current="page">${P.name}</span></li></ol></nav><img class="project-cover" width="${IMG.hero.width}" height="${IMG.hero.height}" alt="${P.name}, forsíða á tölvuskjá" decoding="async" src="${IMG.hero.src}"><p class="meta">${esc(P.category)}</p><h1>${P.name}</h1><section><h2>Þörfin</h2><p>${esc(P.need)}</p></section><section><h2>Hvað við gerðum</h2><p>${esc(P.did)}</p></section><section><h2>Hvað síðan gerir núna</h2><p>${esc(P.now)}</p><ul class="feature-list">${feature}</ul></section><section><h2>Tölva</h2><div class="shot-grid">${fig(IMG.hero, "Forsíða", P.name, "tölva")}${fig(IMG.services, "Þjónusta", P.name, "tölva")}</div></section><section><h2>Farsími</h2><div class="shot-grid phones">${phoneFig}</div></section><section><h2>Litir og letur</h2><ul class="swatches">${swatches}</ul><p>Letur: ${P.fonts.join(", ")}</p></section><section><h2>Tækni</h2><ul><li>HTML, CSS og JavaScript</li><li>Cloudflare</li></ul></section><p><a class="button solid" href="${P.url}" target="_blank" rel="noopener noreferrer">Heimsækja vefsíðuna<span class="sr-only"> (opnast í nýjum flipa)</span></a></p></article></main>`;
   if (!/<main id="efni" tabindex="-1">[\s\S]*?<\/main>/.test(html)) throw new Error("Fann ekki main");
   html = html.replace(/<main id="efni" tabindex="-1">[\s\S]*?<\/main>/, () => main);
+  if (!html.includes("/assets/shot-video.css")) {
+    html = html.replace("</head>", "    <link rel=\"stylesheet\" href=\"/assets/shot-video.css\">\n    <script src=\"/assets/shot-video.js\" defer></script>\n</head>");
+  }
   write(path.join(root, "verkefni", ID, "index.html"), html);
 }
 
