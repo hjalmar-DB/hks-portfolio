@@ -25,7 +25,7 @@ const PROJECTS = [
     name: "Draumabílar",
     category: "Vefþróun · Bílasala",
     summary:
-      "Vefsíða fyrir Draumabíla, bílasölu og innflytjanda á Fosshálsi 1. Leit, innflutningur, fjármögnun og aðgangur fyrir viðskiptavini.",
+      "Vefsíða fyrir bílasölu. Leit, innflutningur, fjármögnun og aðgangur fyrir viðskiptavini.",
     src: "/assets/hero-Draum27a.webp",
     width: 1400,
     height: 875,

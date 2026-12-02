@@ -30,16 +30,16 @@ const P = {
   url: "https://draumabilar.is",
   category: "Vefþróun · Bílasala",
   summary:
-    "Vefsíða fyrir Draumabíla, bílasölu og innflytjanda á Fosshálsi 1. Leit, innflutningur, fjármögnun og aðgangur fyrir viðskiptavini.",
+    "Vefsíða fyrir bílasölu. Leit, innflutningur, fjármögnun og aðgangur fyrir viðskiptavini.",
   intro:
-    "Vefsíða fyrir Draumabíla, bílasölu og innflytjanda á Fosshálsi 1, 110 Reykjavík. Á síðunni eru bílar til sölu, bílar til innflutnings og síður um þjónustuna.",
+    "Vefsíða fyrir bílasölu. Á síðunni eru bílar til sölu, bílar til innflutnings og síður um þjónustuna.",
   goal: "Bílarnir, innflutningurinn og þjónustan á einum stað.",
   builtLead: "Þetta er á síðunni. Við höfum engar sölutölur.",
-  need: "Draumabílar er bílasala og innflytjandi á Fosshálsi 1, 110 Reykjavík. Þau selja bíla á staðnum og flytja inn bíla eftir pöntun.",
+  need: "Draumabílar er bílasala á Fosshálsi 1, 110 Reykjavík. Þau selja bíla á staðnum.",
   did: "Á draumabilar.is eru listar yfir bíla til sölu, bíla á staðnum og bíla til innflutnings, leit og síur, fjármögnunarreiknir, eyðublað til að selja eða skipta, og síður um innflutning, afhendingar og fyrirtækið.",
   now: "Hægt er að leita og sía, reikna mánaðargreiðslu, vista bíla og bera þá saman, senda fyrirspurn og stofna aðgang til að fylgjast með bíl í sölu eða innflutningi. Bílar á leiðinni eru á eigin lista. Kort á forsíðu vísar á lóðina. Engar sölutölur eru skráðar hér.",
   enDescription:
-    "Car dealer and importer at Fossháls 1, 110 Reykjavík. Sells cars on the lot and imports cars to order.",
+    "Car dealer at Fossháls 1, 110 Reykjavík. Sells cars on the lot.",
   colors: ["#0C3C5C", "#5DB6D0", "#f4f7fa", "#22272b"],
   fonts: ["Montserrat"],
   stack: [
@@ -137,17 +137,17 @@ const P = {
 
 const COPY = {
   vefFrom:
-    "Tvö verkefni eru opin hér: Draumabílar og Kjarnaverk. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit að bílum og reikni fyrir afborgun. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Við birtum ekki sölutölur og bætum ekki við nöfnum sem eru ekki sýnd.",
-  vefTo:
     "Tvö verkefni eru opin hér: Draumabílar og Kjarnaverk. Draumabílar er vefsíða fyrir bílasölu og innflytjanda á Fosshálsi 1 í Reykjavík, með leit, innflutningi og fjármögnunarreikni. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Við birtum ekki sölutölur og bætum ekki við nöfnum sem eru ekki sýnd.",
+  vefTo:
+    "Tvö verkefni eru opin hér: Draumabílar og Kjarnaverk. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit, innflutningi og fjármögnunarreikni. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Við birtum ekki sölutölur og bætum ekki við nöfnum sem eru ekki sýnd.",
   rvkFrom:
-    "Verkefnin sem eru sýnd opinberlega eru Draumabílar, bílasala á Fosshálsi 1, 110 Reykjavík, og Kjarnaverk, vefsíða byggingarverktaka. Á síðu Draumabíla er leit að bílum og reiknir fyrir afborgun. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Við bætum ekki við nöfnum sem eru ekki á lofti hér og birtum ekki umsagnir viðskiptavina.",
-  rvkTo:
     "Verkefnin sem eru sýnd opinberlega eru Draumabílar, bílasala og innflytjandi á Fosshálsi 1, 110 Reykjavík, og Kjarnaverk, vefsíða byggingarverktaka. Á síðu Draumabíla er leit að bílum, innflutningur og reiknir fyrir afborgun. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Við bætum ekki við nöfnum sem eru ekki á lofti hér og birtum ekki umsagnir viðskiptavina.",
+  rvkTo:
+    "Verkefnin sem eru sýnd opinberlega eru Draumabílar, bílasala á Fosshálsi 1, 110 Reykjavík, og Kjarnaverk, vefsíða byggingarverktaka. Á síðu Draumabíla er leit að bílum, innflutningur og reiknir fyrir afborgun. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Við bætum ekki við nöfnum sem eru ekki á lofti hér og birtum ekki umsagnir viðskiptavina.",
   llmsFrom:
-    "- [Draumabílar](https://wobo.is/verkefni/draumabilar/): verkefni sem er sýnt opinberlega. Bílasíða, ekki netverslun.",
-  llmsTo:
     "- [Draumabílar](https://wobo.is/verkefni/draumabilar/): verkefni sem er sýnt opinberlega. Bílasala og innflutningur, ekki netverslun.",
+  llmsTo:
+    "- [Draumabílar](https://wobo.is/verkefni/draumabilar/): verkefni sem er sýnt opinberlega. Bílasala, ekki netverslun.",
 };
 
 const read = (f) => fs.readFileSync(f, "utf8");
@@ -176,7 +176,7 @@ function siteObject() {
   const integrations = P.integrations
     .map((i) => `{title:${t(i.key)},category:${t(i.category)},description:${t(i.en)}}`)
     .join(",");
-  return `{id:${t(ID)},name:${t(P.name)},domain:${t(P.domain)},url:${t(P.url)},status:\`live\`,category:\`Cars\`,description:${t(P.enDescription)},place:\`Fossháls 1, 110 Reykjavík\`,keywords:[\`dealer\`,\`importer\`,\`fosshals\`,\`reykjavik\`],palette:[\`#5DB6D0\`,\`#0C3C5C\`,\`#061826\`],colors:[${P.colors.map(t).join(",")}],fonts:[${P.fonts.map(t).join(",")}],motif:\`road\`,stack:[${P.stack.map(t).join(",")}],integrations:[${integrations}]}`;
+  return `{id:${t(ID)},name:${t(P.name)},domain:${t(P.domain)},url:${t(P.url)},status:\`live\`,category:\`Cars\`,description:${t(P.enDescription)},place:\`Fossháls 1, 110 Reykjavík\`,keywords:[\`dealer\`,\`fosshals\`,\`reykjavik\`],palette:[\`#5DB6D0\`,\`#0C3C5C\`,\`#061826\`],colors:[${P.colors.map(t).join(",")}],fonts:[${P.fonts.map(t).join(",")}],motif:\`road\`,stack:[${P.stack.map(t).join(",")}],integrations:[${integrations}]}`;
 }
 
 function crObject() {
