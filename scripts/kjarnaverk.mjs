@@ -60,7 +60,7 @@ const P = {
       en: "A multi-step quote request. Sending opens the visitor's email app with the request filled in.",
       title: "Beiðni um tilboð",
       description:
-        "Eyðublað í sex skrefum, meðal annars tegund verks, umfang, staðsetning og tengiliður. Þegar það er sent opnast tölvupóstforrit notandans með beiðninni. Myndir eru hengdar við þar.",
+        "Eyðublað í sex skrefum þar sem meðal annars er spurt um tegund verks, umfang, staðsetningu og tengilið. Þegar það er sent opnast tölvupóstforrit notandans með beiðninni. Myndir eru svo hengdar við póstinn.",
     },
     {
       key: "Kjarnaverk about",
@@ -104,8 +104,8 @@ function walkHtml(dir = root) {
 }
 
 const COPY = {
-  vefDaemiTitleFrom: "Verkefnið sem er á lofti",
-  vefDaemiTitleTo: "Verkefnin sem eru á lofti",
+  vefDaemiTitleFrom: "Verkefnin sem eru á lofti",
+  vefDaemiTitleTo: "Verkefni sem eru komin í loftið",
   vefDaemiFrom:
     "Eina verkefnið sem er opið hér er Draumabílar. Það er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit að bílum og reikni fyrir afborgun. Við birtum ekki sölutölur og bætum ekki við nöfnum sem eru ekki sýnd.",
   vefDaemiTo:
@@ -156,7 +156,7 @@ function patchBundle(js) {
   js = mustReplace(js, `id:\`daemi\`,title:\`${COPY.vefDaemiTitleFrom}\``, `id:\`daemi\`,title:\`${COPY.vefDaemiTitleTo}\``, "vefsidugerd title");
   js = mustReplace(js, COPY.vefDaemiFrom, COPY.vefDaemiTo, "vefsidugerd paragraph", "með leit, innflutningi og fjármögnunarreikni");
   js = mustReplace(js, `id:\`verk\`,title:\`${COPY.rvkTitleFrom}\``, `id:\`verk\`,title:\`${COPY.rvkTitleTo}\``, "reykjavik title");
-  js = mustReplace(js, COPY.rvkFrom, COPY.rvkTo, "reykjavik paragraph", "leit að bílum, innflutningur og reiknir fyrir afborgun");
+  js = mustReplace(js, COPY.rvkFrom, COPY.rvkTo, "reykjavik paragraph", "Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð");
 
   // Related links on those two pages.
   js = mustReplace(
@@ -217,7 +217,7 @@ function patchPages() {
   const rvk = path.join(root, "vefsidugerd-reykjavik", "index.html");
   let r = read(rvk);
   r = mustReplace(r, `<h2 id="verk">${COPY.rvkTitleFrom}</h2>`, `<h2 id="verk">${COPY.rvkTitleTo}</h2>`, "rvk html title");
-  r = mustReplace(r, COPY.rvkFrom, COPY.rvkTo, "rvk html text", "leit að bílum, innflutningur og reiknir fyrir afborgun");
+  r = mustReplace(r, COPY.rvkFrom, COPY.rvkTo, "rvk html text", "Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð");
   r = mustReplace(r, relatedFrom, relatedTo, "rvk html related");
   write(rvk, r);
 }
@@ -261,7 +261,7 @@ function writeProjectPage() {
     `<figure><img width="${s.width}" height="${s.height}" loading="lazy" decoding="async" alt="${P.name}, ${label}, ${loc}" src="${s.src}"><figcaption class="meta">${label}</figcaption></figure>`;
   const swatches = P.colors.map((c) => `<li><span class="swatch" style="background: ${hexRgb(c)};"></span><span class="meta">${c}</span></li>`).join("");
   const phoneFig = `<figure class="shot-phone"><video class="shot-video" width="390" height="844" autoplay="" loop="" playsinline="" preload="metadata" poster="${IMG.poster}" data-shot-video=""><source src="${IMG.videoWebm}" type="video/webm"><source src="${IMG.videoMp4}" type="video/mp4"></video><img class="shot-fallback" width="${IMG.mobile.width}" height="${IMG.mobile.height}" loading="lazy" decoding="async" alt="Kjarnaverk, Forsíða, farsími" src="${IMG.mobile.src}"><figcaption class="meta">Forsíða · Hnitanet til viðmiðunar</figcaption></figure>`;
-  const main = `<main id="efni" tabindex="-1"><article class="project-page"><nav class="crumbs" aria-label="Brauðmolaslóð"><ol><li><a href="/" data-discover="true">Forsíða</a></li><li><a href="/#verkefni" data-discover="true">Verkefni</a></li><li><span aria-current="page">${P.name}</span></li></ol></nav><img class="project-cover" width="${IMG.hero.width}" height="${IMG.hero.height}" alt="${P.name}, forsíða á tölvuskjá" decoding="async" src="${IMG.hero.src}"><p class="meta">${esc(P.category)}</p><h1>${P.name}</h1><section><h2>Þörfin</h2><p>${esc(P.need)}</p></section><section><h2>Hvað við gerðum</h2><p>${esc(P.did)}</p></section><section><h2>Hvað síðan gerir núna</h2><p>${esc(P.now)}</p><ul class="feature-list">${feature}</ul></section><section><h2>Tölva</h2><div class="shot-grid">${fig(IMG.hero, "Forsíða", P.name, "tölva")}${fig(IMG.services, "Þjónusta", P.name, "tölva")}</div></section><section><h2>Farsími</h2><div class="shot-grid phones">${phoneFig}</div></section><section><h2>Litir og letur</h2><ul class="swatches">${swatches}</ul><p>Letur: ${P.fonts.join(", ")}</p></section><section><h2>Tækni</h2><ul><li>HTML, CSS og JavaScript</li><li>Cloudflare</li></ul></section><p><a class="button solid" href="${P.url}" target="_blank" rel="noopener noreferrer">Heimsækja vefsíðuna<span class="sr-only"> (opnast í nýjum flipa)</span></a></p></article></main>`;
+  const main = `<main id="efni" tabindex="-1"><article class="project-page"><nav class="crumbs" aria-label="Brauðmolaslóð"><ol><li><a href="/" data-discover="true">Forsíða</a></li><li><a href="/#verkefni" data-discover="true">Verkefni</a></li><li><span aria-current="page">${P.name}</span></li></ol></nav><img class="project-cover" width="${IMG.hero.width}" height="${IMG.hero.height}" alt="${P.name}, forsíða á tölvuskjá" decoding="async" src="${IMG.hero.src}"><p class="meta">${esc(P.category)}</p><h1>${P.name}</h1><section><h2>Þörfin</h2><p>${esc(P.need)}</p></section><section><h2>Hvað við gerðum</h2><p>${esc(P.did)}</p></section><section><h2>Hvað síðan gerir núna</h2><p>${esc(P.now)}</p><ul class="feature-list">${feature}</ul></section><section><h2>Tölva</h2><div class="shot-grid">${fig(IMG.hero, "Forsíða", P.name, "tölva")}${fig(IMG.services, "Þjónusta", P.name, "tölva")}</div></section><section><h2>Farsími</h2><div class="shot-grid phones">${phoneFig}</div></section><section><h2>Litir og letur</h2><ul class="swatches">${swatches}</ul><p>Letur: ${P.fonts.join(", ")}</p></section><section><h2>Tækni</h2><ul><li>HTML, CSS og JavaScript</li><li>Cloudflare</li></ul></section><p><a class="button solid" href="${P.url}" target="_blank" rel="noopener noreferrer">Skoða vefsíðuna<span class="sr-only"> (opnast í nýjum flipa)</span></a></p></article></main>`;
   if (!/<main id="efni" tabindex="-1">[\s\S]*?<\/main>/.test(html)) throw new Error("Fann ekki main");
   html = html.replace(/<main id="efni" tabindex="-1">[\s\S]*?<\/main>/, () => main);
   if (!html.includes("/assets/shot-video.css")) {

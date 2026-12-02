@@ -25,7 +25,7 @@ const PROJECTS = [
     name: "Draumabílar",
     category: "Vefþróun · Bílasala",
     summary:
-      "Vefsíða fyrir Draumabíla, bílasölu og innflytjanda á Fosshálsi 1. Leit, innflutningur, fjármögnun og aðgangur fyrir viðskiptavini.",
+      "Vefsíða fyrir bílasölu. Leit, innflutningur, fjármögnun og aðgangur fyrir viðskiptavini.",
     src: "/assets/hero-Draum27a.webp",
     width: 1400,
     height: 875,
@@ -65,7 +65,8 @@ function esc(s) {
 }
 
 function cardHtml(p) {
-  const alt = `Skjámynd af ${p.name}. ${p.summary}`;
+  const altOf = { draumabilar: "vef Draumabíla", kjarnaverk: "vef Kjarnaverks" };
+  const alt = `Skjámynd af ${altOf[p.id] || p.name}. ${p.summary}`;
   const backId = `project-card-back-${p.id}`;
   const swatches = p.colors
     .map(

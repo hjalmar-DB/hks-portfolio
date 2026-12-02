@@ -82,7 +82,7 @@ Sumir vefir eru byggðir á tilbúnu sniðmáti en aðrir eru hannaðir frá gru
 
 Áskrift getur hentað ef þú vilt dreifa kostnaðinum. Áður en þú skrifar undir er gott að reikna heildarverðið yfir binditímann og spyrja hvað gerist þegar honum lýkur. Áttu þá vefinn? Lækkar gjaldið? Geturðu flutt vefinn annað?
 
-Hjá Wobo greiðir þú smíðina einu sinni. Umsjón er valfrjáls og aðeins bundin í 12 mánuði þegar hún er hluti af pakka.
+Hjá Wobo greiðir þú smíðina einu sinni. Umsjón er valfrjáls og binditíminn er aðeins 12 mánuðir þegar hún er hluti af pakka.
 
 ## Kostnaður sem gleymist: lén, hýsing og breytingar
 
