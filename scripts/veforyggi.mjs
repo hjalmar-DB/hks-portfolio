@@ -16,7 +16,7 @@ const PAGE = {
   description:
     "Veföryggi, fyrirtækjapóstur, vöktun og afrit fyrir vefi. Hluti af umsjón hjá Wobo. Öryggisyfirferð líka fyrir vefi sem Wobo smíðaði ekki. Verð eftir umfangi.",
   h1: "Veföryggi og rekstur",
-  lede: "Vefur þarf meira en útlit. Hann þarf að vera læstur, undir eftirliti og með afrit sem virka. Hér er það sem við setjum upp og hvað fylgir umsjón.",
+  lede: "Vefur þarf meira en útlit. Hann þarf að vera varinn, undir eftirliti og með afrit sem virka. Hér er það sem við setjum upp og hvað fylgir umsjón.",
   serviceName: "Veföryggi og rekstur",
   sections: [
     {
@@ -24,16 +24,16 @@ const PAGE = {
       title: "Veföryggi",
       paragraphs: [
         "Á hverri nýrri síðu sem við smíðum setjum við upp Cloudflare. Þar er eldveggur (WAF), vörn gegn vélmennum og vörn gegn álagsárásum (DDoS).",
-        "Síðan er alltaf á HTTPS. Við stillum líka öryggishausa, sem segja vafranum hvernig síðan má nota. Til dæmis að hún megi ekki opnast inni í annarri síðu.",
-        "Þetta er hluti af mánaðarlegri umsjón. Það er ekki trygging fyrir því að ekkert komi fyrir, en það lokar á algengar leiðir og minnkar áhættuna.",
+        "Síðan er alltaf á HTTPS. Við stillum líka öryggishausa, sem segja vafranum hvernig nota má síðuna. Til dæmis að hún megi ekki opnast inni í annarri síðu.",
+        "Þetta er hluti af mánaðarlegri umsjón. Það er ekki trygging fyrir því að ekkert komi fyrir, en það lokar algengum leiðum inn og minnkar áhættuna.",
       ],
     },
     {
       id: "postur",
       title: "Fyrirtækjapóstur",
       paragraphs: [
-        "Netfang á léni fyrirtækisins, eins og nafn@fyrirtaeki.is, er það sem viðskiptavinir búast við að sjá.",
-        "Við setjum póstinn upp rétt. Það þýðir SPF, DKIM og DMARC. Þær stillingar segja móttakandanum að pósturinn komi í raun frá ykkur, og gera erfiðara að villa á sér heimildir í ykkar nafni. Við kveikjum líka á tveggja þátta auðkenningu við innskráningu.",
+        "Viðskiptavinir búast við netfangi á léni fyrirtækisins, eins og nafn@fyrirtaeki.is.",
+        "Við setjum póstinn rétt upp, með SPF, DKIM og DMARC. Þær stillingar segja móttakandanum að pósturinn komi í raun frá ykkur, og gera öðrum erfiðara að senda póst í ykkar nafni. Við kveikjum líka á tveggja þátta auðkenningu við innskráningu.",
         "Uppsetningin er einskiptisverk. Viðhaldið er hluti af umsjón. Verð eftir umfangi.",
       ],
     },
@@ -50,7 +50,7 @@ const PAGE = {
       id: "yfirferd",
       title: "Öryggisyfirferð",
       paragraphs: [
-        "Öryggisyfirferð er skoðun á vef sem er þegar kominn í loftið. Hún er einskiptis eða árleg, og hún er líka fyrir vefi sem Wobo smíðaði ekki.",
+        "Öryggisyfirferð er skoðun á vef sem er þegar kominn í loftið. Hún er gerð einu sinni eða árlega og stendur líka til boða fyrir vefi sem Wobo smíðaði ekki.",
         "Við förum yfir HTTPS og skírteini, öryggishausa, eyðublöð og öryggi pósts á léninu, það er SPF, DKIM og DMARC.",
         "Þú færð skriflegan lista yfir það sem er í lagi og það sem þarf að laga. Við breytum engu á vefnum nema þú biðjir um það. Verð eftir umfangi.",
       ],
@@ -59,8 +59,8 @@ const PAGE = {
       id: "umsjon",
       title: "Hvað er í umsjón",
       paragraphs: [
-        "Mánaðarleg umsjón er hýsing, uppfærslur og smáar breytingar. Veföryggi, vöktun og afrit eru líka hluti af henni, og viðhald á fyrirtækjapósti.",
-        "Verð á umsjón stendur á verðsíðunni. Hvað fylgir hverju stigi umsjónar stendur í tilboðinu. Fyrirtækjapóstur og öryggisyfirferð eru verð eftir umfangi. Þú getur beðið um tilboð hér fyrir neðan.",
+        "Mánaðarleg umsjón nær yfir hýsingu, uppfærslur og smærri breytingar. Veföryggi, vöktun og afrit eru líka hluti af henni, og viðhald á fyrirtækjapósti.",
+        "Verð á umsjón er á verðsíðunni og í tilboðinu kemur fram hvað fylgir hverju stigi. Verð á fyrirtækjapósti og öryggisyfirferð fer eftir umfangi. Þú getur beðið um tilboð hér fyrir neðan.",
       ],
     },
   ],
@@ -150,24 +150,24 @@ function patchBundle(js) {
   // 3. Home: the Umsjón step.
   js = mustReplace(
     js,
-    "Eftir það: hýsing, uppfærslur og smáar breytingar, ef þið viljið.",
     "Eftir það: hýsing, uppfærslur, veföryggi, vöktun og smáar breytingar, ef þið viljið.",
+    "Eftir það sjáum við um hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar, ef þið viljið.",
     "home process step",
   );
 
   // 4. /verd/: spell out what umsjón includes, with a link.
   js = mustReplace(
     js,
-    "children:Lr.map(e=>(0,A.jsx)(Gr,{item:e,monthly:!0},e.id))})]})",
     "children:Lr.map(e=>(0,A.jsx)(Gr,{item:e,monthly:!0},e.id))}),(0,A.jsxs)(`p`,{children:[`Veföryggi, vöktun og afrit eru hluti af umsjón. Hvað fylgir hverju stigi stendur í tilboðinu. `,(0,A.jsx)(Dn,{className:`text-link`,to:`/veforyggi/`,children:`Sjá veföryggi og rekstur`})]})]})",
+    "children:Lr.map(e=>(0,A.jsx)(Gr,{item:e,monthly:!0},e.id))}),(0,A.jsxs)(`p`,{children:[`Veföryggi, vöktun og afrit eru hluti af umsjón. Í tilboðinu kemur fram hvað fylgir hverju stigi. `,(0,A.jsx)(Dn,{className:`text-link`,to:`/veforyggi/`,children:`Sjá veföryggi og rekstur`}),`.`]})]})",
     "verd care section",
   );
 
   // 5. /vefsidugerd/: the monthly fee sentence and a link to the new page.
   js = mustReplace(
     js,
-    "Mánaðargjaldið er fyrir hýsingu, uppfærslur og smáar breytingar. Það er ekki ný síða í hverjum mánuði.",
     "Mánaðargjaldið er fyrir hýsingu, uppfærslur, veföryggi, vöktun og smáar breytingar. Það er ekki ný síða í hverjum mánuði.",
+    "Mánaðargjaldið er fyrir hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar. Ný síða í hverjum mánuði fylgir því ekki.",
     "vefsidugerd monthly fee",
   );
   js = mustReplace(
@@ -205,8 +205,8 @@ function patchPages() {
   let h = read(home);
   h = mustReplace(
     h,
-    "Eftir það: hýsing, uppfærslur og smáar breytingar, ef þið viljið.",
     "Eftir það: hýsing, uppfærslur, veföryggi, vöktun og smáar breytingar, ef þið viljið.",
+    "Eftir það sjáum við um hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar, ef þið viljið.",
     "home process html",
   );
   write(home, h);
@@ -216,8 +216,8 @@ function patchPages() {
   let v = read(verd);
   v = mustReplace(
     v,
-    '<p class="price-vat">37.076 kr. með vsk á mánuði</p><ul><li>Hýsing</li><li>Uppfærslur</li><li>Fleiri smábreytingar</li></ul></article></div></section>',
-    '<p class="price-vat">37.076 kr. með vsk á mánuði</p><ul><li>Hýsing</li><li>Uppfærslur</li><li>Fleiri smábreytingar</li></ul></article></div><p>Veföryggi, vöktun og afrit eru hluti af umsjón. Hvað fylgir hverju stigi stendur í tilboðinu. <a class="text-link" href="/veforyggi/" data-discover="true">Sjá veföryggi og rekstur</a></p></section>',
+    '<p>Veföryggi, vöktun og afrit eru hluti af umsjón. Hvað fylgir hverju stigi stendur í tilboðinu. <a class="text-link" href="/veforyggi/" data-discover="true">Sjá veföryggi og rekstur</a></p>',
+    '<p>Veföryggi, vöktun og afrit eru hluti af umsjón. Í tilboðinu kemur fram hvað fylgir hverju stigi. <a class="text-link" href="/veforyggi/" data-discover="true">Sjá veföryggi og rekstur</a>.</p>',
     "verd html",
   );
   write(verd, v);
@@ -227,8 +227,8 @@ function patchPages() {
   let w = read(vef);
   w = mustReplace(
     w,
-    "Mánaðargjaldið er fyrir hýsingu, uppfærslur og smáar breytingar. Það er ekki ný síða í hverjum mánuði.",
     "Mánaðargjaldið er fyrir hýsingu, uppfærslur, veföryggi, vöktun og smáar breytingar. Það er ekki ný síða í hverjum mánuði.",
+    "Mánaðargjaldið er fyrir hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar. Ný síða í hverjum mánuði fylgir því ekki.",
     "vefsidugerd html fee",
   );
   w = mustReplace(

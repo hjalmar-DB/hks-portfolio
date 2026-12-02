@@ -14,14 +14,14 @@ const root = process.cwd();
 const MARK = "/*WOBO_COPYFIX*/";
 
 const ARROW_JS_FROM =
-  "`Heimsækja vefsíðuna `,(0,A.jsx)(`span`,{\"aria-hidden\":`true`,children:`↗`}),(0,A.jsx)(`span`,{className:`sr-only`,children:` (opnast í nýjum flipa)`})";
-const ARROW_JS_TO =
   "`Heimsækja vefsíðuna`,(0,A.jsx)(`span`,{className:`sr-only`,children:` (opnast í nýjum flipa)`})";
+const ARROW_JS_TO =
+  "`Skoða vefsíðuna`,(0,A.jsx)(`span`,{className:`sr-only`,children:` (opnast í nýjum flipa)`})";
 
 const ARROW_HTML_FROM =
-  'Heimsækja vefsíðuna <span aria-hidden="true">↗</span><span class="sr-only"> (opnast í nýjum flipa)</span>';
-const ARROW_HTML_TO =
   'Heimsækja vefsíðuna<span class="sr-only"> (opnast í nýjum flipa)</span>';
+const ARROW_HTML_TO =
+  'Skoða vefsíðuna<span class="sr-only"> (opnast í nýjum flipa)</span>';
 
 const HEAD_JS_FROM = [
   "(0,A.jsx)(`h2`,{id:`work-title`,children:`Sjáðu hvað við höfum gert.`}),(0,A.jsx)(`p`,{children:`Síðan sem er komin í loftið.`})",

@@ -159,7 +159,7 @@ check(!llms.includes("Engar greinar hafa birst"), "llms.txt still says the blog 
 check(!llms.includes("hvad-fylgir-vefsidu"), "llms.txt still lists the removed post");
 
 const ownership =
-  "Vefurinn er ykkar eign eftir afhendingu. Þið eigið líka textann og myndirnar sem þið leggið til. Ef þið kaupið umsjón höldum við áfram að uppfæra. Annars lýkur okkar vinnu við afhendingu.";
+  "Vefurinn er ykkar eign eftir afhendingu. Þið eigið líka textann og myndirnar sem þið leggið til. Ef þið kaupið umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.";
 const verd = read("verd/index.html");
 const verdFaq = (verd.match(new RegExp(ownership.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length;
 check(verdFaq >= 2, "verd FAQ answer missing from the page and JSON-LD");
@@ -181,7 +181,7 @@ check(crm.includes("Nánar um bókunarkerfi"), "crm page does not cross-link to 
 
 const general = read("vefsidugerd/index.html");
 check(general.includes("Umfang og verð"), "general web page title was not differentiated");
-check(general.includes("Um stúdíóið sjálft má lesa á síðunni Vefsíðugerð í Reykjavík."), "general page does not point at the local page");
+check(general.includes("Um stúdíóið má lesa á síðunni Vefsíðugerð í Reykjavík."), "general page does not point at the local page");
 check(!general.includes("Vefsíðugerð fyrir fyrirtæki í Reykjavík."), "general description still leads with Reykjavík");
 
 const local = read("vefsidugerd-reykjavik/index.html");

@@ -35,9 +35,9 @@ const P = {
     "Vefsíða fyrir bílasölu. Á síðunni eru bílar til sölu, bílar til innflutnings og síður um þjónustuna.",
   goal: "Bílarnir, innflutningurinn og þjónustan á einum stað.",
   builtLead: "Þetta er á síðunni. Við höfum engar sölutölur.",
-  need: "Draumabílar er bílasala á Fosshálsi 1, 110 Reykjavík. Þau selja bíla á staðnum.",
+  need: "Draumabílar er bílasala á Fosshálsi 1, 110 Reykjavík.",
   did: "Á draumabilar.is eru listar yfir bíla til sölu, bíla á staðnum og bíla til innflutnings, leit og síur, fjármögnunarreiknir, eyðublað til að selja eða skipta, og síður um innflutning, afhendingar og fyrirtækið.",
-  now: "Hægt er að leita og sía, reikna mánaðargreiðslu, vista bíla og bera þá saman, senda fyrirspurn og stofna aðgang til að fylgjast með bíl í sölu eða innflutningi. Bílar á leiðinni eru á eigin lista. Kort á forsíðu vísar á lóðina. Engar sölutölur eru skráðar hér.",
+  now: "Hægt er að leita og sía, reikna mánaðargreiðslu, vista bíla og bera þá saman, senda fyrirspurn og stofna aðgang til að fylgjast með bíl í sölu eða innflutningi. Bílar á leiðinni eru á sérstökum lista. Kort á forsíðunni sýnir hvar bílasalan er. Hér eru engar sölutölur birtar.",
   enDescription:
     "Car dealer at Fossháls 1, 110 Reykjavík. Sells cars on the lot.",
   colors: ["#0C3C5C", "#5DB6D0", "#f4f7fa", "#22272b"],
@@ -71,7 +71,7 @@ const P = {
       en: "The sales list filters by make, trim, price, year, mileage, fuel, gearbox and drivetrain, and can be limited to cars on the lot. An advanced search covers equipment, size and towing. A header search covers cars and pages. A saved search can email the visitor when a matching car is listed.",
       title: "Leit og síur",
       description:
-        "Hægt er að leita eftir tegund, undirgerð, verði, árgerð, akstri, eldsneyti, skiptingu og drifi, og takmarka við bíla í stæði. Nánari leit er eftir búnaði, stærð og drætti. Leit í hausnum nær yfir bíla og síður. Hægt er að vista leit og fá tölvupóst þegar svona bíll kemur.",
+        "Hægt er að leita eftir tegund, undirgerð, verði, árgerð, akstri, eldsneyti, skiptingu og drifi, og takmarka við bíla í stæði. Í nánari leit er hægt að leita eftir búnaði, stærð og dráttargetu. Leit í hausnum nær yfir bíla og síður. Hægt er að vista leit og fá tölvupóst þegar slíkur bíll kemur í sölu.",
     },
     {
       key: "Car import",
@@ -79,7 +79,7 @@ const P = {
       en: "A page lists cars that can be imported, with terms and a walkthrough of the process. Visitors can send an enquiry about a car. Purchased cars on the way have their own list, with a delivery time when one is recorded.",
       title: "Innflutningur",
       description:
-        "Sér síða með bílum sem hægt er að flytja inn, skilmálum og skýringu á ferlinu. Hægt er að senda fyrirspurn um bíl. Keyptir bílar á leiðinni eru á eigin lista, með afhendingartíma þegar hann er skráður.",
+        "Sérstök síða með bílum sem hægt er að flytja inn, skilmálum og skýringu á ferlinu. Hægt er að senda fyrirspurn um bíl. Bílar sem búið er að kaupa og eru á leiðinni eru á sérstökum lista, með afhendingartíma þegar hann liggur fyrir.",
     },
     {
       key: "Financing estimate",
@@ -87,20 +87,20 @@ const P = {
       en: "On a car page the calculator shows an estimated monthly payment from price, lender, down payment and term. The calculator is hidden on cars offered for import. A separate page covers financing, and a short form asks for a callback.",
       title: "Fjármögnunarreiknivél",
       description:
-        "Á bílssíðu sýnir reiknirinn áætlaða mánaðarlega greiðslu út frá verði, lánveitanda, innborgun og lánstíma. Á bílum sem hægt er að flytja inn er reiknirinn ekki sýndur. Sér síða er um fjármögnun, og stutt eyðublað fyrir þá sem vilja símtal.",
+        "Á síðu hvers bíls sýnir reiknivélin áætlaða mánaðargreiðslu út frá verði, lánveitanda, innborgun og lánstíma. Reiknivélin birtist ekki á bílum sem hægt er að flytja inn. Sérstök síða fjallar um fjármögnun, með stuttu eyðublaði fyrir þá sem vilja að hringt sé í sig.",
     },
     {
       key: "Sell or trade-in",
       category: "Listing",
       en: "A dedicated page is for listing a car for sale or asking the dealer for an offer.",
       title: "Sala eða skipti",
-      description: "Hægt er að skrá bíl til sölu eða biðja söluna um tilboð, á eigin síðu.",
+      description: "Á sérstakri síðu er hægt að skrá bíl til sölu eða biðja bílasöluna um tilboð.",
     },
     {
       key: "Saved cars",
       category: "Inventory",
       en: "Visitors can save cars and compare them.",
-      title: "Vistir og samanburður",
+      title: "Vistaðir bílar og samanburður",
       description: "Hægt er að vista bíla og bera þá saman.",
     },
     {
@@ -109,14 +109,14 @@ const P = {
       en: "Visitors can create an account to follow a car Draumabílar is selling for them, or an imported car. On My pages they can see shipping progress when it is recorded. Staff link the car to the account.",
       title: "Mínar síður",
       description:
-        "Hægt er að stofna aðgang til að fylgjast með bíl sem Draumabílar selur, eða innfluttum bíl. Á Mínum síðum er hægt að sjá framvindu flutningsins þegar hún er skráð. Starfsfólk tengir bílinn við aðganginn.",
+        "Hægt er að stofna aðgang til að fylgjast með bíl sem Draumabílar selja eða bíl í innflutningi. Á Mínum síðum er hægt að sjá framvindu flutningsins þegar hún er skráð. Starfsfólk tengir bílinn við aðganginn.",
     },
     {
       key: "Google reviews and map",
       category: "Reviews",
       en: "The homepage shows a Google rating and links out to the lot on Google Maps.",
       title: "Umsagnir og kort",
-      description: "Forsíðan sýnir einkunn frá Google og tengil á lóðina á korti.",
+      description: "Forsíðan sýnir einkunn frá Google og kort sem sýnir hvar bílasalan er.",
     },
     {
       key: "Deliveries",
@@ -130,20 +130,20 @@ const P = {
       category: "App",
       en: "A web app manifest and an install script are on the page, so the site can be added to a home screen.",
       title: "Heimaskjár",
-      description: "Hægt er að bæta síðunni á heimaskjá símans.",
+      description: "Hægt er að setja síðuna á heimaskjá símans.",
     },
   ],
 };
 
 const COPY = {
   vefFrom:
-    "Tvö verkefni eru opin hér: Draumabílar og Kjarnaverk. Draumabílar er vefsíða fyrir bílasölu og innflytjanda á Fosshálsi 1 í Reykjavík, með leit, innflutningi og fjármögnunarreikni. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Við birtum ekki sölutölur og bætum ekki við nöfnum sem eru ekki sýnd.",
-  vefTo:
     "Tvö verkefni eru opin hér: Draumabílar og Kjarnaverk. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit, innflutningi og fjármögnunarreikni. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Við birtum ekki sölutölur og bætum ekki við nöfnum sem eru ekki sýnd.",
+  vefTo:
+    "Hér má skoða tvö verkefni: Draumabíla og Kjarnaverk. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit, innflutningi og fjármögnunarreikni. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Við birtum ekki sölutölur og nefnum ekki aðra viðskiptavini.",
   rvkFrom:
-    "Verkefnin sem eru sýnd opinberlega eru Draumabílar, bílasala og innflytjandi á Fosshálsi 1, 110 Reykjavík, og Kjarnaverk, vefsíða byggingarverktaka. Á síðu Draumabíla er leit að bílum, innflutningur og reiknir fyrir afborgun. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Við bætum ekki við nöfnum sem eru ekki á lofti hér og birtum ekki umsagnir viðskiptavina.",
-  rvkTo:
     "Verkefnin sem eru sýnd opinberlega eru Draumabílar, bílasala á Fosshálsi 1, 110 Reykjavík, og Kjarnaverk, vefsíða byggingarverktaka. Á síðu Draumabíla er leit að bílum, innflutningur og reiknir fyrir afborgun. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Við bætum ekki við nöfnum sem eru ekki á lofti hér og birtum ekki umsagnir viðskiptavina.",
+  rvkTo:
+    "Verkefnin sem eru sýnd opinberlega eru Draumabílar, bílasala á Fosshálsi 1, 110 Reykjavík, og Kjarnaverk, vefsíða byggingarverktaka. Á síðu Draumabíla er bílaleit, síða um innflutning og reiknivél fyrir afborganir. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Við nefnum ekki aðra viðskiptavini hér og birtum ekki umsagnir.",
   llmsFrom:
     "- [Draumabílar](https://wobo.is/verkefni/draumabilar/): verkefni sem er sýnt opinberlega. Bílasala og innflutningur, ekki netverslun.",
   llmsTo:
@@ -293,7 +293,7 @@ function writeProjectPage() {
     .map((c) => `<li><span class="swatch" style="background: ${hexRgb(c)};"></span><span class="meta">${c}</span></li>`)
     .join("");
   const stack = P.stackIs.map((s) => `<li>${esc(s)}</li>`).join("");
-  const main = `<main id="efni" tabindex="-1"><article class="project-page"><nav class="crumbs" aria-label="Brauðmolaslóð"><ol><li><a href="/" data-discover="true">Forsíða</a></li><li><a href="/#verkefni" data-discover="true">Verkefni</a></li><li><span aria-current="page">${P.name}</span></li></ol></nav><img class="project-cover" width="${IMG.hero.width}" height="${IMG.hero.height}" alt="${P.name}, forsíða á tölvuskjá" decoding="async" src="${IMG.hero.src}"><p class="meta">${esc(P.category)}</p><h1>${P.name}</h1><section><h2>Þörfin</h2><p>${esc(P.need)}</p></section><section><h2>Hvað við gerðum</h2><p>${esc(P.did)}</p></section><section><h2>Hvað síðan gerir núna</h2><p>${esc(P.now)}</p><ul class="feature-list">${feature}</ul></section><section><h2>Tölva</h2><div class="shot-grid">${fig(IMG.hero, "tölva")}${fig(IMG.inventory, "tölva")}</div></section><section><h2>Farsími</h2><div class="shot-grid phones">${fig(IMG.mobile, "farsími")}</div></section><section><h2>Litir og letur</h2><ul class="swatches">${swatches}</ul><p>Letur: ${P.fonts.join(", ")}</p></section><section><h2>Tækni</h2><ul>${stack}</ul></section><p><a class="button solid" href="${P.url}" target="_blank" rel="noopener noreferrer">Heimsækja vefsíðuna <span aria-hidden="true">↗</span><span class="sr-only"> (opnast í nýjum flipa)</span></a></p></article></main>`;
+  const main = `<main id="efni" tabindex="-1"><article class="project-page"><nav class="crumbs" aria-label="Brauðmolaslóð"><ol><li><a href="/" data-discover="true">Forsíða</a></li><li><a href="/#verkefni" data-discover="true">Verkefni</a></li><li><span aria-current="page">${P.name}</span></li></ol></nav><img class="project-cover" width="${IMG.hero.width}" height="${IMG.hero.height}" alt="${P.name}, forsíða á tölvuskjá" decoding="async" src="${IMG.hero.src}"><p class="meta">${esc(P.category)}</p><h1>${P.name}</h1><section><h2>Þörfin</h2><p>${esc(P.need)}</p></section><section><h2>Hvað við gerðum</h2><p>${esc(P.did)}</p></section><section><h2>Hvað síðan gerir núna</h2><p>${esc(P.now)}</p><ul class="feature-list">${feature}</ul></section><section><h2>Tölva</h2><div class="shot-grid">${fig(IMG.hero, "tölva")}${fig(IMG.inventory, "tölva")}</div></section><section><h2>Farsími</h2><div class="shot-grid phones">${fig(IMG.mobile, "farsími")}</div></section><section><h2>Litir og letur</h2><ul class="swatches">${swatches}</ul><p>Letur: ${P.fonts.join(", ")}</p></section><section><h2>Tækni</h2><ul>${stack}</ul></section><p><a class="button solid" href="${P.url}" target="_blank" rel="noopener noreferrer">Skoða vefsíðuna<span class="sr-only"> (opnast í nýjum flipa)</span></a></p></article></main>`;
   if (!/<main id="efni" tabindex="-1">[\s\S]*?<\/main>/.test(html)) throw new Error("Fann ekki main");
   html = html.replace(/<main id="efni" tabindex="-1">[\s\S]*?<\/main>/, () => main);
   write(file, html);

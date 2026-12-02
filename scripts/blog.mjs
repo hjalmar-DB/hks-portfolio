@@ -685,15 +685,15 @@ Uppgefin verð eru upphafsverð nema annað sé tekið fram. Fast tilboð kemur 
 - Wobo Start: frá 89.000 kr. Ein til fimm síður, útlit fyrir síma, sambandsform, grunnur fyrir leitarvélar.
 - Wobo Fyrirtæki: frá 189.000 kr. Fleiri síður, verkefni, fyrirspurnaform, uppsetning í Google.
 - Sérlausn: frá 259.000 kr. Vefverslun, bókanir, tengingar við önnur kerfi.
-- CRM uppsetning: frá 149.000 kr. HubSpot eða Pipedrive.
+- CRM-uppsetning: frá 149.000 kr. HubSpot eða Pipedrive.
 - CRM Light: frá 290.000 kr.
 - Sérsmíðað CRM: frá 360.000 kr.
-- Byrjunarpakki: 189.000 kr. og 4.900 kr. á mánuði. Wobo Start, CRM uppsetning og lítil umsjón. Umsjónin er bundin í 12 mánuði.
+- Byrjunarpakki: 189.000 kr. og 4.900 kr. á mánuði. Wobo Start, CRM-uppsetning og lítil umsjón. Umsjónin er bundin í 12 mánuði.
 - Fyrirtækjapakki: 379.000 kr. og 11.900 kr. á mánuði. Wobo Fyrirtæki, CRM Light og umsjón.
 - Heildarpakki: frá 489.000 kr. og 24.900 kr. á mánuði. Sérlausn, sérsmíðað CRM og meiri umsjón.
-- Umsjón, lítil: 6.900 kr. á mánuði.
+- Lítil umsjón: 6.900 kr. á mánuði.
 - Umsjón: 14.900 kr. á mánuði.
-- Umsjón, meiri: 29.900 kr. á mánuði.
+- Meiri umsjón: 29.900 kr. á mánuði.
 - Tímagjald: 16.900 kr. á klukkustund.
 
 Mánaðargjaldið nær yfir hýsingu, uppfærslur og smáar breytingar. Það felur ekki í sér nýja síðu í hverjum mánuði.
@@ -705,7 +705,7 @@ ${postLines}
 ## Hvað Wobo gerir ekki
 
 - Birtir ekki sölutölur eða nöfn sem eru ekki á síðunni.
-- Tengir ekki nafngreint bókunarkerfi nema það standi í tilboðinu.
+- Tengir ekki tiltekið bókunarkerfi nema það standi í tilboðinu.
 - Smíðar ekki tól eða öpp. Þetta er vefsíðustúdíó.
 `;
 }

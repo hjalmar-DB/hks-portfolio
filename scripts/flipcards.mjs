@@ -65,7 +65,8 @@ function esc(s) {
 }
 
 function cardHtml(p) {
-  const alt = `Skjámynd af ${p.name}. ${p.summary}`;
+  const altOf = { draumabilar: "vef Draumabíla", kjarnaverk: "vef Kjarnaverks" };
+  const alt = `Skjámynd af ${altOf[p.id] || p.name}. ${p.summary}`;
   const backId = `project-card-back-${p.id}`;
   const swatches = p.colors
     .map(
