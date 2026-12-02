@@ -1,0 +1,161 @@
+/**
+ * Homepage flip-cards for "Traustir samstarfsaðilar.", idempotent.
+ * Run before scripts/build.mjs. Patches the React bundle and index.html
+ * so hydration sees the same markup, and links flip-cards.css on every page
+ * (client navigation can land on / from another document).
+ */
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+const MARK = "/*WOBO_FLIPCARD*/";
+const CSS_HREF = "/assets/flip-cards.css";
+const CSS_TAG = `<link rel="stylesheet" href="${CSS_HREF}">`;
+const COMPONENT = fs.readFileSync(new URL("./wobo-flip-card.inc.js", import.meta.url), "utf8").trim() + "\n";
+
+const LIST_FROM =
+  "(0,A.jsx)(`ol`,{className:`work-list`,children:r.map(e=>{let t=cr[e.id],n=vi(e.id).shots.find(e=>e.device===`desktop`),r=e.status===`soon`;return(0,A.jsxs)(`li`,{className:`work-card`,children:[(0,A.jsx)(Dn,{className:`work-shot`,to:`/verkefni/${e.id}/`,children:n?(0,A.jsx)(`img`,{src:n.src,width:n.width,height:n.height,alt:`Skjámynd af ${e.name}. ${t?.summary??`Verkefni hjá Wobo.`}`,loading:`lazy`,decoding:`async`}):(0,A.jsx)(`span`,{className:`work-empty`,children:e.name})}),(0,A.jsxs)(`div`,{className:`work-copy`,children:[(0,A.jsx)(`h3`,{children:(0,A.jsx)(Dn,{to:`/verkefni/${e.id}/`,children:e.name})}),(0,A.jsx)(`p`,{className:`meta`,children:t?.category}),r&&(0,A.jsx)(`p`,{className:`status-pill`,children:`Í vinnslu`}),t?.summary&&(0,A.jsx)(`p`,{children:t.summary}),(0,A.jsx)(Dn,{className:`text-link`,to:`/verkefni/${e.id}/`,children:`Skoða verkefni`})]})]},e.id)})})";
+
+const LIST_TO =
+  "(0,A.jsx)(`ol`,{className:`work-list flip-grid`,children:r.map(e=>{let t=cr[e.id],n=vi(e.id).shots.find(e=>e.device===`desktop`),r=e.status===`soon`;return(0,A.jsx)(WOBOFlipCard,{site:e,copy:t,shot:n,soon:r},e.id)})})";
+
+const PROJECTS = [
+  {
+    id: "draumabilar",
+    name: "Draumabílar",
+    category: "Vefþróun · Bílasala",
+    summary:
+      "Vefsíða fyrir Draumabíla, bílasölu og innflytjanda á Fosshálsi 1. Leit, innflutningur, fjármögnun og aðgangur fyrir viðskiptavini.",
+    src: "/assets/hero-Draum27a.webp",
+    width: 1400,
+    height: 875,
+    tech: ["HTML, CSS og JavaScript", "Node.js", "JSON-viðmót fyrir bíla", "Render", "Cloudflare"],
+    colors: ["#0C3C5C", "#5DB6D0", "#f4f7fa", "#22272b"],
+    fonts: "Montserrat",
+  },
+  {
+    id: "kjarnaverk",
+    name: "Kjarnaverk",
+    category: "Vefsíðuhönnun · Vefþróun",
+    summary: "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka. Þjónusta, verk og beiðni um tilboð.",
+    src: "/assets/hero-2BSGACTj.webp",
+    width: 1400,
+    height: 875,
+    tech: ["HTML, CSS og JavaScript", "Cloudflare"],
+    colors: ["#16163a", "#25255f", "#F1592A", "#F6F3EC"],
+    fonts: "Montserrat, Schibsted Grotesk",
+  },
+];
+
+function hexToRgb(hex) {
+  const h = hex.replace("#", "");
+  const n = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const r = parseInt(n.slice(0, 2), 16);
+  const g = parseInt(n.slice(2, 4), 16);
+  const b = parseInt(n.slice(4, 6), 16);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+function esc(s) {
+  return s
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function cardHtml(p) {
+  const alt = `Skjámynd af ${p.name}. ${p.summary}`;
+  const backId = `project-card-back-${p.id}`;
+  const swatches = p.colors
+    .map(
+      (c) =>
+        `<li><span class="swatch" style="background: ${hexToRgb(c)};" aria-hidden="true"></span><span class="meta">${esc(c)}</span></li>`,
+    )
+    .join("");
+  const tech = p.tech.map((t) => `<li>${esc(t)}</li>`).join("");
+  return `<li class="project-card"><div class="project-card-scene"><div class="project-card-inner"><div class="project-card-face project-card-front"><button type="button" class="project-card-toggle" aria-expanded="false" aria-controls="${backId}"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${esc(alt)}" loading="lazy" decoding="async"><span class="project-card-name">${esc(p.name)}</span><span class="project-card-hint" aria-hidden="true">Smelltu til að sjá meira</span></button></div><div class="project-card-face project-card-back" id="${backId}" inert=""><div class="project-card-back-body"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.category)}</p><p>${esc(p.summary)}</p><p class="meta">Tækni</p><ul class="project-card-tech">${tech}</ul><p class="meta">Litir</p><ul class="project-card-swatches">${swatches}</ul><p class="meta">Letur</p><p>${esc(p.fonts)}</p></div><div class="project-card-back-actions"><a class="button solid" href="/verkefni/${p.id}/" data-discover="true">Skoða verkefni</a><button type="button" class="project-card-unflip" aria-label="Fletta spjaldi aftur">↺</button></div></div></div></div></li>`;
+}
+
+const LIST_HTML_TO = `<ol class="work-list flip-grid">${PROJECTS.map(cardHtml).join("")}</ol>`;
+
+function once(hay, from, to) {
+  if (hay.includes(to) && !hay.includes(from)) return hay;
+  if (!hay.includes(from)) return hay;
+  return hay.split(from).join(to);
+}
+
+function walk(dir, pred) {
+  const out = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    if ([".git", "node_modules", "public", "content"].includes(e.name)) continue;
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...walk(full, pred));
+    else if (pred(e.name)) out.push(full);
+  }
+  return out;
+}
+
+const dir = path.join(root, "assets");
+const jsName = fs.readdirSync(dir).find((f) => /^index-.*\.js$/.test(f));
+if (!jsName) throw new Error("flipcards: fann ekki index bundle");
+const jsPath = path.join(dir, jsName);
+let js = fs.readFileSync(jsPath, "utf8");
+const jsBefore = js;
+
+if (!js.includes("function WOBOFlipCard(")) {
+  if (!js.includes("function yi(){")) throw new Error("flipcards: fann ekki yi()");
+  js = js.replace("function yi(){", COMPONENT + "function yi(){");
+}
+if (!js.includes(LIST_TO) && !js.includes(LIST_FROM)) {
+  throw new Error("flipcards: fann ekki work-list renderer í bundle");
+}
+js = once(js, LIST_FROM, LIST_TO);
+if (!js.includes(MARK)) {
+  js = js.includes("/*WOBO_HEADLINE*/")
+    ? js.replace("/*WOBO_HEADLINE*/", "/*WOBO_HEADLINE*/" + MARK)
+    : js.includes("/*WOBO_COPYFIX*/")
+      ? js.replace("/*WOBO_COPYFIX*/", "/*WOBO_COPYFIX*/" + MARK)
+      : js + "\n" + MARK;
+}
+if (js !== jsBefore) {
+  fs.writeFileSync(jsPath, js);
+  console.log("Flipcards: bundle uppfært.");
+} else {
+  console.log("Flipcards: bundle þegar rétt.");
+}
+
+const indexPath = path.join(root, "index.html");
+let html = fs.readFileSync(indexPath, "utf8");
+const htmlBefore = html;
+const listRe = /<ol class="work-list(?: flip-grid)?">[\s\S]*?<\/ol>/;
+if (!listRe.test(html)) throw new Error("flipcards: fann ekki work-list í index.html");
+html = html.replace(listRe, () => LIST_HTML_TO);
+if (html !== htmlBefore) {
+  fs.writeFileSync(indexPath, html);
+  console.log("Flipcards: index.html uppfært.");
+} else {
+  console.log("Flipcards: index.html þegar rétt.");
+}
+
+let cssN = 0;
+for (const file of walk(root, (n) => n.endsWith(".html"))) {
+  let page = fs.readFileSync(file, "utf8");
+  if (page.includes(CSS_HREF)) continue;
+  if (!page.includes("</head>")) continue;
+  page = page.replace("</head>", `    ${CSS_TAG}\n</head>`);
+  fs.writeFileSync(file, page);
+  cssN++;
+}
+console.log(`Flipcards: CSS tengt á ${cssN} HTML-skrám.`);
+
+const leftover = [];
+const jsDone = fs.readFileSync(jsPath, "utf8");
+if (!jsDone.includes("function WOBOFlipCard(") || !jsDone.includes(LIST_TO) || jsDone.includes(LIST_FROM)) {
+  leftover.push("bundle");
+}
+const htmlDone = fs.readFileSync(indexPath, "utf8");
+if (!htmlDone.includes("project-card-toggle") || !htmlDone.includes("flip-grid") || htmlDone.includes('class="work-card"')) {
+  leftover.push("index.html");
+}
+if (leftover.length) throw new Error("flipcards: eftir stóð: " + leftover.join(", "));

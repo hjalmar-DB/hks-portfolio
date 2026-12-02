@@ -1,0 +1,358 @@
+/* Homepage project flip-cards. The hashed site CSS still has the old
+   full-width .work-card rules; these override them when .flip-grid is used. */
+
+.work-list.flip-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (width >= 700px) {
+  .work-list.flip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+}
+
+@media (width >= 1200px) {
+  .work-list.flip-grid:has(> :nth-child(3)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.project-card {
+  list-style: none;
+  height: 100%;
+  min-height: 22rem;
+  display: flex;
+  perspective: 1200px;
+}
+
+.project-card-scene {
+  position: relative;
+  flex: 1;
+  min-height: 22rem;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.project-card-inner {
+  display: grid;
+  height: 100%;
+  min-height: 22rem;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 22px;
+  will-change: transform;
+}
+
+.project-card.is-flipped .project-card-inner {
+  transform: rotateY(180deg);
+}
+
+.project-card.is-flipping .project-card-scene {
+  animation: project-card-lift 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes project-card-lift {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 10px 24px #00000059);
+  }
+  45% {
+    transform: translateY(-12px) scale(1.035);
+    filter: drop-shadow(0 28px 44px #00000080);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:not(.is-flipped):hover .project-card-scene,
+  .project-card:not(.is-flipped):focus-within .project-card-scene {
+    transform: translateY(-8px) rotateX(2.5deg) scale(1.02);
+    filter: drop-shadow(0 22px 36px #00000073);
+  }
+
+  .project-card:not(.is-flipped):hover .project-card-hint,
+  .project-card:not(.is-flipped):focus-within .project-card-hint {
+    opacity: 1;
+  }
+}
+
+.project-card.is-flipped .project-card-scene {
+  filter: drop-shadow(0 18px 32px #0000006b);
+}
+
+.project-card-face {
+  grid-area: 1 / 1;
+  min-height: 22rem;
+  height: 100%;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.project-card-front {
+  z-index: 1;
+}
+
+.project-card-back {
+  z-index: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  background: var(--raised);
+}
+
+.project-card.is-flipped .project-card-front {
+  z-index: 0;
+}
+
+.project-card.is-flipped .project-card-back {
+  z-index: 1;
+}
+
+.project-card-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  min-height: 22rem;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  border-radius: 22px;
+}
+
+.project-card-toggle img,
+.project-card-toggle .work-empty {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project-card-toggle .work-empty {
+  place-items: end start;
+  padding: 1.25rem;
+}
+
+.project-card-toggle::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 62%;
+  background: linear-gradient(to top, #0c0e0df5 16%, #0c0e0d99 48%, #0c0e0d00);
+  pointer-events: none;
+}
+
+.project-card-name,
+.project-card-hint {
+  position: relative;
+  z-index: 1;
+  padding-inline: 1.15rem;
+}
+
+.project-card-name {
+  letter-spacing: -0.045em;
+  font-size: clamp(1.7rem, 3.4vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.05;
+  padding-bottom: 0.2rem;
+}
+
+.project-card-hint {
+  display: block;
+  opacity: 0.88;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  padding-bottom: 1.15rem;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card-hint {
+    opacity: 0.7;
+  }
+}
+
+.project-card-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.project-card-back-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.2rem 1.2rem 0.7rem;
+  min-height: 0;
+}
+
+.project-card-back h3 {
+  letter-spacing: -0.045em;
+  margin: 0;
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.project-card-back .meta {
+  margin: 0.15rem 0 0;
+}
+
+.project-card-back-body > p:not(.meta) {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.project-card-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.project-card-tech li:not(:last-child)::after {
+  content: " · ";
+  color: var(--muted);
+}
+
+.project-card-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.85rem;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-card-swatches li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.project-card-swatches .swatch {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  display: block;
+}
+
+.project-card-swatches .meta {
+  margin: 0;
+  font-size: 0.62rem;
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+.project-card-back-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1.2rem 1.15rem;
+  margin-top: auto;
+}
+
+.project-card-back-actions .button.solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.project-card-back-actions .button.solid:focus-visible,
+.project-card-unflip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.project-card-unflip {
+  flex: 0 0 auto;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+}
+
+.project-card-unflip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card-scene,
+  .project-card-inner,
+  .project-card-front,
+  .project-card-back {
+    animation: none !important;
+    transition: opacity 0.4s ease, box-shadow 0.4s ease !important;
+    transform: none !important;
+    filter: none !important;
+    will-change: auto;
+    -webkit-backface-visibility: visible;
+    backface-visibility: visible;
+  }
+
+  .project-card-back {
+    opacity: 0;
+    z-index: 0;
+  }
+
+  .project-card-front {
+    opacity: 1;
+    z-index: 1;
+  }
+
+  .project-card.is-flipped .project-card-front {
+    opacity: 0;
+    z-index: 0;
+  }
+
+  .project-card.is-flipped .project-card-back {
+    opacity: 1;
+    z-index: 1;
+  }
+}
