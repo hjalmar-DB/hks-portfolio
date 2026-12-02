@@ -196,6 +196,7 @@ function patchPages() {
     '<a class="text-link" href="/verkefni/draumabilar/" data-discover="true">Skoða verkefni</a></div></li></ol>',
     `<a class="text-link" href="/verkefni/draumabilar/" data-discover="true">Skoða verkefni</a></div></li>${card}</ol>`,
     "home card",
+    "project-card-back-kjarnaverk",
   );
   h = mustReplace(
     h,

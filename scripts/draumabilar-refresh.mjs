@@ -242,6 +242,8 @@ function patchBundle(js) {
 }
 
 function patchHomeCard(html) {
+  // Flip-cards already carry the live homepage facts; don't require the old work-card.
+  if (html.includes("project-card-back-draumabilar")) return html;
   const oldCard = `<li class="work-card"><a class="work-shot" href="/verkefni/draumabilar/" data-discover="true"><img width="1400" height="543" alt="Skjámynd af Draumabílar. Vefsíða fyrir Draumabíla með leit að bílum og reikni fyrir afborgun." loading="lazy" decoding="async" src="/assets/hero-CCsm2doJ.webp"></a><div class="work-copy"><h3><a href="/verkefni/draumabilar/" data-discover="true">Draumabílar</a></h3><p class="meta">Vefþróun · Bílasala</p><p>Vefsíða fyrir Draumabíla með leit að bílum og reikni fyrir afborgun.</p><a class="text-link" href="/verkefni/draumabilar/" data-discover="true">Skoða verkefni</a></div></li>`;
   const newCard = `<li class="work-card"><a class="work-shot" href="${URL_PATH}" data-discover="true"><img width="${IMG.hero.width}" height="${IMG.hero.height}" alt="${escAttr(`Skjámynd af ${P.name}. ${P.summary}`)}" loading="lazy" decoding="async" src="${IMG.hero.src}"></a><div class="work-copy"><h3><a href="${URL_PATH}" data-discover="true">${P.name}</a></h3><p class="meta">${esc(P.category)}</p><p>${esc(P.summary)}</p><a class="text-link" href="${URL_PATH}" data-discover="true">Skoða verkefni</a></div></li>`;
   if (html.includes(newCard)) return html;

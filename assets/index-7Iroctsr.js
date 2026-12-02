@@ -37,7 +37,7 @@ Please change the parent <Route path="${e}"> to <Route path="${e===`/`?`*`:`${e}
             t&&t.summary&&(0,A.jsx)("p",{children:t.summary}),
             e.stack&&e.stack.length>0&&(0,A.jsxs)(A.Fragment,{children:[
               (0,A.jsx)("p",{className:"meta",children:"Tækni"}),
-              (0,A.jsx)("ul",{className:"project-card-tech",children:e.stack.map(t=>(0,A.jsx)("li",{children:fr[t]||t},t))})
+              (0,A.jsx)("p",{className:"project-card-tech",children:e.stack.map(t=>fr[t]||t).join(" · ")})
             ]}),
             e.colors&&e.colors.length>0&&(0,A.jsxs)(A.Fragment,{children:[
               (0,A.jsx)("p",{className:"meta",children:"Litir"}),

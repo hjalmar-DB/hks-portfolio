@@ -73,8 +73,8 @@ function cardHtml(p) {
         `<li><span class="swatch" style="background: ${hexToRgb(c)};" aria-hidden="true"></span><span class="meta">${esc(c)}</span></li>`,
     )
     .join("");
-  const tech = p.tech.map((t) => `<li>${esc(t)}</li>`).join("");
-  return `<li class="project-card"><div class="project-card-scene"><div class="project-card-inner"><div class="project-card-face project-card-front"><button type="button" class="project-card-toggle" aria-expanded="false" aria-controls="${backId}"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${esc(alt)}" loading="lazy" decoding="async"><span class="project-card-name">${esc(p.name)}</span><span class="project-card-hint" aria-hidden="true">Smelltu til að sjá meira</span></button></div><div class="project-card-face project-card-back" id="${backId}" inert=""><div class="project-card-back-body"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.category)}</p><p>${esc(p.summary)}</p><p class="meta">Tækni</p><ul class="project-card-tech">${tech}</ul><p class="meta">Litir</p><ul class="project-card-swatches">${swatches}</ul><p class="meta">Letur</p><p>${esc(p.fonts)}</p></div><div class="project-card-back-actions"><a class="button solid" href="/verkefni/${p.id}/" data-discover="true">Skoða verkefni</a><button type="button" class="project-card-unflip" aria-label="Fletta spjaldi aftur">↺</button></div></div></div></div></li>`;
+  const tech = esc(p.tech.join(" · "));
+  return `<li class="project-card"><div class="project-card-scene"><div class="project-card-inner"><div class="project-card-face project-card-front"><button type="button" class="project-card-toggle" aria-expanded="false" aria-controls="${backId}"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${esc(alt)}" loading="lazy" decoding="async"><span class="project-card-name">${esc(p.name)}</span><span class="project-card-hint" aria-hidden="true">Smelltu til að sjá meira</span></button></div><div class="project-card-face project-card-back" id="${backId}" inert=""><div class="project-card-back-body"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.category)}</p><p>${esc(p.summary)}</p><p class="meta">Tækni</p><p class="project-card-tech">${tech}</p><p class="meta">Litir</p><ul class="project-card-swatches">${swatches}</ul><p class="meta">Letur</p><p>${esc(p.fonts)}</p></div><div class="project-card-back-actions"><a class="button solid" href="/verkefni/${p.id}/" data-discover="true">Skoða verkefni</a><button type="button" class="project-card-unflip" aria-label="Fletta spjaldi aftur">↺</button></div></div></div></div></li>`;
 }
 
 const LIST_HTML_TO = `<ol class="work-list flip-grid">${PROJECTS.map(cardHtml).join("")}</ol>`;
@@ -103,8 +103,13 @@ const jsPath = path.join(dir, jsName);
 let js = fs.readFileSync(jsPath, "utf8");
 const jsBefore = js;
 
-if (!js.includes("function WOBOFlipCard(")) {
-  if (!js.includes("function yi(){")) throw new Error("flipcards: fann ekki yi()");
+if (!js.includes("function yi(){")) throw new Error("flipcards: fann ekki yi()");
+if (js.includes("function WOBOFlipCard(")) {
+  const start = js.indexOf("function WOBOFlipCard(");
+  const end = js.indexOf("function yi(){", start);
+  if (end < 0) throw new Error("flipcards: fann ekki yi() á eftir WOBOFlipCard");
+  js = js.slice(0, start) + COMPONENT + js.slice(end);
+} else {
   js = js.replace("function yi(){", COMPONENT + "function yi(){");
 }
 if (!js.includes(LIST_TO) && !js.includes(LIST_FROM)) {
