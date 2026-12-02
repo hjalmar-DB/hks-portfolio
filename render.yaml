@@ -1,17 +1,14 @@
-# Render Blueprint for live wobo.is (hks-portfolio, branch `main`).
+# Render Blueprint for the wobo.is PREVIEW (wobo-preview, branch `preview`).
 # Render serves only ./public, which scripts/publish.mjs fills with the site files.
 # package.json, scripts/, content/ (drafts), render.yaml and *.md are never published.
 services:
   - type: web
-    name: hks-portfolio
+    name: wobo-preview
     runtime: static
-    branch: main
+    branch: preview
     buildCommand: node scripts/publish.mjs
     staticPublishPath: public
     pullRequestPreviewsEnabled: false
-    domains:
-      - wobo.is
-      - www.wobo.is
     headers:
       - path: /*
         name: Strict-Transport-Security
@@ -34,6 +31,6 @@ services:
       - path: /*
         name: Cross-Origin-Opener-Policy
         value: same-origin
-      - path: /404.html
+      - path: /*
         name: X-Robots-Tag
-        value: noindex, follow
+        value: noindex, nofollow
