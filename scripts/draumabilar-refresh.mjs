@@ -137,13 +137,13 @@ const P = {
 
 const COPY = {
   vefFrom:
-    "Tvö verkefni eru opin hér: Draumabílar og Kjarnaverk. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit, innflutningi og fjármögnunarreikni. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Við birtum ekki sölutölur og bætum ekki við nöfnum sem eru ekki sýnd.",
-  vefTo:
     "Hér má skoða tvö verkefni: Draumabíla og Kjarnaverk. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit, innflutningi og fjármögnunarreikni. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Við birtum ekki sölutölur og nefnum ekki aðra viðskiptavini.",
+  vefTo:
+    "Hér má skoða tvö verkefni: Draumabíla og Kjarnaverk. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit, innflutningi og fjármögnunarreikni. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Þruman er vefverslun á Shopify sem er í vinnslu. Við birtum ekki sölutölur og nefnum ekki aðra viðskiptavini.",
   rvkFrom:
-    "Verkefnin sem eru sýnd opinberlega eru Draumabílar, bílasala á Fosshálsi 1, 110 Reykjavík, og Kjarnaverk, vefsíða byggingarverktaka. Á síðu Draumabíla er leit að bílum, innflutningur og reiknir fyrir afborgun. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Við bætum ekki við nöfnum sem eru ekki á lofti hér og birtum ekki umsagnir viðskiptavina.",
-  rvkTo:
     "Verkefnin sem eru sýnd opinberlega eru Draumabílar, bílasala á Fosshálsi 1, 110 Reykjavík, og Kjarnaverk, vefsíða byggingarverktaka. Á síðu Draumabíla er bílaleit, síða um innflutning og reiknivél fyrir afborganir. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Við nefnum ekki aðra viðskiptavini hér og birtum ekki umsagnir.",
+  rvkTo:
+    "Verkefnin sem eru sýnd opinberlega eru Draumabílar, bílasala á Fosshálsi 1, 110 Reykjavík, og Kjarnaverk, vefsíða byggingarverktaka. Á síðu Draumabíla er bílaleit, síða um innflutning og reiknivél fyrir afborganir. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Þruman er vefverslun á Shopify sem er í vinnslu. Við nefnum ekki aðra viðskiptavini hér og birtum ekki umsagnir.",
   llmsFrom:
     "- [Draumabílar](https://wobo.is/verkefni/draumabilar/): verkefni sem er sýnt opinberlega. Bílasala og innflutningur, ekki netverslun.",
   llmsTo:

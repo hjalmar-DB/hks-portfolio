@@ -80,6 +80,8 @@ const write = (f, t) => {
 };
 function mustReplace(hay, from, to, label, done) {
   if (hay.includes(to)) return hay;
+  // scripts/thruman.mjs runs after this one and extends these lists; leave them alone once it has.
+  if (hay.includes("/verkefni/thruman/") || hay.includes("{id:`thruman`,name:")) return hay;
   const markers = done == null ? [] : Array.isArray(done) ? done : [done];
   if (markers.some((s) => hay.includes(s))) return hay;
   if (!hay.includes(from)) throw new Error(`Fann ekki streng: ${label}`);
