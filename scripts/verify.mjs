@@ -92,6 +92,12 @@ check(!fs.existsSync(path.join(root, "blogg", "hvad-fylgir-vefsidu")), "removed 
 const articleSource = parseFrontmatter(read("content/blogg/hvad-kostar-vefsida.md"), "hvad-kostar-vefsida.md");
 validatePost(articleSource.data, "hvad-kostar-vefsida.md");
 check(articleSource.data.draft !== true, "article is still a draft");
+for (const file of ["content/blogg/stofna-vefverslun.md", "content/blogg/hvernig-velja-bokunarkerfi.md"]) {
+  const source = parseFrontmatter(read(file), file);
+  validatePost(source.data, file);
+  check(source.data.draft !== true, `${file} is a draft`);
+  check(!read(file).includes("draft:"), `${file} still has a draft field`);
+}
 check(articleSource.data.slug === "hvad-kostar-vefsida", "article slug changed");
 const rendered = renderMarkdown(articleSource.body);
 check(rendered.html.includes("<h2"), "article markdown did not render an h2");
@@ -109,6 +115,8 @@ check(blog.includes("twitter:title"), "blog twitter title missing");
 check(blog.includes("BreadcrumbList"), "blog breadcrumbs json-ld missing");
 check(blog.includes('href="/blogg/">Blogg</a>'), "blog nav link missing on the blog page");
 check(blog.includes("/blogg/hvad-kostar-vefsida/"), "published article missing from the blog index");
+check(blog.includes("/blogg/stofna-vefverslun/"), "shop article missing from the blog index");
+check(blog.includes("/blogg/hvernig-velja-bokunarkerfi/"), "booking article missing from the blog index");
 check(!blog.includes("hvad-fylgir-vefsidu"), "removed slug leaked into the blog index");
 
 const article = read("blogg/hvad-kostar-vefsida/index.html");
@@ -127,15 +135,45 @@ check(article.includes('"@type":"FAQPage"'), "article FAQPage json-ld missing");
 check(article.includes('rel="canonical" href="https://wobo.is/blogg/hvad-kostar-vefsida/"'), "article canonical missing");
 check(!article.includes("noindex"), "article is noindex");
 
+function checkPublishedArticle(slug, title, description) {
+  const page = read(`blogg/${slug}/index.html`);
+  check(page.includes(`<title>${title} | Wobo blogg</title>`), `${slug} title missing`);
+  check(page.includes(`name="description" content="${description}"`), `${slug} meta description missing`);
+  check(page.includes('"@type":["Article","BlogPosting"]'), `${slug} Article json-ld missing`);
+  check(page.includes('"@type":"FAQPage"'), `${slug} FAQPage json-ld missing`);
+  check(page.includes(`rel="canonical" href="https://wobo.is/blogg/${slug}/"`), `${slug} canonical missing`);
+  check(page.includes('content="index, follow"'), `${slug} is not indexable`);
+  check(!page.includes("noindex"), `${slug} is noindex`);
+  check(!page.includes("draft: true"), `${slug} page leaked draft frontmatter`);
+}
+
+checkPublishedArticle(
+  "stofna-vefverslun",
+  "Hvað kostar að stofna vefverslun? Shopify, WooCommerce eða sérlausn",
+  "Hvað kostar að stofna vefverslun á Íslandi? Shopify, WooCommerce eða sérlausn, greiðslugáttir, vsk og mánaðargjöld. Sérlausn frá 259.000 kr. án vsk.",
+);
+checkPublishedArticle(
+  "hvernig-velja-bokunarkerfi",
+  "Hvernig velur þú bókunarkerfi? Noona, Calendly eða bókanir á eigin vef",
+  "Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Verð, kostir og spurningar sem gott er að spyrja áður en þú velur.",
+);
+
 const feed = read("blogg/feed.xml");
 check(feed.includes("<rss version=\"2.0\">"), "feed is not rss");
 check(feed.includes("<language>is</language>"), "feed language missing");
 check(feed.includes("https://wobo.is/blogg/hvad-kostar-vefsida/"), "feed is missing the article");
+check(feed.includes("https://wobo.is/blogg/stofna-vefverslun/"), "feed is missing the shop article");
+check(feed.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/"), "feed is missing the booking article");
 check(!feed.includes("hvad-fylgir-vefsidu"), "feed still lists the removed post");
 
 const sitemap = read("sitemap.xml");
 check(sitemap.includes("https://wobo.is/blogg/</loc>"), "sitemap is missing /blogg/");
 check(sitemap.includes("https://wobo.is/blogg/hvad-kostar-vefsida/</loc>"), "sitemap is missing the article");
+check(sitemap.includes("https://wobo.is/blogg/stofna-vefverslun/</loc><lastmod>2026-12-07</lastmod>"), "sitemap is missing the shop article");
+check(
+  sitemap.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/</loc><lastmod>2026-12-07</lastmod>"),
+  "sitemap is missing the booking article",
+);
 check(sitemap.includes("<lastmod>2026-11-30</lastmod>"), "sitemap lastmod is not the article date");
 check(sitemap.includes("https://wobo.is/vefsidugerd/"), "sitemap lost an existing url");
 check(!sitemap.includes("hvad-fylgir-vefsidu"), "sitemap still lists the removed post");
@@ -150,6 +188,8 @@ for (const bit of [
   "16.900",
   "https://wobo.is/blogg/",
   "https://wobo.is/blogg/hvad-kostar-vefsida/",
+  "https://wobo.is/blogg/stofna-vefverslun/",
+  "https://wobo.is/blogg/hvernig-velja-bokunarkerfi/",
   "Bókunarkerfi",
   "Reykjavík",
 ]) {
@@ -201,9 +241,12 @@ check(encoded, "client blog payload missing");
 const blogState = encoded ? JSON.parse(decodeURIComponent(encoded[1])) : {};
 check(!blogState.indexHtml?.includes("Greinar koma brátt"), "client blog still shows the empty state");
 check(blogState.indexRobots === "index, follow", "client blog robots are not indexable");
+const publishedSlugs = ["hvad-kostar-vefsida", "stofna-vefverslun", "hvernig-velja-bokunarkerfi"];
 check(
-  Array.isArray(blogState.posts) && blogState.posts.length === 1 && blogState.posts[0].slug === "hvad-kostar-vefsida",
-  "client bundle is missing the published article",
+  Array.isArray(blogState.posts) &&
+    blogState.posts.length === publishedSlugs.length &&
+    publishedSlugs.every((slug) => blogState.posts.some((post) => post.slug === slug)),
+  "client bundle is missing a published article",
 );
 check(js.includes(ownership), "bundle is missing the updated ownership answer");
 check(js.includes("l||`index, follow`"), "live robots default was overwritten");
@@ -266,6 +309,8 @@ const blogRes = await get("/blogg/");
 check(blogRes.response.status === 200, "/blogg/ was not served");
 check(!blogRes.text.includes("Greinar koma brátt"), "/blogg/ still shows the empty state");
 check(blogRes.text.includes("/blogg/hvad-kostar-vefsida/"), "/blogg/ is missing the article");
+check(blogRes.text.includes("/blogg/stofna-vefverslun/"), "/blogg/ is missing the shop article");
+check(blogRes.text.includes("/blogg/hvernig-velja-bokunarkerfi/"), "/blogg/ is missing the booking article");
 check(!blogRes.text.includes("noindex"), "/blogg/ response is noindex");
 
 const articleRes = await get("/blogg/hvad-kostar-vefsida/");
@@ -274,9 +319,24 @@ check(articleRes.text.includes("Hvað kostar vefsíða á Íslandi?"), "article 
 check(articleRes.text.includes('"@type":"FAQPage"'), "article response is missing FAQPage");
 check(!articleRes.text.includes("noindex"), "article response is noindex");
 
+for (const [slug, title] of [
+  ["stofna-vefverslun", "Hvað kostar að stofna vefverslun?"],
+  ["hvernig-velja-bokunarkerfi", "Hvernig velur þú bókunarkerfi?"],
+]) {
+  const res = await get(`/blogg/${slug}/`);
+  check(res.response.status === 200, `${slug} was not served`);
+  check(res.text.includes(title), `${slug} response is missing the title`);
+  check(res.text.includes('"@type":["Article","BlogPosting"]'), `${slug} response is missing Article`);
+  check(res.text.includes('"@type":"FAQPage"'), `${slug} response is missing FAQPage`);
+  check(res.text.includes(`rel="canonical" href="https://wobo.is/blogg/${slug}/"`), `${slug} response canonical missing`);
+  check(!res.text.includes("noindex"), `${slug} response is noindex`);
+}
+
 const feedRes = await get("/blogg/feed.xml");
 check(feedRes.response.status === 200, "feed was not served");
 check(feedRes.text.includes("https://wobo.is/blogg/hvad-kostar-vefsida/"), "served feed is missing the article");
+check(feedRes.text.includes("https://wobo.is/blogg/stofna-vefverslun/"), "served feed is missing the shop article");
+check(feedRes.text.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/"), "served feed is missing the booking article");
 
 server.close();
 
