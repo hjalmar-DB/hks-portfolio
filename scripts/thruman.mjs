@@ -28,11 +28,11 @@ const P = {
   domain: "thruman.is",
   url: "https://thruman.is",
   category: "Vefverslun · Shopify",
-  summary: "Vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Sérsniðið þema, vörulistinn á íslensku.",
+  summary: "Vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Sérsniðið þema og vörulisti á íslensku.",
   intro: "Vefverslun á Shopify fyrir Þrumuna.",
   goal: "Rafmótorhjól, varahlutir, dekk og aukahlutir í einni íslenskri vefverslun.",
-  need: "Þruman er íslensk verslun sem selur rafmótorhjól, varahluti, dekk, hlífðarfatnað og aukahluti. Þar eru meðal annars Torrot rafmótorhjól, varahlutir fyrir Torrot og Sur-Ron, Michelin Starcross dekk, Torrot bremsuklossar, Rockbros hanskar og vörur fyrir bíla. Verslunin þurfti vefverslun þar sem allt þetta er á einum stað, á íslensku.",
-  did: "Við smíðuðum vefverslunina á Shopify, með sérsniðnu þema byggðu á Dawn, í svörtu og rauðu með Montserrat. Hún kom í stað eldri WordPress-síðu. Við skrifuðum íslensku textana, röðuðum vörunum í söfn eftir tegund og vörumerki, bjuggum til vörusíðurnar og tengdum lénið við Cloudflare.",
+  need: "Þruman er íslensk verslun sem selur rafmótorhjól, varahluti, dekk, hlífðarfatnað og aukahluti. Þar fást meðal annars Torrot rafmótorhjól, varahlutir fyrir Torrot og Sur-Ron, Michelin Starcross dekk, Torrot bremsuklossar, Rockbros hanskar og vörur fyrir bíla. Verslunin þurfti vefverslun þar sem allt þetta er á einum stað, á íslensku.",
+  did: "Við smíðuðum vefverslunina á Shopify, með sérsniðnu þema byggðu á Dawn, í svörtu og rauðu, með Montserrat-letri. Hún kom í stað eldri WordPress-síðu. Við skrifuðum íslensku textana, röðuðum vörunum í söfn eftir tegund og vörumerki, bjuggum til vörusíðurnar og tengdum lénið við Cloudflare.",
   now: "Þú velur flokk í valmyndinni eða leitar, skoðar vöru með myndum, verði og stærðum eða gerðum og setur hana í körfuna.",
   colors: ["#0A0B0F", "#E8202A", "#FFFFFF", "#F0B429"],
   fonts: ["Montserrat"],
@@ -50,10 +50,10 @@ const P = {
     {
       key: "Thruman menu",
       category: "Navigation",
-      en: "The menu covers electric bikes, tyres and wheels, accessories, car products, parts, clothing and protection, and brands. Search, account and cart sit in the header, and on a phone the menu opens from a menu icon.",
+      en: "The menu covers electric bikes, tyres and wheels, accessories, car products, parts, clothing and protection, and brands. Search, account and cart sit in the header, and on a phone the menu opens when the menu icon is pressed.",
       title: "Valmynd og flokkar",
       description:
-        "Valmyndin skiptist í rafmótorhjól, dekk og felgur, aukahluti, bílavörur, varahluti, fatnað og hlífar og vörumerki. Leit, aðgangur og karfa eru í hausnum og á símanum opnast valmyndin úr valmyndartákni.",
+        "Valmyndin skiptist í rafmótorhjól, dekk og felgur, aukahluti, bílavörur, varahluti, fatnað og hlífar og vörumerki. Leit, aðgangur og karfa eru í hausnum og í símanum opnast valmyndin þegar ýtt er á valmyndartáknið.",
     },
     {
       key: "Thruman catalogue",
@@ -66,41 +66,41 @@ const P = {
     {
       key: "Thruman products",
       category: "Products",
-      en: "A product page has photos, the price including VAT, stock status, a choice of version or size, and an add-to-cart button. A product sold in several sizes or models is one product with options.",
+      en: "A product page has photos, the price including VAT, stock status, a choice of version or size, and an add-to-cart button. A product sold in more than one size or model is one product with options.",
       title: "Vörusíður",
       description:
-        "Á vörusíðu eru myndir, verð með vsk., lagerstaða, val á útgáfu eða stærð og hnappur til að setja í körfu. Vara sem fæst í fleiri stærðum eða gerðum er ein vara með valmöguleikum.",
+        "Á vörusíðu eru myndir, verð með vsk., lagerstaða, val á útgáfu eða stærð og hnappur til að setja í körfu. Vara sem fæst í fleiri en einni stærð eða gerð er ein vara með valmöguleikum.",
     },
     {
       key: "Thruman filters",
       category: "Search",
-      en: "Collections can be filtered by availability, price, what the product fits, type, brand and size, and sorted. The header has search with a results page.",
+      en: "Collections can be filtered by availability, price, type, brand, size and what the product fits, and sorted. The header has search with a results page.",
       title: "Síur og leit",
       description:
-        "Í söfnunum er hægt að sía eftir framboði, verði, hvað varan passar fyrir, tegund, merki og stærð, og raða vörunum. Leit er í hausnum og leitarsíða sýnir niðurstöður.",
+        "Í söfnunum er hægt að sía eftir framboði, verði, tegund, merki, stærð og því hvað varan passar á, og raða vörunum. Leit er í hausnum og leitarsíða sýnir niðurstöður.",
     },
     {
       key: "Thruman offers",
       category: "Pricing",
-      en: "Products on offer show the earlier price crossed out next to the new price.",
+      en: "On products on offer, the earlier price is shown crossed out next to the new price.",
       title: "Tilboð",
-      description: "Vörur á tilboði sýna fyrra verð yfirstrikað við hliðina á nýja verðinu.",
+      description: "Á vörum á tilboði sést fyrra verð yfirstrikað við hlið nýja verðsins.",
     },
     {
       key: "Thruman SEO",
       category: "SEO",
-      en: "Every product page has an Icelandic title and description and structured product data with price and stock status. The sitemap lists the products and collections.",
+      en: "Every product page comes with an Icelandic title and description and structured product data with price and stock status. The sitemap contains all the products and collections.",
       title: "Leitarvélar",
       description:
-        "Hver vörusíða hefur íslenskan titil og lýsingu og skipulögð vörugögn með verði og lagerstöðu. Vefkortið inniheldur allar vörur og söfn.",
+        "Hver vörusíða er með íslenskan titil og lýsingu og skipulögð vörugögn með verði og lagerstöðu. Í vefkortinu eru allar vörur og söfn.",
     },
     {
       key: "Thruman theme",
       category: "Design",
-      en: "A custom theme built on Shopify Dawn, in black, red and white with Montserrat. The shop works on phones, with one column of category tiles and a menu icon.",
+      en: "A custom theme built on Shopify Dawn, in black, red and white, with Montserrat type. The shop works on phones, with one column of category tiles and a menu icon.",
       title: "Þema og sími",
       description:
-        "Sérsniðið þema byggt á Dawn. Svart, rautt og hvítt með Montserrat. Verslunin er löguð að símum, með flokkaspjöldin í einum dálki.",
+        "Sérsniðið þema byggt á Dawn. Svart, rautt og hvítt, með Montserrat-letri. Verslunin er löguð að símum, með flokkaspjöldin í einum dálki.",
     },
     {
       key: "Thruman contact",
@@ -154,6 +154,69 @@ const COPY = {
   shopFrom: "Við sýnum ekki verslun í safninu hér. Draumabílar er bílasíða, ekki netverslun.",
   shopTo: "Þruman er vefverslun á Shopify sem við smíðuðum. Draumabílar er bílasíða, ekki netverslun.",
 };
+
+
+function siteObject() {
+  return `{id:${t(ID)},name:${t(P.name)},domain:${t(P.domain)},url:${t(P.url)},status:\`live\`,category:\`E-commerce\`,description:\`Icelandic Shopify webshop for electric dirt bikes, parts, tyres, riding gear and car accessories. Custom theme in black and red, Icelandic product pages, mobile friendly.\`,keywords:[\`webshop\`,\`shopify\`,\`electric bikes\`,\`thruman\`],palette:[\`#E8202A\`,\`#0A0B0F\`,\`#FFFFFF\`],colors:[${P.colors.map(t).join(",")}],fonts:[${P.fonts.map(t).join(",")}],stack:[${P.stack.map(t).join(",")}],integrations:[${P.integrations.map((i) => `{title:${t(i.key)},category:${t(i.category)},description:${t(i.en)}}`).join(",")}]}`;
+}
+
+function crObject() {
+  return `${ID}:{category:${t(P.category)},summary:${t(P.summary)},intro:${t(P.intro)},goal:${t(P.goal)},builtLead:\`Þetta er á síðunni.\`,case:{need:${t(P.need)},did:${t(P.did)},now:${t(P.now)}}}`;
+}
+
+function shotsObject() {
+  const shotObj = (x, device) => `{src:${t(x.src)},label:${t(x.enLabel)},device:\`${device}\`,width:${x.width},height:${x.height}}`;
+  return `${ID}:{shots:[${[shotObj(IMG.hero, "desktop"), shotObj(IMG.categories, "desktop"), shotObj(IMG.product, "desktop"), shotObj(IMG.mobileHome, "mobile"), shotObj(IMG.mobileProduct, "mobile")].join(",")}]}`;
+}
+
+function objectEnd(js, open) {
+  let depth = 0;
+  let q = null;
+  for (let i = open; i < js.length; i++) {
+    const c = js[i];
+    if (q) {
+      if (c === "\\") i++;
+      else if (c === q) q = null;
+      continue;
+    }
+    if (c === "`" || c === '"' || c === "'") q = c;
+    else if (c === "{") depth++;
+    else if (c === "}" && --depth === 0) return i + 1;
+  }
+  throw new Error("Fann ekki enda á hlut");
+}
+
+function replaceObject(js, needle, braceOffset, text, label) {
+  const at = js.indexOf(needle);
+  if (at < 0) throw new Error(`Fann ekki: ${label}`);
+  const open = at + braceOffset;
+  if (js[open] !== "{") throw new Error(`Rangur upphafspunktur: ${label}`);
+  const end = objectEnd(js, open);
+  return js.slice(0, at) + text + js.slice(end);
+}
+
+function refreshBundle(js) {
+  const siteNeedle = `{id:${t(ID)},name:`;
+  js = replaceObject(js, siteNeedle, 0, siteObject(), "thruman site");
+  js = replaceObject(js, `${ID}:{category:`, `${ID}:`.length, crObject(), "thruman cr");
+  js = replaceObject(js, `${ID}:{shots:`, `${ID}:`.length, shotsObject(), "thruman shots");
+  const keys = P.integrations.map((i) => i.key);
+  for (const k of keys) {
+    const needle = `${JSON.stringify(k)}:{title:`;
+    let at;
+    while ((at = js.indexOf(needle)) >= 0) {
+      const open = at + needle.length - "{title:".length;
+      let end = objectEnd(js, open);
+      if (js[end] === ",") end++;
+      js = js.slice(0, at) + js.slice(end);
+    }
+  }
+  const dr = P.integrations.map((i) => `${JSON.stringify(i.key)}:{title:${t(i.title)},description:${t(i.description)}}`).join(",");
+  const anchor = '"Service pages":{title:`Þjónustusíður`';
+  if (!js.includes(anchor)) throw new Error("Fann ekki Service pages í dr");
+  js = js.replace(anchor, () => `${dr},${anchor}`);
+  return js;
+}
 
 function patchBundle(js) {
   const siteObj = `{id:${t(ID)},name:${t(P.name)},domain:${t(P.domain)},url:${t(P.url)},status:\`live\`,category:\`E-commerce\`,description:\`Icelandic Shopify webshop for electric dirt bikes, parts, tyres, riding gear and car accessories. Custom theme in black and red, Icelandic product pages, mobile friendly.\`,keywords:[\`webshop\`,\`shopify\`,\`electric bikes\`,\`thruman\`],palette:[\`#E8202A\`,\`#0A0B0F\`,\`#FFFFFF\`],colors:[${P.colors.map(t).join(",")}],fonts:[${P.fonts.map(t).join(",")}],stack:[${P.stack.map(t).join(",")}],integrations:[${P.integrations.map((i) => `{title:${t(i.key)},category:${t(i.category)},description:${t(i.en)}}`).join(",")}]}`;
@@ -209,6 +272,7 @@ function patchBundle(js) {
     "vefverslun links",
     "label:`Þruman`}]},{path:`/vefsidugerd-reykjavik/`",
   );
+  if (js.includes(`{id:${t(ID)},name:`)) js = refreshBundle(js);
   if (!js.includes(MARK)) js = js.replace("/*WOBO_ISLENSKUR*/", "/*WOBO_ISLENSKUR*/" + MARK);
   return js;
 }
