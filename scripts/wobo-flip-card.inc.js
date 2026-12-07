@@ -7,7 +7,7 @@ function WOBOFlipCard({site:e,copy:t,shot:n,soon:r}){
       (0,A.jsxs)("div",{className:"project-card-inner",children:[
         (0,A.jsx)("div",{className:"project-card-face project-card-front",inert:i||void 0,children:
           (0,A.jsxs)("button",{type:"button",className:"project-card-toggle",ref:c,"aria-expanded":i,"aria-controls":f,onClick:()=>p(!0),children:[
-            n?(0,A.jsx)("img",{src:n.src,width:n.width,height:n.height,alt:"Skjámynd af "+(e.id==="draumabilar"?"vef Draumabíla":e.id==="kjarnaverk"?"vef Kjarnaverks":e.name)+". "+(t&&t.summary||"Verkefni hjá Wobo."),loading:"lazy",decoding:"async"}):(0,A.jsx)("span",{className:"work-empty",children:e.name}),
+            n?(0,A.jsx)("img",{src:n.src,width:n.width,height:n.height,alt:"Skjámynd af "+(e.id==="draumabilar"?"vef Draumabíla":e.id==="kjarnaverk"?"vef Kjarnaverks":e.id==="thruman"?"vefverslun Þrumunnar":e.name)+". "+(t&&t.summary||"Verkefni hjá Wobo."),loading:"lazy",decoding:"async"}):(0,A.jsx)("span",{className:"work-empty",children:e.name}),
             (0,A.jsx)("span",{className:"project-card-name",children:e.name}),
             (0,A.jsx)("span",{className:"project-card-hint","aria-hidden":"true",children:"Smelltu til að sjá meira"})
           ]})

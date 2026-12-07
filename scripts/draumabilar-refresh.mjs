@@ -19,9 +19,9 @@ const URL_PATH = `/verkefni/${ID}/`;
 
 const IMG = {
   logo: "/assets/logo-lh77_blx.png",
-  hero: { src: "/assets/hero-Draum27a.webp", width: 1400, height: 875, label: "Forsíða", enLabel: "Home" },
-  inventory: { src: "/assets/inventory-Draum27a.webp", width: 1400, height: 875, label: "Bílar", enLabel: "Inventory" },
-  mobile: { src: "/assets/mobile-Draum27a.webp", width: 390, height: 844, label: "Forsíða", enLabel: "Home" },
+  hero: { src: "/assets/hero-Draum27b.webp", width: 1400, height: 875, label: "Forsíða", enLabel: "Home" },
+  inventory: { src: "/assets/inventory-Draum27b.webp", width: 1400, height: 875, label: "Bílar", enLabel: "Inventory" },
+  mobile: { src: "/assets/mobile-Draum27b.webp", width: 390, height: 844, label: "Forsíða", enLabel: "Home" },
 };
 
 const P = {
@@ -36,8 +36,8 @@ const P = {
   goal: "Bílarnir, innflutningurinn og þjónustan á einum stað.",
   builtLead: "Þetta er á síðunni. Við höfum engar sölutölur.",
   need: "Draumabílar er bílasala á Fosshálsi 1, 110 Reykjavík.",
-  did: "Á draumabilar.is eru listar yfir bíla til sölu, bíla á staðnum og bíla til innflutnings, leit og síur, fjármögnunarreiknir, eyðublað til að selja eða skipta, og síður um innflutning, afhendingar og fyrirtækið.",
-  now: "Hægt er að leita og sía, reikna mánaðargreiðslu, vista bíla og bera þá saman, senda fyrirspurn og stofna aðgang til að fylgjast með bíl í sölu eða innflutningi. Bílar á leiðinni eru á sérstökum lista. Kort á forsíðunni sýnir hvar bílasalan er. Hér eru engar sölutölur birtar.",
+  did: "Á draumabilar.is eru listar yfir bíla til sölu, bíla á staðnum og bíla til innflutnings, leit og síur, fjármögnunarreiknir, eyðublað til að selja eða skipta, og síður um innflutning, afhendingar og fyrirtækið, með opnunartíma, korti og leiðbeiningum um bílastæði.",
+  now: "Hægt er að leita og sía, reikna mánaðargreiðslu, vista bíla og bera þá saman, senda fyrirspurn og stofna aðgang til að fylgjast með bíl í sölu eða innflutningi. Bílar á leiðinni eru á sérstökum lista. Hægt er að deila bíl á Facebook, sjá svipaða bíla og skipta á milli ljóss og dökks útlits. Forsíðan sýnir hvort bílasalan er opin núna og kort sýnir hvar hún er. Hér eru engar sölutölur birtar.",
   enDescription:
     "Car dealer at Fossháls 1, 110 Reykjavík. Sells cars on the lot.",
   colors: ["#0C3C5C", "#5DB6D0", "#f4f7fa", "#22272b"],
@@ -114,9 +114,39 @@ const P = {
     {
       key: "Google reviews and map",
       category: "Reviews",
-      en: "The homepage shows a Google rating and links out to the lot on Google Maps.",
+      en: "The homepage shows a Google rating, whether the dealership is open right now, and links out to the lot on Google Maps.",
       title: "Umsagnir og kort",
-      description: "Forsíðan sýnir einkunn frá Google og kort sem sýnir hvar bílasalan er.",
+      description: "Forsíðan sýnir einkunn frá Google, hvort bílasalan er opin núna og kort sem sýnir hvar hún er.",
+    },
+    {
+      key: "Price drops",
+      category: "Pricing",
+      en: "Cars with a lowered price are marked in the list. The car page shows the earlier price and the date it was lowered.",
+      title: "Lækkað verð",
+      description: "Bílar með lækkað verð eru merktir á listanum. Á síðu bílsins sést fyrra verð og hvenær verðið var lækkað.",
+    },
+    {
+      key: "Share and similar cars",
+      category: "Sharing",
+      en: "A car page can be shared on Facebook or copied as a link, and lists similar cars in the same price range. Cars that can be imported also have a short form for visitors who cannot find the right car, with year and price range.",
+      title: "Deila og svipaðir bílar",
+      description:
+        "Á síðu bíls er hægt að deila honum á Facebook eða afrita hlekkinn, og þar eru svipaðir bílar í sama verðflokki. Á síðum bíla sem hægt er að flytja inn er líka eyðublað fyrir þá sem finna ekki réttan bíl, með árgerð og verðbili.",
+    },
+    {
+      key: "About and parking",
+      category: "Contact",
+      en: "An about page shows opening hours, a map and directions to the two parking areas, and a form for general enquiries.",
+      title: "Um okkur og bílastæði",
+      description: "Síða um bílasöluna sýnir opnunartíma, kort og leiðbeiningar um bílastæðin tvö, og þar er eyðublað fyrir almennar fyrirspurnir.",
+    },
+    {
+      key: "Phone layout and themes",
+      category: "Design",
+      en: "On a phone a tab bar sits at the bottom of the screen. Visitors can switch between light and dark themes, and a seasonal look such as Christmas can be switched on and off.",
+      title: "Sími og útlit",
+      description:
+        "Á símanum er stika neðst á skjánum með forsíðu, bílum, vistuðum bílum og innskráningu. Hægt er að skipta á milli ljóss og dökks útlits, og árstíðabundið útlit, eins og jólaútlit, er hægt að kveikja og slökkva á.",
     },
     {
       key: "Deliveries",
@@ -137,13 +167,13 @@ const P = {
 
 const COPY = {
   vefFrom:
-    "Tvö verkefni eru opin hér: Draumabílar og Kjarnaverk. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit, innflutningi og fjármögnunarreikni. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Við birtum ekki sölutölur og bætum ekki við nöfnum sem eru ekki sýnd.",
-  vefTo:
     "Hér má skoða tvö verkefni: Draumabíla og Kjarnaverk. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit, innflutningi og fjármögnunarreikni. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Við birtum ekki sölutölur og nefnum ekki aðra viðskiptavini.",
+  vefTo:
+    "Hér má skoða þrjú verkefni: Draumabíla, Kjarnaverk og Þrumuna. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit, innflutningi og fjármögnunarreikni. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Þruman er vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Við birtum ekki sölutölur og nefnum ekki aðra viðskiptavini.",
   rvkFrom:
-    "Verkefnin sem eru sýnd opinberlega eru Draumabílar, bílasala á Fosshálsi 1, 110 Reykjavík, og Kjarnaverk, vefsíða byggingarverktaka. Á síðu Draumabíla er leit að bílum, innflutningur og reiknir fyrir afborgun. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Við bætum ekki við nöfnum sem eru ekki á lofti hér og birtum ekki umsagnir viðskiptavina.",
-  rvkTo:
     "Verkefnin sem eru sýnd opinberlega eru Draumabílar, bílasala á Fosshálsi 1, 110 Reykjavík, og Kjarnaverk, vefsíða byggingarverktaka. Á síðu Draumabíla er bílaleit, síða um innflutning og reiknivél fyrir afborganir. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Við nefnum ekki aðra viðskiptavini hér og birtum ekki umsagnir.",
+  rvkTo:
+    "Verkefnin sem eru sýnd opinberlega eru Draumabílar, bílasala á Fosshálsi 1, 110 Reykjavík, Kjarnaverk, vefsíða byggingarverktaka, og Þruman, vefverslun. Á síðu Draumabíla er bílaleit, síða um innflutning og reiknivél fyrir afborganir. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Þruman er vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Við nefnum ekki aðra viðskiptavini hér og birtum ekki umsagnir.",
   llmsFrom:
     "- [Draumabílar](https://wobo.is/verkefni/draumabilar/): verkefni sem er sýnt opinberlega. Bílasala og innflutningur, ekki netverslun.",
   llmsTo:

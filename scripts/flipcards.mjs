@@ -26,7 +26,7 @@ const PROJECTS = [
     category: "Vefþróun · Bílasala",
     summary:
       "Vefsíða fyrir bílasölu. Leit, innflutningur, fjármögnun og aðgangur fyrir viðskiptavini.",
-    src: "/assets/hero-Draum27a.webp",
+    src: "/assets/hero-Draum27b.webp",
     width: 1400,
     height: 875,
     tech: ["HTML, CSS og JavaScript", "Node.js", "JSON-viðmót fyrir bíla", "Render", "Cloudflare"],
@@ -37,13 +37,26 @@ const PROJECTS = [
     id: "kjarnaverk",
     name: "Kjarnaverk",
     category: "Vefsíðuhönnun · Vefþróun",
-    summary: "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka. Þjónusta, verk og beiðni um tilboð.",
-    src: "/assets/hero-2BSGACTj.webp",
+    summary: "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka. Þjónusta í fimm flokkum, verk og beiðni um tilboð.",
+    src: "/assets/hero-Kjarn27.webp",
     width: 1400,
     height: 875,
     tech: ["HTML, CSS og JavaScript", "Cloudflare"],
-    colors: ["#16163a", "#25255f", "#F1592A", "#F6F3EC"],
+    colors: ["#16163A", "#25265D", "#F05A2B", "#F6F3EC"],
     fonts: "Montserrat, Schibsted Grotesk",
+  },
+  {
+    id: "thruman",
+    name: "Þruman",
+    category: "Vefverslun · Shopify",
+    summary:
+      "Vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Sérsniðið þema, vörulistinn á íslensku.",
+    src: "/assets/hero-Thruman27.webp",
+    width: 1400,
+    height: 875,
+    tech: ["Shopify", "Liquid", "HTML, CSS og JavaScript", "Cloudflare"],
+    colors: ["#0A0B0F", "#E8202A", "#FFFFFF", "#F0B429"],
+    fonts: "Montserrat",
   },
 ];
 
@@ -65,7 +78,7 @@ function esc(s) {
 }
 
 function cardHtml(p) {
-  const altOf = { draumabilar: "vef Draumabíla", kjarnaverk: "vef Kjarnaverks" };
+  const altOf = { draumabilar: "vef Draumabíla", kjarnaverk: "vef Kjarnaverks", thruman: "vefverslun Þrumunnar" };
   const alt = `Skjámynd af ${altOf[p.id] || p.name}. ${p.summary}`;
   const backId = `project-card-back-${p.id}`;
   const swatches = p.colors
@@ -75,7 +88,7 @@ function cardHtml(p) {
     )
     .join("");
   const tech = esc(p.tech.join(" · "));
-  return `<li class="project-card"><div class="project-card-scene"><div class="project-card-inner"><div class="project-card-face project-card-front"><button type="button" class="project-card-toggle" aria-expanded="false" aria-controls="${backId}"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${esc(alt)}" loading="lazy" decoding="async"><span class="project-card-name">${esc(p.name)}</span><span class="project-card-hint" aria-hidden="true">Smelltu til að sjá meira</span></button></div><div class="project-card-face project-card-back" id="${backId}" inert=""><div class="project-card-back-body"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.category)}</p><p>${esc(p.summary)}</p><p class="meta">Tækni</p><p class="project-card-tech">${tech}</p><p class="meta">Litir</p><ul class="project-card-swatches">${swatches}</ul><p class="meta">Letur</p><p>${esc(p.fonts)}</p></div><div class="project-card-back-actions"><a class="button solid" href="/verkefni/${p.id}/" data-discover="true">Skoða verkefni</a><button type="button" class="project-card-unflip" aria-label="Fletta spjaldi aftur">↺</button></div></div></div></div></li>`;
+  return `<li class="project-card"><div class="project-card-scene"><div class="project-card-inner"><div class="project-card-face project-card-front"><button type="button" class="project-card-toggle" aria-expanded="false" aria-controls="${backId}"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${esc(alt)}" loading="lazy" decoding="async"><span class="project-card-name">${esc(p.name)}</span><span class="project-card-hint" aria-hidden="true">Smelltu til að sjá meira</span></button></div><div class="project-card-face project-card-back" id="${backId}" inert=""><div class="project-card-back-body"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.category)}</p>${p.soon ? '<p class="status-pill">Í vinnslu</p>' : ""}<p>${esc(p.summary)}</p><p class="meta">Tækni</p><p class="project-card-tech">${tech}</p><p class="meta">Litir</p><ul class="project-card-swatches">${swatches}</ul><p class="meta">Letur</p><p>${esc(p.fonts)}</p></div><div class="project-card-back-actions"><a class="button solid" href="/verkefni/${p.id}/" data-discover="true">Skoða verkefni</a><button type="button" class="project-card-unflip" aria-label="Fletta spjaldi aftur">↺</button></div></div></div></div></li>`;
 }
 
 const LIST_HTML_TO = `<ol class="work-list flip-grid">${PROJECTS.map(cardHtml).join("")}</ol>`;

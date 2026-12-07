@@ -15,12 +15,13 @@ const URL_PATH = `/verkefni/${ID}/`;
 
 const IMG = {
   logo: "/assets/logo-EMovAiZV.svg",
-  hero: { src: "/assets/hero-2BSGACTj.webp", width: 1400, height: 875 },
-  services: { src: "/assets/services-3sYGQDQB.webp", width: 1400, height: 875 },
-  mobile: { src: "/assets/mobile-LpRGUheS.webp", width: 390, height: 844 },
-  poster: "/assets/kjarnaverk-grid-poster.webp",
-  videoWebm: "/assets/kjarnaverk-grid.webm",
-  videoMp4: "/assets/kjarnaverk-grid.mp4",
+  hero: { src: "/assets/hero-Kjarn27.webp", width: 1400, height: 875 },
+  services: { src: "/assets/thjonusta-Kjarn27.webp", width: 1400, height: 875 },
+  brand: { src: "/assets/merki-Kjarn27.webp", width: 1400, height: 875 },
+  mobile: { src: "/assets/mobile-Kjarn27.webp", width: 390, height: 844 },
+  poster: "/assets/kjarnaverk-grid-v27-poster.webp",
+  videoWebm: "/assets/kjarnaverk-grid-v27.webm",
+  videoMp4: "/assets/kjarnaverk-grid-v27.mp4",
 };
 
 const P = {
@@ -28,23 +29,25 @@ const P = {
   domain: "kjarnaverk.is",
   url: "https://kjarnaverk.is",
   category: "Vefsíðuhönnun · Vefþróun",
-  summary: "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka. Þjónusta, verk og beiðni um tilboð.",
+  summary: "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka. Þjónusta í fimm flokkum, verk og beiðni um tilboð.",
   intro:
     "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka sem tekur að sér stærri og minni verkefni.",
   goal: "Þjónustan, verkin og beiðni um tilboð á einni síðu.",
-  need: "Kjarnaverk ehf. er byggingarverktaki sem tekur að sér stærri og minni verkefni, til dæmis húsbyggingar, byggingarstjórn, epoxýgólf, þakviðgerðir og vinnubúðir.",
-  did: "Á kjarnaverk.is eru þjónustusíða, verkasíða með myndum, síða um fyrirtækið og beiðni um tilboð.",
-  now: "Þjónustan er á einni síðu og verkin í myndasafni. Hægt er að hringja beint eða senda beiðni um tilboð. Engar tölur um verk eða viðskiptavini eru birtar hér.",
-  colors: ["#16163a", "#25255f", "#F1592A", "#F6F3EC"],
+  need: "Kjarnaverk ehf. er byggingarverktaki sem tekur að sér stærri og minni verkefni, til dæmis húsbyggingar, byggingarstjórn, epoxýgólf, þakviðgerðir og innanhússframkvæmdir.",
+  did: "Á kjarnaverk.is er þjónustan í fimm flokkum og hver þjónusta hefur sína síðu. Þar eru líka verkasíða með myndum, síða um fyrirtækið, beiðni um tilboð, samskiptasíða og síða með merki og merkihandbók.",
+  now: "Þú sérð fimm þjónustuflokka á forsíðunni, opnar síðu fyrir hverja þjónustu, skoðar verkin í myndasafni og sendir beiðni um tilboð eða hringir. Engar tölur um verk eða viðskiptavini eru birtar hér.",
+  colors: ["#16163A", "#25265D", "#F05A2B", "#F6F3EC"],
   fonts: ["Montserrat", "Schibsted Grotesk"],
+  enDescription:
+    "General building contractor. New builds, maintenance and renovation, interior work, site and construction management, building materials.",
   integrations: [
     {
       key: "Kjarnaverk services",
       category: "Services",
-      en: "A services page lists site management, construction management, epoxy floors, roof repairs, windows and doors, custom-built houses, site huts, foundations, steel-frame buildings and building materials.",
+      en: "Five service categories: new builds, maintenance and renovation, interior work, site and construction management, and building materials. Each service, such as epoxy floors, roof repairs, windows and doors, fitted interiors and construction management, has its own page with a button to ask for a quote.",
       title: "Þjónusta",
       description:
-        "Síða með lista yfir verkstjórn, byggingarstjórn, epoxýgólf, þakviðgerðir, glugga og hurðir, sérsmíðuð hús, vinnubúðir, dregara og undirstöður, stálgrindarhús og byggingarvörur.",
+        "Fimm flokkar: nýbyggingar, viðhald og endurbætur, innanhússframkvæmdir, verkstjórn og byggingarstjórn og byggingarvörur. Hver þjónusta, eins og epoxýgólf, þakskipti, gluggar og hurðir, innréttingar og byggingarstjórn, hefur sína síðu með hnappi til að fá tilboð.",
     },
     {
       key: "Kjarnaverk gallery",
@@ -70,6 +73,21 @@ const P = {
       description:
         "Síða um það sem fyrirtækið sérhæfir sig í, með spurningum og svörum um verkin.",
     },
+    {
+      key: "Kjarnaverk brand page",
+      category: "Brand",
+      en: "A brand page with the logo versions, the brand guide, colours and fonts, and a logo pack to download.",
+      title: "Merki",
+      description:
+        "Síða með merki Kjarnaverks í mismunandi útgáfum, merkihandbók með litum og letri og merkjapakka til að sækja.",
+    },
+    {
+      key: "Kjarnaverk phone bar",
+      category: "Mobile",
+      en: "On a phone, the Call and Get a quote buttons stay at the bottom of the screen.",
+      title: "Sími",
+      description: "Á símanum eru hnapparnir Hringja og Fá tilboð fastir neðst á skjánum.",
+    },
   ],
 };
 
@@ -80,11 +98,16 @@ const write = (f, t) => {
 };
 function mustReplace(hay, from, to, label, done) {
   if (hay.includes(to)) return hay;
+  // Once the project is in the bundle, refreshBundle() owns its data. Nothing to insert again.
+  if (hay.includes(KJ_SITE)) return hay;
+  // scripts/thruman.mjs runs after this one and extends these lists; leave them alone once it has.
+  if (hay.includes("/verkefni/thruman/") || hay.includes("{id:`thruman`,name:")) return hay;
   const markers = done == null ? [] : Array.isArray(done) ? done : [done];
   if (markers.some((s) => hay.includes(s))) return hay;
   if (!hay.includes(from)) throw new Error(`Fann ekki streng: ${label}`);
   return hay.split(from).join(to);
 }
+const KJ_SITE = "{id:`kjarnaverk`,name:`Kjarnaverk`";
 const t = (s) => "`" + s.replace(/\\/g, "\\\\").replace(/`/g, "\\`").replace(/\$\{/g, "\\${") + "`";
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escAttr = (s) => esc(s).replace(/"/g, "&quot;");
@@ -117,6 +140,73 @@ const COPY = {
   rvkTo:
     "Verkefnin sem eru sýnd opinberlega eru Draumabílar, bílasala á Fosshálsi 1, 110 Reykjavík, og Kjarnaverk, vefsíða byggingarverktaka. Á síðu Draumabíla er leit að bílum og reiknir fyrir afborgun. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Við bætum ekki við nöfnum sem eru ekki á lofti hér og birtum ekki umsagnir viðskiptavina.",
 };
+
+function siteObject() {
+  return `{id:${t(ID)},name:${t(P.name)},domain:${t(P.domain)},url:${t(P.url)},status:\`live\`,category:\`Construction\`,description:${t(P.enDescription)},keywords:[\`construction\`,\`contractor\`,\`building\`,\`kjarnaverk\`],palette:[\`#F05A2B\`,\`#25265D\`,\`#16163A\`],colors:[${P.colors.map(t).join(",")}],fonts:[${P.fonts.map(t).join(",")}],stack:[\`Custom HTML, CSS, and JavaScript\`,\`Cloudflare\`],integrations:[${P.integrations.map((i) => `{title:${t(i.key)},category:${t(i.category)},description:${t(i.en)}}`).join(",")}]}`;
+}
+
+function crObject() {
+  return `${ID}:{category:${t(P.category)},summary:${t(P.summary)},intro:${t(P.intro)},goal:${t(P.goal)},builtLead:\`Þetta er á síðunni.\`,case:{need:${t(P.need)},did:${t(P.did)},now:${t(P.now)}}}`;
+}
+
+function shotsObject() {
+  const d = (x, label) => `{src:${t(x.src)},label:\`${label}\`,device:\`desktop\`,width:${x.width},height:${x.height}}`;
+  const m = `{src:${t(IMG.mobile.src)},label:\`Home\`,device:\`mobile\`,width:${IMG.mobile.width},height:${IMG.mobile.height},video:${t(IMG.videoMp4)},videoWebm:${t(IMG.videoWebm)},poster:${t(IMG.poster)},caption:\`Forsíða · Hnitanet til viðmiðunar\`}`;
+  return `${ID}:{logo:${t(IMG.logo)},shots:[${d(IMG.hero, "Home")},${d(IMG.services, "Services")},${d(IMG.brand, "Brand")},${m}]}`;
+}
+
+// End index (exclusive) of the {...} object that starts at js[open], aware of template literals and quotes.
+function objectEnd(js, open) {
+  let depth = 0;
+  let q = null;
+  for (let i = open; i < js.length; i++) {
+    const c = js[i];
+    if (q) {
+      if (c === "\\") i++;
+      else if (c === q) q = null;
+      continue;
+    }
+    if (c === "`" || c === '"' || c === "'") q = c;
+    else if (c === "{") depth++;
+    else if (c === "}" && --depth === 0) return i + 1;
+  }
+  throw new Error("Fann ekki enda á hlut");
+}
+
+function replaceObject(js, needle, braceOffset, text, label) {
+  const at = js.indexOf(needle);
+  if (at < 0) throw new Error(`Fann ekki: ${label}`);
+  const open = at + braceOffset;
+  if (js[open] !== "{") throw new Error(`Rangur upphafspunktur: ${label}`);
+  const end = objectEnd(js, open);
+  const startAt = needle.endsWith(":") || braceOffset > 0 ? at : open;
+  return js.slice(0, at) + text + js.slice(end);
+}
+
+const KJ_DR_OLD = ["Kjarnaverk services", "Kjarnaverk gallery", "Kjarnaverk quote request", "Kjarnaverk about"];
+
+function refreshBundle(js) {
+  js = replaceObject(js, KJ_SITE, 0, siteObject(), "kjarnaverk site");
+  js = replaceObject(js, `${ID}:{category:\`Vefsíðuhönnun · Vefþróun\``, `${ID}:`.length, crObject(), "kjarnaverk cr");
+  js = replaceObject(js, `${ID}:{logo:`, `${ID}:`.length, shotsObject(), "kjarnaverk shots");
+  // Integration text: drop the old Kjarnaverk entries, then add the current ones before "Service pages".
+  const keys = [...new Set([...KJ_DR_OLD, ...P.integrations.map((i) => i.key)])];
+  for (const k of keys) {
+    const needle = `${JSON.stringify(k)}:{title:`;
+    let at;
+    while ((at = js.indexOf(needle)) >= 0) {
+      const open = at + needle.length - "{title:".length;
+      let end = objectEnd(js, open);
+      if (js[end] === ",") end++;
+      js = js.slice(0, at) + js.slice(end);
+    }
+  }
+  const dr = P.integrations.map((i) => `${JSON.stringify(i.key)}:{title:${t(i.title)},description:${t(i.description)}}`).join(",");
+  const anchor = '"Service pages":{title:`Þjónustusíður`';
+  if (!js.includes(anchor)) throw new Error("Fann ekki Service pages í dr");
+  js = js.replace(anchor, () => `${dr},${anchor}`);
+  return js;
+}
 
 function patchBundle(js) {
   const siteObj = `{id:${t(ID)},name:${t(P.name)},domain:${t(P.domain)},url:${t(P.url)},status:\`live\`,category:\`Construction\`,description:\`General building contractor. Houses, site and construction management, epoxy floors, roof repairs, windows and doors, site huts.\`,keywords:[\`construction\`,\`contractor\`,\`building\`,\`kjarnaverk\`],palette:[\`#F1592A\`,\`#25255f\`,\`#16163a\`],colors:[${P.colors.map(t).join(",")}],fonts:[${P.fonts.map(t).join(",")}],stack:[\`Custom HTML, CSS, and JavaScript\`,\`Cloudflare\`],integrations:[${P.integrations.map((i) => `{title:${t(i.key)},category:${t(i.category)},description:${t(i.en)}}`).join(",")}]}`;
@@ -171,7 +261,7 @@ function patchBundle(js) {
     "{href:`/verkefni/draumabilar/`,label:`Draumabílar`},{href:`/verkefni/kjarnaverk/`,label:`Kjarnaverk`}]},{path:`/bokunarkerfi-og-crm/`",
     "reykjavik links",
   );
-  return js;
+  return refreshBundle(js);
 }
 
 const relatedFrom = '<li><a href="/verkefni/draumabilar/" data-discover="true">Draumabílar</a></li></ul></nav>';
@@ -261,7 +351,7 @@ function writeProjectPage() {
     `<figure><img width="${s.width}" height="${s.height}" loading="lazy" decoding="async" alt="${P.name}, ${label}, ${loc}" src="${s.src}"><figcaption class="meta">${label}</figcaption></figure>`;
   const swatches = P.colors.map((c) => `<li><span class="swatch" style="background: ${hexRgb(c)};"></span><span class="meta">${c}</span></li>`).join("");
   const phoneFig = `<figure class="shot-phone"><video class="shot-video" width="390" height="844" autoplay="" loop="" playsinline="" preload="metadata" poster="${IMG.poster}" data-shot-video=""><source src="${IMG.videoWebm}" type="video/webm"><source src="${IMG.videoMp4}" type="video/mp4"></video><img class="shot-fallback" width="${IMG.mobile.width}" height="${IMG.mobile.height}" loading="lazy" decoding="async" alt="Kjarnaverk, Forsíða, farsími" src="${IMG.mobile.src}"><figcaption class="meta">Forsíða · Hnitanet til viðmiðunar</figcaption></figure>`;
-  const main = `<main id="efni" tabindex="-1"><article class="project-page"><nav class="crumbs" aria-label="Brauðmolaslóð"><ol><li><a href="/" data-discover="true">Forsíða</a></li><li><a href="/#verkefni" data-discover="true">Verkefni</a></li><li><span aria-current="page">${P.name}</span></li></ol></nav><img class="project-cover" width="${IMG.hero.width}" height="${IMG.hero.height}" alt="${P.name}, forsíða á tölvuskjá" decoding="async" src="${IMG.hero.src}"><p class="meta">${esc(P.category)}</p><h1>${P.name}</h1><section><h2>Þörfin</h2><p>${esc(P.need)}</p></section><section><h2>Hvað við gerðum</h2><p>${esc(P.did)}</p></section><section><h2>Hvað síðan gerir núna</h2><p>${esc(P.now)}</p><ul class="feature-list">${feature}</ul></section><section><h2>Tölva</h2><div class="shot-grid">${fig(IMG.hero, "Forsíða", P.name, "tölva")}${fig(IMG.services, "Þjónusta", P.name, "tölva")}</div></section><section><h2>Farsími</h2><div class="shot-grid phones">${phoneFig}</div></section><section><h2>Litir og letur</h2><ul class="swatches">${swatches}</ul><p>Letur: ${P.fonts.join(", ")}</p></section><section><h2>Tækni</h2><ul><li>HTML, CSS og JavaScript</li><li>Cloudflare</li></ul></section><p><a class="button solid" href="${P.url}" target="_blank" rel="noopener noreferrer">Skoða vefsíðuna<span class="sr-only"> (opnast í nýjum flipa)</span></a></p></article></main>`;
+  const main = `<main id="efni" tabindex="-1"><article class="project-page"><nav class="crumbs" aria-label="Brauðmolaslóð"><ol><li><a href="/" data-discover="true">Forsíða</a></li><li><a href="/#verkefni" data-discover="true">Verkefni</a></li><li><span aria-current="page">${P.name}</span></li></ol></nav><img class="project-cover" width="${IMG.hero.width}" height="${IMG.hero.height}" alt="${P.name}, forsíða á tölvuskjá" decoding="async" src="${IMG.hero.src}"><p class="meta">${esc(P.category)}</p><h1>${P.name}</h1><section><h2>Þörfin</h2><p>${esc(P.need)}</p></section><section><h2>Hvað við gerðum</h2><p>${esc(P.did)}</p></section><section><h2>Hvað síðan gerir núna</h2><p>${esc(P.now)}</p><ul class="feature-list">${feature}</ul></section><section><h2>Tölva</h2><div class="shot-grid">${fig(IMG.hero, "Forsíða", P.name, "tölva")}${fig(IMG.services, "Þjónusta", P.name, "tölva")}${fig(IMG.brand, "Merki", P.name, "tölva")}</div></section><section><h2>Farsími</h2><div class="shot-grid phones">${phoneFig}</div></section><section><h2>Litir og letur</h2><ul class="swatches">${swatches}</ul><p>Letur: ${P.fonts.join(", ")}</p></section><section><h2>Tækni</h2><ul><li>HTML, CSS og JavaScript</li><li>Cloudflare</li></ul></section><p><a class="button solid" href="${P.url}" target="_blank" rel="noopener noreferrer">Skoða vefsíðuna<span class="sr-only"> (opnast í nýjum flipa)</span></a></p></article></main>`;
   if (!/<main id="efni" tabindex="-1">[\s\S]*?<\/main>/.test(html)) throw new Error("Fann ekki main");
   html = html.replace(/<main id="efni" tabindex="-1">[\s\S]*?<\/main>/, () => main);
   if (!html.includes("/assets/shot-video.css")) {
