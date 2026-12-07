@@ -34,7 +34,7 @@ const P = {
     "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka sem tekur að sér stærri og minni verkefni.",
   goal: "Þjónustan, verkin og beiðni um tilboð á einni síðu.",
   need: "Kjarnaverk ehf. er byggingarverktaki sem tekur að sér stærri og minni verkefni, til dæmis húsbyggingar, byggingarstjórn, epoxýgólf, þakviðgerðir og innanhússframkvæmdir.",
-  did: "Á kjarnaverk.is er þjónustan í fimm flokkum og hver þjónusta hefur sína síðu. Þar eru líka verkasíða með myndum, síða um fyrirtækið, beiðni um tilboð, samskiptasíða og síða með merki og merkihandbók.",
+  did: "Á kjarnaverk.is er þjónustunni skipt í fimm flokka og hver þjónusta hefur sína síðu. Þar eru líka verkasíða með myndum, síða um fyrirtækið, beiðni um tilboð, samskiptasíða og síða með merki og merkihandbók.",
   now: "Þú sérð fimm þjónustuflokka á forsíðunni, opnar síðu fyrir hverja þjónustu, skoðar verkin í myndasafni og sendir beiðni um tilboð eða hringir. Engar tölur um verk eða viðskiptavini eru birtar hér.",
   colors: ["#16163A", "#25265D", "#F05A2B", "#F6F3EC"],
   fonts: ["Montserrat", "Schibsted Grotesk"],
@@ -60,10 +60,10 @@ const P = {
     {
       key: "Kjarnaverk quote request",
       category: "Quote",
-      en: "A multi-step quote request. Sending opens the visitor's email app with the request filled in.",
+      en: "A multi-step quote request. Sending opens the visitor's email app with the request filled in. The visitor then attaches images to the email.",
       title: "Beiðni um tilboð",
       description:
-        "Eyðublað í sex skrefum þar sem meðal annars er spurt um tegund verks, umfang, staðsetningu og tengilið. Þegar það er sent opnast tölvupóstforrit notandans með beiðninni. Myndir eru svo hengdar við póstinn.",
+        "Eyðublað í sex skrefum þar sem meðal annars er spurt um tegund verks, umfang, staðsetningu og tengilið. Þegar það er sent opnast tölvupóstforrit notandans með beiðninni. Notandinn hengir svo myndir við póstinn.",
     },
     {
       key: "Kjarnaverk about",
@@ -244,7 +244,7 @@ function patchBundle(js) {
 
   // Copy that said Draumabílar was the only project.
   js = mustReplace(js, `id:\`daemi\`,title:\`${COPY.vefDaemiTitleFrom}\``, `id:\`daemi\`,title:\`${COPY.vefDaemiTitleTo}\``, "vefsidugerd title");
-  js = mustReplace(js, COPY.vefDaemiFrom, COPY.vefDaemiTo, "vefsidugerd paragraph", "með leit, innflutningi og fjármögnunarreikni");
+  js = mustReplace(js, COPY.vefDaemiFrom, COPY.vefDaemiTo, "vefsidugerd paragraph", ["með leit, innflutningi og fjármögnunarreikni", "með leit, innflutningi og fjármögnunarreiknivél", "Þruman er vefverslun á Shopify"]);
   js = mustReplace(js, `id:\`verk\`,title:\`${COPY.rvkTitleFrom}\``, `id:\`verk\`,title:\`${COPY.rvkTitleTo}\``, "reykjavik title");
   js = mustReplace(js, COPY.rvkFrom, COPY.rvkTo, "reykjavik paragraph", "Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð");
 
@@ -300,7 +300,7 @@ function patchPages() {
   const vef = path.join(root, "vefsidugerd", "index.html");
   let v = read(vef);
   v = mustReplace(v, `<h2 id="daemi">${COPY.vefDaemiTitleFrom}</h2>`, `<h2 id="daemi">${COPY.vefDaemiTitleTo}</h2>`, "vef html title");
-  v = mustReplace(v, COPY.vefDaemiFrom, COPY.vefDaemiTo, "vef html text", "með leit, innflutningi og fjármögnunarreikni");
+  v = mustReplace(v, COPY.vefDaemiFrom, COPY.vefDaemiTo, "vef html text", ["með leit, innflutningi og fjármögnunarreikni", "með leit, innflutningi og fjármögnunarreiknivél", "Þruman er vefverslun á Shopify"]);
   v = mustReplace(v, relatedFrom, relatedTo, "vef html related");
   write(vef, v);
 

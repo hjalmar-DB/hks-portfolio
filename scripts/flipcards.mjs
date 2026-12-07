@@ -50,7 +50,7 @@ const PROJECTS = [
     name: "Þruman",
     category: "Vefverslun · Shopify",
     summary:
-      "Vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Sérsniðið þema, vörulistinn á íslensku.",
+      "Vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Sérsniðið þema og vörulisti á íslensku.",
     src: "/assets/hero-Thruman27.webp",
     width: 1400,
     height: 875,
