@@ -22,6 +22,7 @@ const LIST_TO =
 const PROJECTS = [
   {
     id: "draumabilar",
+    domain: "draumabilar.is",
     name: "Draumabílar",
     category: "Vefþróun · Bílasala",
     summary:
@@ -35,6 +36,7 @@ const PROJECTS = [
   },
   {
     id: "kjarnaverk",
+    domain: "kjarnaverk.is",
     name: "Kjarnaverk",
     category: "Vefsíðuhönnun · Vefþróun",
     summary: "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka. Þjónusta í fimm flokkum, verk og beiðni um tilboð.",
@@ -47,6 +49,7 @@ const PROJECTS = [
   },
   {
     id: "thruman",
+    domain: "thruman.is",
     name: "Þruman",
     category: "Vefverslun · Shopify",
     summary:
@@ -88,7 +91,7 @@ function cardHtml(p) {
     )
     .join("");
   const tech = esc(p.tech.join(" · "));
-  return `<li class="project-card"><div class="project-card-scene"><div class="project-card-inner"><div class="project-card-face project-card-front"><button type="button" class="project-card-toggle" aria-expanded="false" aria-controls="${backId}"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${esc(alt)}" loading="lazy" decoding="async"><span class="project-card-name">${esc(p.name)}</span><span class="project-card-hint" aria-hidden="true">Smelltu til að sjá meira</span></button></div><div class="project-card-face project-card-back" id="${backId}" inert=""><div class="project-card-back-body"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.category)}</p>${p.soon ? '<p class="status-pill">Í vinnslu</p>' : ""}<p>${esc(p.summary)}</p><p class="meta">Tækni</p><p class="project-card-tech">${tech}</p><p class="meta">Litir</p><ul class="project-card-swatches">${swatches}</ul><p class="meta">Letur</p><p>${esc(p.fonts)}</p></div><div class="project-card-back-actions"><a class="button solid" href="/verkefni/${p.id}/" data-discover="true">Skoða verkefni</a><button type="button" class="project-card-unflip" aria-label="Fletta spjaldi aftur">↺</button></div></div></div></div></li>`;
+  return `<li class="project-card"><div class="project-card-scene"><div class="project-card-inner"><div class="project-card-face project-card-front"><button type="button" class="project-card-toggle" aria-expanded="false" aria-controls="${backId}"><span class="project-card-media"><span class="project-card-chrome" aria-hidden="true"><span class="project-card-dots"><i></i><i></i><i></i></span><span class="project-card-url">${esc(p.domain)}</span></span><span class="project-card-shot"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${esc(alt)}" loading="lazy" decoding="async"></span></span><span class="project-card-caption"><span class="project-card-name">${esc(p.name)}</span><span class="project-card-hint" aria-hidden="true">Smelltu til að sjá meira</span></span></button></div><div class="project-card-face project-card-back" id="${backId}" inert=""><div class="project-card-back-body"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.category)}</p>${p.soon ? '<p class="status-pill">Í vinnslu</p>' : ""}<p>${esc(p.summary)}</p><dl class="project-card-specs"><dt class="meta">Tækni</dt><dd class="project-card-tech">${tech}</dd><dt class="meta">Litir</dt><dd><ul class="project-card-swatches">${swatches}</ul></dd><dt class="meta">Letur</dt><dd>${esc(p.fonts)}</dd></dl></div><div class="project-card-back-actions"><a class="button solid" href="/verkefni/${p.id}/" data-discover="true">Skoða verkefni</a><button type="button" class="project-card-unflip" aria-label="Fletta spjaldi aftur">↺</button></div></div></div></div></li>`;
 }
 
 const LIST_HTML_TO = `<ol class="work-list flip-grid">${PROJECTS.map(cardHtml).join("")}</ol>`;

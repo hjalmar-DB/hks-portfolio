@@ -7,9 +7,17 @@ function WOBOFlipCard({site:e,copy:t,shot:n,soon:r}){
       (0,A.jsxs)("div",{className:"project-card-inner",children:[
         (0,A.jsx)("div",{className:"project-card-face project-card-front",inert:i||void 0,children:
           (0,A.jsxs)("button",{type:"button",className:"project-card-toggle",ref:c,"aria-expanded":i,"aria-controls":f,onClick:()=>p(!0),children:[
-            n?(0,A.jsx)("img",{src:n.src,width:n.width,height:n.height,alt:"Skjámynd af "+(e.id==="draumabilar"?"vef Draumabíla":e.id==="kjarnaverk"?"vef Kjarnaverks":e.id==="thruman"?"vefverslun Þrumunnar":e.name)+". "+(t&&t.summary||"Verkefni hjá Wobo."),loading:"lazy",decoding:"async"}):(0,A.jsx)("span",{className:"work-empty",children:e.name}),
-            (0,A.jsx)("span",{className:"project-card-name",children:e.name}),
-            (0,A.jsx)("span",{className:"project-card-hint","aria-hidden":"true",children:"Smelltu til að sjá meira"})
+(0,A.jsxs)("span",{className:"project-card-media",children:[
+              (0,A.jsxs)("span",{className:"project-card-chrome","aria-hidden":"true",children:[
+                (0,A.jsxs)("span",{className:"project-card-dots",children:[(0,A.jsx)("i",{}),(0,A.jsx)("i",{}),(0,A.jsx)("i",{})]}),
+                (0,A.jsx)("span",{className:"project-card-url",children:e.domain})
+              ]}),
+              (0,A.jsx)("span",{className:"project-card-shot",children:n?(0,A.jsx)("img",{src:n.src,width:n.width,height:n.height,alt:"Skjámynd af "+(e.id==="draumabilar"?"vef Draumabíla":e.id==="kjarnaverk"?"vef Kjarnaverks":e.id==="thruman"?"vefverslun Þrumunnar":e.name)+". "+(t&&t.summary||"Verkefni hjá Wobo."),loading:"lazy",decoding:"async"}):(0,A.jsx)("span",{className:"work-empty",children:e.name})})
+            ]}),
+            (0,A.jsxs)("span",{className:"project-card-caption",children:[
+              (0,A.jsx)("span",{className:"project-card-name",children:e.name}),
+              (0,A.jsx)("span",{className:"project-card-hint","aria-hidden":"true",children:"Smelltu til að sjá meira"})
+            ]})
           ]})
         }),
         (0,A.jsxs)("div",{className:"project-card-face project-card-back",id:f,inert:i?void 0:!0,onClick:e=>{if(!e.target.closest("a,button"))p(!1)},children:[
@@ -18,20 +26,22 @@ function WOBOFlipCard({site:e,copy:t,shot:n,soon:r}){
             t&&t.category&&(0,A.jsx)("p",{className:"meta",children:t.category}),
             r&&(0,A.jsx)("p",{className:"status-pill",children:"Í vinnslu"}),
             t&&t.summary&&(0,A.jsx)("p",{children:t.summary}),
-            e.stack&&e.stack.length>0&&(0,A.jsxs)(A.Fragment,{children:[
-              (0,A.jsx)("p",{className:"meta",children:"Tækni"}),
-              (0,A.jsx)("p",{className:"project-card-tech",children:e.stack.map(t=>fr[t]||t).join(" · ")})
-            ]}),
-            e.colors&&e.colors.length>0&&(0,A.jsxs)(A.Fragment,{children:[
-              (0,A.jsx)("p",{className:"meta",children:"Litir"}),
-              (0,A.jsx)("ul",{className:"project-card-swatches",children:e.colors.map(t=>(0,A.jsxs)("li",{children:[
-                (0,A.jsx)("span",{className:"swatch",style:{background:t},"aria-hidden":"true"}),
-                (0,A.jsx)("span",{className:"meta",children:t})
-              ]},t))})
-            ]}),
-            e.fonts&&e.fonts.length>0&&(0,A.jsxs)(A.Fragment,{children:[
-              (0,A.jsx)("p",{className:"meta",children:"Letur"}),
-              (0,A.jsx)("p",{children:e.fonts.join(", ")})
+            (0,A.jsxs)("dl",{className:"project-card-specs",children:[
+              e.stack&&e.stack.length>0&&(0,A.jsxs)(A.Fragment,{children:[
+                (0,A.jsx)("dt",{className:"meta",children:"Tækni"}),
+                (0,A.jsx)("dd",{className:"project-card-tech",children:e.stack.map(t=>fr[t]||t).join(" · ")})
+              ]}),
+              e.colors&&e.colors.length>0&&(0,A.jsxs)(A.Fragment,{children:[
+                (0,A.jsx)("dt",{className:"meta",children:"Litir"}),
+                (0,A.jsx)("dd",{children:(0,A.jsx)("ul",{className:"project-card-swatches",children:e.colors.map(t=>(0,A.jsxs)("li",{children:[
+                  (0,A.jsx)("span",{className:"swatch",style:{background:t},"aria-hidden":"true"}),
+                  (0,A.jsx)("span",{className:"meta",children:t})
+                ]},t))})})
+              ]}),
+              e.fonts&&e.fonts.length>0&&(0,A.jsxs)(A.Fragment,{children:[
+                (0,A.jsx)("dt",{className:"meta",children:"Letur"}),
+                (0,A.jsx)("dd",{children:e.fonts.join(", ")})
+              ]})
             ]})
           ]}),
           (0,A.jsxs)("div",{className:"project-card-back-actions",children:[
