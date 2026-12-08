@@ -54,7 +54,7 @@ const PROJECTS = [
     category: "Vefverslun · Shopify",
     summary:
       "Vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Sérsniðið þema og vörulisti á íslensku.",
-    src: "/assets/hero-Thruman27.webp",
+    src: "/assets/hero-Thruman28.webp",
     width: 1400,
     height: 875,
     tech: ["Shopify", "Liquid", "HTML, CSS og JavaScript", "Cloudflare"],

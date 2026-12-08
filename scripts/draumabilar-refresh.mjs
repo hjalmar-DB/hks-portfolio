@@ -22,6 +22,10 @@ const IMG = {
   hero: { src: "/assets/hero-Draum27b.webp", width: 1400, height: 875, label: "Forsíða", enLabel: "Home" },
   inventory: { src: "/assets/inventory-Draum27b.webp", width: 1400, height: 875, label: "Bílar", enLabel: "Inventory" },
   mobile: { src: "/assets/mobile-Draum27b.webp", width: 390, height: 844, label: "Forsíða", enLabel: "Home" },
+  // Seasonal Christmas look (live on draumabilar.is, December 2026). Gallery only:
+  // the card and the case cover keep the normal look, so they do not date after Christmas.
+  xmas: { src: "/assets/jol-Draum28.webp", width: 1400, height: 875, label: "Jólaútlit", enLabel: "Christmas look" },
+  xmasMobile: { src: "/assets/jol-mobile-Draum28.webp", width: 390, height: 844, label: "Jólaútlit", enLabel: "Christmas look" },
 };
 
 const P = {
@@ -214,7 +218,7 @@ function crObject() {
 }
 
 function shotsObject() {
-  return `${ID}:{logo:${t(IMG.logo)},shots:[{src:${t(IMG.hero.src)},label:${t(IMG.hero.enLabel)},device:\`desktop\`,width:${IMG.hero.width},height:${IMG.hero.height}},{src:${t(IMG.inventory.src)},label:${t(IMG.inventory.enLabel)},device:\`desktop\`,width:${IMG.inventory.width},height:${IMG.inventory.height}},{src:${t(IMG.mobile.src)},label:${t(IMG.mobile.enLabel)},device:\`mobile\`,width:${IMG.mobile.width},height:${IMG.mobile.height}}]}`;
+  return `${ID}:{logo:${t(IMG.logo)},shots:[{src:${t(IMG.hero.src)},label:${t(IMG.hero.enLabel)},device:\`desktop\`,width:${IMG.hero.width},height:${IMG.hero.height}},{src:${t(IMG.inventory.src)},label:${t(IMG.inventory.enLabel)},device:\`desktop\`,width:${IMG.inventory.width},height:${IMG.inventory.height}},{src:${t(IMG.mobile.src)},label:${t(IMG.mobile.enLabel)},device:\`mobile\`,width:${IMG.mobile.width},height:${IMG.mobile.height}},{src:${t(IMG.xmas.src)},label:${t(IMG.xmas.enLabel)},device:\`desktop\`,width:${IMG.xmas.width},height:${IMG.xmas.height}},{src:${t(IMG.xmasMobile.src)},label:${t(IMG.xmasMobile.enLabel)},device:\`mobile\`,width:${IMG.xmasMobile.width},height:${IMG.xmasMobile.height}}]}`;
 }
 
 function patchBundle(js) {
@@ -323,7 +327,7 @@ function writeProjectPage() {
     .map((c) => `<li><span class="swatch" style="background: ${hexRgb(c)};"></span><span class="meta">${c}</span></li>`)
     .join("");
   const stack = P.stackIs.map((s) => `<li>${esc(s)}</li>`).join("");
-  const main = `<main id="efni" tabindex="-1"><article class="project-page"><nav class="crumbs" aria-label="Brauðmolaslóð"><ol><li><a href="/" data-discover="true">Forsíða</a></li><li><a href="/#verkefni" data-discover="true">Verkefni</a></li><li><span aria-current="page">${P.name}</span></li></ol></nav><img class="project-cover" width="${IMG.hero.width}" height="${IMG.hero.height}" alt="${P.name}, forsíða á tölvuskjá" decoding="async" src="${IMG.hero.src}"><p class="meta">${esc(P.category)}</p><h1>${P.name}</h1><section><h2>Þörfin</h2><p>${esc(P.need)}</p></section><section><h2>Hvað við gerðum</h2><p>${esc(P.did)}</p></section><section><h2>Hvað síðan gerir núna</h2><p>${esc(P.now)}</p><ul class="feature-list">${feature}</ul></section><section><h2>Tölva</h2><div class="shot-grid">${fig(IMG.hero, "tölva")}${fig(IMG.inventory, "tölva")}</div></section><section><h2>Farsími</h2><div class="shot-grid phones">${fig(IMG.mobile, "farsími")}</div></section><section><h2>Litir og letur</h2><ul class="swatches">${swatches}</ul><p>Letur: ${P.fonts.join(", ")}</p></section><section><h2>Tækni</h2><ul>${stack}</ul></section><p><a class="button solid" href="${P.url}" target="_blank" rel="noopener noreferrer">Skoða vefsíðuna<span class="sr-only"> (opnast í nýjum flipa)</span></a></p></article></main>`;
+  const main = `<main id="efni" tabindex="-1"><article class="project-page"><nav class="crumbs" aria-label="Brauðmolaslóð"><ol><li><a href="/" data-discover="true">Forsíða</a></li><li><a href="/#verkefni" data-discover="true">Verkefni</a></li><li><span aria-current="page">${P.name}</span></li></ol></nav><img class="project-cover" width="${IMG.hero.width}" height="${IMG.hero.height}" alt="${P.name}, forsíða á tölvuskjá" decoding="async" src="${IMG.hero.src}"><p class="meta">${esc(P.category)}</p><h1>${P.name}</h1><section><h2>Þörfin</h2><p>${esc(P.need)}</p></section><section><h2>Hvað við gerðum</h2><p>${esc(P.did)}</p></section><section><h2>Hvað síðan gerir núna</h2><p>${esc(P.now)}</p><ul class="feature-list">${feature}</ul></section><section><h2>Tölva</h2><div class="shot-grid">${fig(IMG.hero, "tölva")}${fig(IMG.inventory, "tölva")}${fig(IMG.xmas, "tölva")}</div></section><section><h2>Farsími</h2><div class="shot-grid phones">${fig(IMG.mobile, "farsími")}${fig(IMG.xmasMobile, "farsími")}</div></section><section><h2>Litir og letur</h2><ul class="swatches">${swatches}</ul><p>Letur: ${P.fonts.join(", ")}</p></section><section><h2>Tækni</h2><ul>${stack}</ul></section><p><a class="button solid" href="${P.url}" target="_blank" rel="noopener noreferrer">Skoða vefsíðuna<span class="sr-only"> (opnast í nýjum flipa)</span></a></p></article></main>`;
   if (!/<main id="efni" tabindex="-1">[\s\S]*?<\/main>/.test(html)) throw new Error("Fann ekki main");
   html = html.replace(/<main id="efni" tabindex="-1">[\s\S]*?<\/main>/, () => main);
   write(file, html);
@@ -350,7 +354,7 @@ function patchLlmsAndBlog() {
 }
 
 function main() {
-  for (const f of [IMG.hero.src, IMG.inventory.src, IMG.mobile.src]) {
+  for (const f of [IMG.hero.src, IMG.inventory.src, IMG.mobile.src, IMG.xmas.src, IMG.xmasMobile.src]) {
     const p = path.join(root, f);
     if (!fs.existsSync(p)) throw new Error(`Vantar skjámynd: ${f}`);
   }
