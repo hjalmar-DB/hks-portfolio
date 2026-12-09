@@ -1,6 +1,6 @@
 ---
 title: Hvernig velur þú bókunarkerfi? Noona, Calendly eða bókanir á eigin vef
-description: Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Verð, kostir og spurningar sem gott er að spyrja áður en þú velur.
+description: Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Kostir, gallar og spurningar sem gott er að spyrja áður en þú velur.
 slug: hvernig-velja-bokunarkerfi
 date: 2026-12-07
 updated: 2026-12-07
@@ -12,20 +12,20 @@ tags:
   - samanburður
 faq:
   - q: Get ég notað Noona á eigin vefsíðu?
-    a: Já. Samkvæmt Noona getur þú sett bókunartengil á vefinn á fría planinu, en bókunarglugginn sem er felldur inn á síðuna fylgir áskrift að Bókunarkerfi Noona.
-  - q: Þarf ég að greiða mánaðaráskrift?
-    a: Ekki endilega. Noona, Calendly og SimplyBook.me bjóða öll frí grunnplön með takmörkunum. Greiddar áskriftir bæta við eiginleikum, og eigið form á vefnum kostar smíði en ekki áskrift að bókunarkerfi.
-  - q: Hvað kostar bókunarvirkni á vef hjá Wobo?
-    a: Bókanir eru liður í Sérlausn, frá 259.000 kr. án vsk. Ef einfalt eyðublað á venjulegri síðu nægir getur Wobo Start eða Wobo Fyrirtæki dugað. Það kemur fram í tilboðinu.
+    a: Já. Samkvæmt Noona getur þú sett bókunartengil á vefinn í grunnútgáfunni, en bókunarglugginn sem er felldur inn á síðuna fylgir áskrift að Bókunarkerfi Noona.
+  - q: Þarf ég áskrift að bókunarkerfi?
+    a: Ekki endilega. Noona, Calendly og SimplyBook.me bjóða öll grunnútgáfur með takmörkunum, og áskrift bætir við eiginleikum. Eigið form á vefnum er smíðað inn í síðuna og þarf enga áskrift að bókunarkerfi.
+  - q: Hvernig fæ ég bókanir á vefinn hjá Wobo?
+    a: Bókanir eru hluti af Sérlausn. Ef einfalt eyðublað á venjulegri síðu nægir getur Wobo Start eða Wobo Fyrirtæki dugað. Það kemur fram í tilboðinu.
   - q: Hvað hentar ferðaþjónustu?
     a: Ferðaþjónusta þarf oft kerfi sem heldur utan um framboð, brottfarir og endursöluaðila. Bókun er íslenskt kerfi sem er smíðað fyrir ferðir og afþreyingu og er notað af íslenskum ferðaþjónustufyrirtækjum.
 ---
 
 Þegar viðskiptavinir eiga að geta pantað tíma á vefnum vaknar fljótt spurningin: hvaða bókunarkerfi á ég að nota? Svarið fer eftir því hvers konar rekstur þú ert með, hversu margir taka við bókunum og hvort þú vilt að bókunin sé hluti af vefnum eða á sérstakri síðu.
 
-Í þessari grein berum við saman þrjár leiðir og þrjú algeng kerfi: Noona, Calendly og SimplyBook.me. Við förum líka yfir hvenær einfalt eyðublað dugar, hvað þetta kostar og hvernig bókanir geta lent á sama lista og aðrar fyrirspurnir.
+Í þessari grein berum við saman þrjár leiðir og þrjú algeng kerfi: Noona, Calendly og SimplyBook.me. Við förum líka yfir hvenær einfalt eyðublað dugar og hvernig bókanir geta lent á sama lista og aðrar fyrirspurnir.
 
-Verð erlendra kerfa eru í bandaríkjadölum og íslensk verð eru án vsk, eins og þau birtust á vefjum fyrirtækjanna 30. nóvember 2026. Verð og skilmálar geta breyst, svo athugaðu þau áður en þú velur.
+Upplýsingarnar um kerfin eru miðaðar við það sem stóð á vefjum fyrirtækjanna 30. nóvember 2026. Skilmálar geta breyst, svo athugaðu þá áður en þú velur.
 
 ## Þrjár leiðir: bókunartengill, innfellt kerfi eða eigið form
 
@@ -43,7 +43,7 @@ Hnappur á vefnum þínum, til dæmis „Bóka tíma“, opnar bókunarsíðu hj
 Bókunarglugginn birtist beint á vefnum þínum. Viðskiptavinurinn velur tíma án þess að fara annað, en bókunin sjálf er geymd í bókunarkerfinu.
 
 - **Kostir:** Viðskiptavinurinn er áfram á vefnum. Dagatal, áminningar og afbókanir eru í höndum kerfisins.
-- **Gallar:** Oft þarf greidda áskrift til að fá innfellingu, og aðeins er hægt að laga útlitið að hluta.
+- **Gallar:** Oft þarf áskrift til að fá innfellingu, og aðeins er hægt að laga útlitið að hluta.
 
 ### 3. Eigið form
 
@@ -58,47 +58,43 @@ Eyðublað sem er smíðað inn í vefinn. Viðskiptavinurinn skrifar hvað hann
 
 Noona er íslenskt bókunarkerfi sem margar stofur nota, til dæmis hársnyrti-, snyrti- og nuddstofur. Viðskiptavinir geta bókað í Noona-appinu, á noona.is eða á þínum eigin vef.
 
-Samkvæmt verðskrá Noona (noona.app/hq/is-is/pricing, skoðuð 30. nóvember 2026), án vsk og án binditíma:
+Noona er með grunnútgáfu og áskrift að Bókunarkerfi (samkvæmt vef Noona, skoðað 30. nóvember 2026):
 
-- **Frítt grunnplan: 0 kr. á mánuði.** Ótakmarkaðar bókanir, bókanir á netinu, app og staðfesting í tölvupósti.
-- **Bókunarkerfi: 4.990 kr. á mánuði** og 1.990 kr. á mánuði fyrir hvern starfsmann. Þar bætast meðal annars við vefsíðuviðbót fyrir bókanir, biðlisti og endurteknar bókanir. SMS-áminningar kosta 16 kr. stykkið og SMS-herferðir 26 kr. á hvert skeyti.
+- **Grunnútgáfa.** Ótakmarkaðar bókanir, bókanir á netinu, app og staðfesting í tölvupósti.
+- **Bókunarkerfi.** Þar bætast meðal annars við vefsíðuviðbót fyrir bókanir, biðlisti og endurteknar bókanir, og SMS-áminningar eru í boði.
 
-**Noona á eigin vef.** Samkvæmt hjálparsíðum Noona eru þrjár leiðir: bókunartakki sem opnar prófílinn þinn á Noona, bókunargluggi (iFrame) sem er felldur inn á vefinn og sérsniðið útlit með API Noona. Bókunartengilinn má nota á fría planinu, en bókunarglugginn sem er felldur inn fylgir áskrift að Bókunarkerfi. Allar bókanir lenda í sama dagatali í Noona HQ, hvar sem þær eru gerðar.
+**Noona á eigin vef.** Samkvæmt hjálparsíðum Noona eru þrjár leiðir: bókunartakki sem opnar prófílinn þinn á Noona, bókunargluggi (iFrame) sem er felldur inn á vefinn og sérsniðið útlit með API Noona. Bókunartengilinn má nota í grunnútgáfunni, en bókunarglugginn sem er felldur inn fylgir áskrift að Bókunarkerfi. Allar bókanir lenda í sama dagatali í Noona HQ, hvar sem þær eru gerðar.
 
 Noona hentar vel þegar viðskiptavinir bóka ákveðna þjónustu hjá ákveðnum starfsmanni, og þegar þú vilt líka sjást í Noona-appinu.
 
 ### Calendly
 
-Calendly er bandarískt kerfi sem er mikið notað fyrir fundi og ráðgjöf: viðtöl, kynningarfundi og símtöl. Samkvæmt verðsíðu Calendly (calendly.com/pricing, skoðuð 30. nóvember 2026):
+Calendly er bandarískt kerfi sem er mikið notað fyrir fundi og ráðgjöf: viðtöl, kynningarfundi og símtöl. Calendly er með grunnútgáfu með einni fundartegund og einu tengdu dagatali, og áskriftarleiðir fyrir teymi (samkvæmt vef Calendly, skoðað 30. nóvember 2026).
 
-- **Free:** ókeypis, ein fundartegund og eitt tengt dagatal.
-- **Standard:** 10 USD á notanda á mánuði, greitt árlega.
-- **Teams:** 16 USD á notanda á mánuði, greitt árlega.
-
-Calendly má setja á vef á þrjá vegu samkvæmt hjálparsíðum Calendly: innfellt í síðuna, sem sprettiglugga úr tengli eða sem fljótandi hnapp. Á greiddum plönum er hægt að taka merki Calendly af bókunarsíðunni og laga liti að vefnum.
+Calendly má setja á vef á þrjá vegu samkvæmt hjálparsíðum Calendly: innfellt í síðuna, sem sprettiglugga úr tengli eða sem fljótandi hnapp. Í áskrift er hægt að taka merki Calendly af bókunarsíðunni og laga liti að vefnum.
 
 Calendly hentar þegar bókunin er fundur eða samtal, frekar en þjónusta á stofu.
 
 ### SimplyBook.me
 
-SimplyBook.me er alþjóðlegt kerfi fyrir tímapantanir og námskeið. Samkvæmt verðsíðu SimplyBook.me (simplybook.me/en/pricing, skoðuð 30. nóvember 2026), verð á mánuði ef greitt er árlega, og innan sviga ef greitt er mánaðarlega:
+SimplyBook.me er alþjóðlegt kerfi fyrir tímapantanir og námskeið. Kerfið er með grunnútgáfu og nokkrar áskriftarleiðir, og fjöldi bókana og starfsmanna fer eftir leiðinni (samkvæmt vef SimplyBook.me, skoðað 30. nóvember 2026):
 
-- **Free:** 0 USD, 50 bókanir á mánuði og einn starfsmaður.
-- **Basic:** 11,9 USD (13,9 USD), 100 bókanir og allt að fimm starfsmenn.
-- **Standard:** 24,9 USD (29,9 USD), 500 bókanir og allt að 15 starfsmenn.
-- **Premium:** 49,9 USD (59,9 USD), 2.000 bókanir og allt að 30 starfsmenn.
+- **Free:** 50 bókanir á mánuði og einn starfsmaður.
+- **Basic:** 100 bókanir og allt að fimm starfsmenn.
+- **Standard:** 500 bókanir og allt að 15 starfsmenn.
+- **Premium:** 2.000 bókanir og allt að 30 starfsmenn.
 
-Bókunarvefur og bókunargluggi fyrir eigin vef eru í boði frá fría planinu. Til að taka merki SimplyBook.me úr fæti síðunnar þarf Premium, og fullt „white label“ fylgir Enterprise. Viðbætur eins og SMS kosta aukalega.
+Bókunarvefur og bókunargluggi fyrir eigin vef eru í boði frá grunnútgáfunni. Til að taka merki SimplyBook.me úr fæti síðunnar þarf Premium, og fullt „white label“ fylgir Enterprise. Viðbætur eins og SMS eru sér.
 
 SimplyBook.me hentar vel fyrir námskeið, tíma hjá ráðgjöfum og þjónustu þar sem fjöldi bókana er fyrirsjáanlegur.
 
 ### Kerfi fyrir ferðaþjónustu
 
-Ferðaþjónusta hefur aðrar þarfir en stofa. Þar þarf oft að halda utan um brottfarir, fjölda sæta, árstíðabundin verð og sölu í gegnum endursöluaðila og bókunarvefi.
+Ferðaþjónusta hefur aðrar þarfir en stofa. Þar þarf oft að halda utan um brottfarir, fjölda sæta, árstíðir og sölu í gegnum endursöluaðila og bókunarvefi.
 
 Bókun er íslenskt kerfi, stofnað árið 2012, og er í dag hluti af Tripadvisor-samsteypunni. Það er smíðað fyrir ferðir og afþreyingu og er notað af íslenskum ferðaþjónustufyrirtækjum. Þar er hægt að setja bókunarglugga á eigin vef og tengjast endursöluaðilum.
 
-Ef þú ert í ferðaþjónustu er skynsamlegt að byrja á kerfi sem er smíðað fyrir greinina. Verðin þar fara oft eftir umfangi og sölurásum, svo fáðu tilboð beint frá fyrirtækinu.
+Ef þú ert í ferðaþjónustu er skynsamlegt að byrja á kerfi sem er smíðað fyrir greinina. Það fer oft eftir umfangi og sölurásum hvaða leið hentar, svo fáðu upplýsingar beint frá fyrirtækinu.
 
 ## Hvenær dugar einfalt eyðublað?
 
@@ -109,31 +105,29 @@ Ekki þurfa allir bókunarkerfi. Einfalt eyðublað dugar oft þegar:
 - **Tíminn er sveigjanlegur.** Ef viðskiptavinurinn nefnir óskadag og þú staðfestir, þarf ekki dagatal í rauntíma.
 - **Einn aðili tekur við bókunum.** Þá er lítil hætta á tvíbókun.
 
-Eyðublaðið getur spurt um nafn, síma, hvað er beðið um og hvenær. Þú svarar og staðfestir. Þetta er einföld leið sem kostar enga áskrift að bókunarkerfi.
+Eyðublaðið getur spurt um nafn, síma, hvað er beðið um og hvenær. Þú svarar og staðfestir. Þetta er einföld leið sem þarf enga áskrift að bókunarkerfi.
 
 Bókunarkerfi borgar sig frekar þegar margir starfsmenn taka við bókunum, þegar viðskiptavinir eiga að sjá lausa tíma sjálfir eða þegar áminningar og afbókanir taka of mikinn tíma.
 
-## Hvað kostar bókunarkerfi: áskrift eða smíði?
+## Áskrift eða smíði?
 
-Kostnaðurinn skiptist í tvennt.
+Munurinn liggur í því hvernig kerfið er fengið.
 
 ### Áskrift að tilbúnu kerfi
 
-Tilbúin kerfi kosta frá engu upp í nokkur þúsund krónur á mánuði, eftir fjölda starfsmanna og eiginleikum. Aukagjöld bætast oft við fyrir SMS, greiðslur eða fleiri bókanir. Kosturinn er að dagatal, áminningar og afbókanir fylgja frá fyrsta degi.
-
-Reiknaðu kostnaðinn yfir árið, ekki bara mánuðinn, og taktu með gjald fyrir hvern starfsmann og SMS. Lítið mánaðargjald getur orðið að töluverðri upphæð þegar starfsmönnum fjölgar.
+Tilbúin kerfi eru yfirleitt í áskrift og umfangið fer eftir fjölda starfsmanna og eiginleikum. Viðbætur bætast oft við fyrir SMS, greiðslur eða fleiri bókanir. Kosturinn er að dagatal, áminningar og afbókanir fylgja frá fyrsta degi.
 
 ### Smíði á vefnum
 
-Eigið form eða sérsmíðuð bókun kostar smíði einu sinni, en enga áskrift að bókunarkerfi. Á móti kemur að eiginleikar eins og áminningar eða dagatal í rauntíma þarf að smíða sérstaklega ef þeirra er þörf.
+Eigið form eða sérsmíðuð bókun er smíðuð einu sinni og þarf enga áskrift að bókunarkerfi. Á móti kemur að eiginleikar eins og áminningar eða dagatal í rauntíma þarf að smíða sérstaklega ef þeirra er þörf.
 
 ### Hjá Wobo
 
-Hjá Wobo eru bókanir liður í Sérlausn, sem kostar frá 259.000 kr. án vsk (321.160 kr. með vsk). Sérlausn nær líka yfir vefverslun og tengingar við önnur kerfi. Ef þú þarft bara eyðublað á venjulegri síðu getur Wobo Start, frá 89.000 kr., eða Wobo Fyrirtæki, frá 189.000 kr., dugað. Það kemur í ljós í tilboðinu.
+Hjá Wobo eru bókanir hluti af Sérlausn. Sérlausn nær líka yfir vefverslun og tengingar við önnur kerfi. Ef þú þarft bara eyðublað á venjulegri síðu getur Wobo Start eða Wobo Fyrirtæki dugað. Það kemur í ljós í tilboðinu.
 
 Hvað nákvæmlega er á eyðublaðinu stendur í tilboðinu. **Tenging við bókunarkerfi eins og Noona eða Calendly fylgir aðeins ef hún er skrifuð í tilboðið.** Ef þú notar nú þegar bókunarkerfi skaltu nefna það strax, svo það sé ljóst hvað fylgir.
 
-Vefurinn er þín eign eftir afhendingu. Umsjón er valfrjáls og kostar frá 6.900 kr. á mánuði. Hún nær yfir hýsingu, uppfærslur og smærri breytingar, en ef bókanirnar eru smíðaðar inn í vefinn greiðir þú enga sérstaka áskrift að bókunarkerfi. Nánar um hvað vefsíða kostar almennt má lesa í greininni [Hvað kostar vefsíða á Íslandi?](/blogg/hvad-kostar-vefsida/)
+Vefurinn er þín eign eftir afhendingu. Umsjón er valfrjáls. Hún nær yfir hýsingu, uppfærslur og smærri breytingar, en ef bókanirnar eru smíðaðar inn í vefinn greiðir þú enga sérstaka áskrift að bókunarkerfi.
 
 ## Þegar bókanir og fyrirspurnir lenda á sama lista
 
@@ -141,7 +135,7 @@ Bókanir og CRM eru ekki það sama. Hver bókun er beiðni um tíma eða verk. 
 
 Hjá mörgum litlum fyrirtækjum koma beiðnir úr mörgum áttum: bókunarformi, tölvupósti, síma og samfélagsmiðlum. Ef þær eru fáar getur pósthólfið dugað. Ef þær eru orðnar margar er listi oft skýrari en innhólfið. Þá sérðu hvað er óafgreitt, hver hefur svarað og hvaða viðskiptavinur hefur haft samband áður.
 
-Hjá Wobo kostar uppsetning á HubSpot eða Pipedrive frá 149.000 kr. án vsk, CRM Light frá 290.000 kr. og sérsmíðað CRM frá 360.000 kr. Byrjunarpakkinn, sem inniheldur Wobo Start, CRM-uppsetningu og litla umsjón, kostar 189.000 kr. og 4.900 kr. á mánuði, og binditími umsjónarinnar er 12 mánuðir. Lestu meira á [CRM-síðunni](/thjonusta/crm/) og á [síðunni um bókunarkerfi](/bokunarkerfi-og-crm/).
+Hjá Wobo setjum við upp HubSpot eða Pipedrive, CRM Light eða sérsmíðað CRM. Byrjunarpakkinn inniheldur Wobo Start, CRM-uppsetningu og litla umsjón, með 12 mánaða umsjón. Lestu meira á [CRM-síðunni](/thjonusta/crm/) og á [síðunni um bókunarkerfi](/bokunarkerfi-og-crm/).
 
 ## Spurningar áður en þú velur
 
@@ -153,7 +147,7 @@ Svaraðu þessum spurningum áður en þú velur kerfi eða biður um tilboð:
 4. **Á bókunin að vera á vefnum þínum eða á síðu kerfisins?** Og skiptir útlitið máli?
 5. **Þarf að taka greiðslu eða staðfestingargjald við bókun?**
 6. **Eru áminningar mikilvægar?** Ef viðskiptavinir gleyma tímum geta SMS-áminningar borgað sig.
-7. **Hvað kostar kerfið á ári** miðað við fjölda starfsmanna og bókana?
+7. **Hvaða skilmálar fylgja kerfinu** miðað við fjölda starfsmanna og bókana?
 8. **Hvert eiga bókanirnar að fara?** Í dagatal, tölvupóst eða CRM-lista?
 9. **Hvað gerist ef þú skiptir um kerfi seinna?** Getur þú tekið viðskiptavinalistann með þér?
 
@@ -163,4 +157,4 @@ Svaraðu þessum spurningum áður en þú velur kerfi eða biður um tilboð:
 
 Segðu okkur hvað viðskiptavinir eiga að bóka, hversu margir taka við bókunum og hvort þú notar nú þegar bókunarkerfi. Þú færð fast tilboð áður en vinna hefst. Þar stendur hvort verkið er eyðublað, listi eða hvort tveggja, og hvort einhver tenging fylgir.
 
-[Hafðu samband og fáðu tilboð.](/#hafa-samband) Þú getur líka skoðað [öll verð](/verd/) fyrst.
+[Hafðu samband og fáðu tilboð.](/#hafa-samband)

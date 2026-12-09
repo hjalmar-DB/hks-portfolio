@@ -30,6 +30,8 @@ const HEAD_JS_FROM = [
 ];
 const HEAD_JS_TO =
   "(0,A.jsx)(`h2`,{id:`work-title`,children:`Traustir samstarfsaðilar.`})";
+// Islenskur row 6 (post-build rewrite) renames the heading again.
+const HEAD_JS_REWRITTEN = "id:`work-title`,children:`Nokkur verkefni.`";
 
 const HEAD_HTML_FROM = [
   '<h2 id="work-title">Sjáðu hvað við höfum gert.</h2><p>Síðan sem er komin í loftið.</p>',
@@ -37,6 +39,7 @@ const HEAD_HTML_FROM = [
   '<h2 id="work-title">Verk eftir WOBO.</h2>',
 ];
 const HEAD_HTML_TO = '<h2 id="work-title">Traustir samstarfsaðilar.</h2>';
+const HEAD_HTML_REWRITTEN = '<h2 id="work-title">Nokkur verkefni.</h2>';
 
 function walk(dir, pred) {
   const out = [];
@@ -64,7 +67,7 @@ const jsBefore = js;
 if (js.split(ARROW_JS_FROM).length !== 2 && !js.includes(ARROW_JS_TO)) {
   throw new Error("copyfix: fann ekki ↗-hnappinn í bundle einu sinni");
 }
-if (!HEAD_JS_FROM.some((from) => js.includes(from)) && !js.includes(HEAD_JS_TO)) {
+if (!HEAD_JS_FROM.some((from) => js.includes(from)) && !js.includes(HEAD_JS_TO) && !js.includes(HEAD_JS_REWRITTEN)) {
   throw new Error("copyfix: fann ekki verkefnisfyrirsögn í bundle");
 }
 js = once(js, ARROW_JS_FROM, ARROW_JS_TO);

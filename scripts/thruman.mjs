@@ -189,7 +189,12 @@ function objectEnd(js, open) {
 function replaceObject(js, needle, braceOffset, text, label) {
   const at = js.indexOf(needle);
   if (at < 0) throw new Error(`Fann ekki: ${label}`);
-  const open = at + braceOffset;
+  let open = at + braceOffset;
+  if (js[open] !== "{") {
+    // The post-build rewrite may have put `alt:` first, so the needle can point inside the object.
+    const objStart = at + braceOffset - "`category:`".length;
+    if (braceOffset > 0 && js.slice(objStart, objStart + 6) === "{alt:`") open = objStart;
+  }
   if (js[open] !== "{") throw new Error(`Rangur upphafspunktur: ${label}`);
   const end = objectEnd(js, open);
   return js.slice(0, at) + text + js.slice(end);
@@ -198,7 +203,8 @@ function replaceObject(js, needle, braceOffset, text, label) {
 function refreshBundle(js) {
   const siteNeedle = `{id:${t(ID)},name:`;
   js = replaceObject(js, siteNeedle, 0, siteObject(), "thruman site");
-  js = replaceObject(js, `${ID}:{category:`, `${ID}:`.length, crObject(), "thruman cr");
+  const crNeedle = js.includes(`${ID}:{category:`) ? `${ID}:{category:` : `${ID}:{alt:`;
+  js = replaceObject(js, crNeedle, `${ID}:`.length, crObject(), "thruman cr");
   js = replaceObject(js, `${ID}:{shots:`, `${ID}:`.length, shotsObject(), "thruman shots");
   const keys = P.integrations.map((i) => i.key);
   for (const k of keys) {
@@ -235,7 +241,7 @@ function patchBundle(js) {
     "},jarnverk:{category:`Vefsíðuhönnun · Vefþróun`,summary:`Vefsíða fyrir Járnverk.",
     `},${crObj},jarnverk:{category:\`Vefsíðuhönnun · Vefþróun\`,summary:\`Vefsíða fyrir Járnverk.`,
     "case data",
-    `${ID}:{category:`,
+    /,thruman:\{(?:alt:`[^`]*`,)?category:`/.test(js) ? js.match(/,thruman:\{(?:alt:`[^`]*`,)?category:`/)[0] : `${ID}:{category:`,
   );
 
   const shotObj = (x, device) => `{src:${t(x.src)},label:${t(x.enLabel)},device:\`${device}\`,width:${x.width},height:${x.height}}`;

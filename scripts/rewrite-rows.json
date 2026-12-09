@@ -1,0 +1,2514 @@
+[
+ {
+  "page": "/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/",
+  "section": "meta description / og:description / twitter:description",
+  "old": "Wobo í Reykjavík smíðar vefsíður, vefverslanir og CRM-kerfi fyrir lítil fyrirtæki. Föst verð frá 189.000 kr. án vsk. Tilboð áður en vinna hefst.",
+  "new": "Wobo er vefsíðustúdíó í Reykjavík. Við smíðum vefsíður, vefverslanir og CRM-kerfi fyrir lítil fyrirtæki. Þú færð fast tilboð áður en við byrjum.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "hero",
+  "old": "Við smíðum vefsíður, vefverslanir og CRM. Þú færð fast verð áður en við byrjum.",
+  "new": "Við smíðum vefsíður, vefverslanir og CRM. Þú færð fast tilboð áður en við byrjum.",
+  "remove": false,
+  "note": "'fast verð' is a price mention."
+ },
+ {
+  "page": "/",
+  "section": "hero price",
+  "old": "Frá 189.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "hero price note",
+  "old": "Pakki með vef, CRM og umsjón. Vefsíða ein og sér frá 89.000 kr. Án vsk.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "projects heading",
+  "old": "Traustir samstarfsaðilar.",
+  "new": "Nokkur verkefni.",
+  "remove": false,
+  "note": "Self-praise heading over the project cards; also 'samstarfsaðilar' is not accurate for clients."
+ },
+ {
+  "page": "/",
+  "section": "flip-card front alt (Draumabílar)",
+  "old": "Skjámynd af vef Draumabíla. Vefsíða fyrir bílasölu. Leit, innflutningur, fjármögnun og aðgangur fyrir viðskiptavini.",
+  "new": "Skjámynd af vef Draumabíla, bílasölu á Fosshálsi 1.",
+  "remove": false,
+  "note": "No importer wording. See unsure list."
+ },
+ {
+  "page": "/",
+  "section": "flip-card back text (Draumabílar) / meta description",
+  "old": "Vefsíða fyrir bílasölu. Leit, innflutningur, fjármögnun og aðgangur fyrir viðskiptavini.",
+  "new": "Vefsíða fyrir Draumabíla, bílasölu á Fosshálsi 1. Þú getur leitað að bílum, reiknað afborganir og stofnað aðgang til að fylgjast með bílnum þínum.",
+  "remove": false,
+  "note": "'innflutningur' removed (Draumabílar is bílasala)."
+ },
+ {
+  "page": "/",
+  "section": "flip-card front alt (Kjarnaverk)",
+  "old": "Skjámynd af vef Kjarnaverks. Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka. Þjónusta í fimm flokkum, verk og beiðni um tilboð.",
+  "new": "Skjámynd af vef Kjarnaverks, byggingarverktaka.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "flip-card back text (Kjarnaverk) / meta description",
+  "old": "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka. Þjónusta í fimm flokkum, verk og beiðni um tilboð.",
+  "new": "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka. Þar sérðu þjónustuna í fimm flokkum, verkin og getur beðið um tilboð.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "flip-card front alt (Þruman)",
+  "old": "Skjámynd af vefverslun Þrumunnar. Vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Sérsniðið þema og vörulisti á íslensku.",
+  "new": "Skjámynd af vefverslun Þrumunnar fyrir rafmótorhjól, varahluti, dekk og aukahluti.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "flip-card back text (Þruman) / meta description",
+  "old": "Vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Sérsniðið þema og vörulisti á íslensku.",
+  "new": "Vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Við smíðuðum þemað og vörulistinn er á íslensku.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "services intro",
+  "old": "Hvort sem þig vantar nýja vefsíðu, vefverslun eða eitthvað sérsmíðað, þá getum við hjálpað.",
+  "new": "Vantar þig nýja vefsíðu, vefverslun eða eitthvað sérsmíðað? Við getum hjálpað.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "services",
+  "old": "Við smíðum fyrirtækjasíður og vefverslanir. Þær eiga að virka í síma og í tölvu.",
+  "new": "Við smíðum fyrirtækjasíður og vefverslanir sem virka í síma og í tölvu.",
+  "remove": false,
+  "note": "Tighter; same meaning."
+ },
+ {
+  "page": "/",
+  "section": "price section heading",
+  "old": "Verð og CRM",
+  "new": "CRM",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "price card heading",
+  "old": "Vefsíður frá 89.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "price card text",
+  "old": "Pakki með vef, CRM og umsjón frá 189.000 kr. Án vsk.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "price card link",
+  "old": "Sjá verð",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "CRM card text",
+  "old": "Frá 149.000 kr. án vsk.",
+  "new": "Fyrirspurnir, tilboð og viðskiptavinir á einum lista.",
+  "remove": false,
+  "note": "Price replaced with a plain description (repeats the card heading idea, so REMOVE is also fine)."
+ },
+ {
+  "page": "/",
+  "section": "process step 'Tilboð'",
+  "old": "Þið fáið fast verð áður en við byrjum.",
+  "new": "Þú færð fast tilboð áður en við byrjum.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "process step 'Yfirferð'",
+  "old": "Þið skoðið. Við lögum.",
+  "new": "Þú skoðar. Við lögum.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "process step 'Umsjón'",
+  "old": "Eftir það sjáum við um hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar, ef þið viljið.",
+  "new": "Eftir það getum við séð um hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar, ef þú vilt.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "form label (price)",
+  "old": "Áætlað kostnaðarbil",
+  "new": "",
+  "remove": true,
+  "note": "Whole field removed: label + 11 price options below."
+ },
+ {
+  "page": "/",
+  "section": "form option (in 'Áætlað kostnaðarbil'; text and value)",
+  "old": "Wobo Start, frá 89.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "form option (in 'Áætlað kostnaðarbil'; text and value)",
+  "old": "Wobo Fyrirtæki, frá 189.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "form option (in 'Áætlað kostnaðarbil'; text and value)",
+  "old": "Sérlausn, frá 259.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "form option (in 'Áætlað kostnaðarbil'; text and value)",
+  "old": "CRM-uppsetning, frá 149.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "form option (in 'Áætlað kostnaðarbil'; text and value)",
+  "old": "CRM Light, frá 290.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "form option (in 'Áætlað kostnaðarbil'; text and value)",
+  "old": "Sérsmíðað CRM, frá 360.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "form option (in 'Áætlað kostnaðarbil'; text and value)",
+  "old": "Byrjunarpakki, 189.000 kr. og 4.900 kr./mán.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "form option (in 'Áætlað kostnaðarbil'; text and value)",
+  "old": "Fyrirtækjapakki, 379.000 kr. og 11.900 kr./mán.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "form option (in 'Áætlað kostnaðarbil'; text and value)",
+  "old": "Heildarpakki, frá 489.000 kr. og 24.900 kr./mán.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/",
+  "section": "form label",
+  "old": "Áætlaður fjöldi síðna",
+  "new": "Hvað eru síðurnar margar?",
+  "remove": false,
+  "note": "Optional; the original is acceptable, this just sounds more like a person."
+ },
+ {
+  "page": "/",
+  "section": "form label",
+  "old": "Tímarammi",
+  "new": "Hvenær þarf verkið að vera tilbúið?",
+  "remove": false,
+  "note": "Optional; 'Tímarammi' is stiff."
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "flip-card back text (Draumabílar) / meta description",
+  "old": "Vefsíða fyrir bílasölu. Leit, innflutningur, fjármögnun og aðgangur fyrir viðskiptavini.",
+  "new": "Vefsíða fyrir Draumabíla, bílasölu á Fosshálsi 1. Þú getur leitað að bílum, reiknað afborganir og stofnað aðgang til að fylgjast með bílnum þínum.",
+  "remove": false,
+  "note": "'innflutningur' removed (Draumabílar is bílasala)."
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "intro paragraph 2",
+  "old": "Á draumabilar.is eru listar yfir bíla til sölu, bíla á staðnum og bíla til innflutnings, leit og síur, fjármögnunarreiknivél, eyðublað til að selja eða skipta, og síður um innflutning, afhendingar og fyrirtækið, með opnunartíma, korti og leiðbeiningum um bílastæði.",
+  "new": "Á draumabilar.is geturðu skoðað bíla til sölu og bíla á staðnum. Þar er leit með síum, reiknivél fyrir afborganir og eyðublað til að selja eða skipta. Á síðunni um fyrirtækið eru opnunartími, kort og leiðbeiningar um bílastæði, og afhendingar eru sýndar með myndum.",
+  "remove": false,
+  "note": "Import wording dropped. Meaning change, see unsure list."
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "intro paragraph 3",
+  "old": "Hægt er að leita og sía, reikna mánaðargreiðslu, vista bíla og bera þá saman, senda fyrirspurn og stofna aðgang til að fylgjast með bíl í sölu eða innflutningi. Bílar á leiðinni eru á sérstökum lista. Hægt er að deila bíl á Facebook, sjá svipaða bíla og skipta á milli ljóss og dökks útlits. Forsíðan sýnir hvort bílasalan er opin núna og kort sýnir hvar hún er. Hér eru engar sölutölur birtar.",
+  "new": "Þú getur leitað og síað, reiknað mánaðargreiðslu, vistað bíla og borið þá saman, sent fyrirspurn og stofnað aðgang til að fylgjast með bíl sem er í sölu eða á leiðinni. Bílar á leiðinni eru á sérstökum lista. Þú getur líka deilt bíl á Facebook, skoðað svipaða bíla og skipt á milli ljóss og dökks útlits. Forsíðan sýnir hvort bílasalan er opin núna og á korti sérðu hvar hún er.",
+  "remove": false,
+  "note": "Also drops the disclaimer 'Hér eru engar sölutölur birtar.' and 'innflutningi'."
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "card heading",
+  "old": "Bílabirgðir",
+  "new": "Bílar",
+  "remove": false,
+  "note": "'Bílabirgðir' is not natural."
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "card 'Bílabirgðir'",
+  "old": "Listar yfir bíla til sölu, bíla á staðnum, bíla sem hægt er að flytja inn og bíla sem eru á leiðinni heim. Listinn yfir bíla til sölu uppfærist sjálfkrafa frá bilasolur.is.",
+  "new": "Listar yfir bíla til sölu, bíla á staðnum og bíla sem eru á leiðinni. Listinn yfir bíla til sölu uppfærist sjálfkrafa frá bilasolur.is.",
+  "remove": false,
+  "note": "Import wording dropped."
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "card 'Leit og síur'",
+  "old": "Hægt er að leita eftir tegund, undirgerð, verði, árgerð, akstri, eldsneyti, skiptingu og drifi, og takmarka við bíla í stæði. Í nánari leit er hægt að leita eftir búnaði, stærð og dráttargetu. Leit í hausnum nær yfir bíla og síður. Hægt er að vista leit og fá tölvupóst þegar slíkur bíll kemur í sölu.",
+  "new": "Þú getur leitað eftir tegund, undirgerð, verði, árgerð, akstri, eldsneyti, skiptingu og drifi, og valið bara bíla sem eru á staðnum. Í nánari leit er hægt að leita eftir búnaði, stærð og dráttargetu. Leitin efst á síðunni nær yfir bíla og síður. Þú getur vistað leit og fengið tölvupóst þegar bíll sem passar kemur í sölu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "card heading",
+  "old": "Innflutningur",
+  "new": "Bílar á leiðinni",
+  "remove": false,
+  "note": "Import wording dropped."
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "card 'Innflutningur'",
+  "old": "Sérstök síða með bílum sem hægt er að flytja inn, skilmálum og skýringu á ferlinu. Hægt er að senda fyrirspurn um bíl. Bílar sem búið er að kaupa og eru á leiðinni eru á sérstökum lista, með afhendingartíma þegar hann liggur fyrir.",
+  "new": "Sérstakur listi sýnir bíla sem er búið að kaupa og eru á leiðinni, með afhendingartíma þegar hann liggur fyrir. Þú getur sent fyrirspurn um bíl.",
+  "remove": false,
+  "note": "Meaning change: no mention of an import page or terms."
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "card 'Fjármögnunarreiknivél'",
+  "old": "Á síðu hvers bíls sýnir reiknivélin áætlaða mánaðargreiðslu út frá verði, lánveitanda, innborgun og lánstíma. Reiknivélin birtist ekki á bílum sem hægt er að flytja inn. Sérstök síða fjallar um fjármögnun, með stuttu eyðublaði fyrir þá sem vilja að hringt sé í sig.",
+  "new": "Á síðu hvers bíls reiknar reiknivélin áætlaða mánaðargreiðslu út frá verði bílsins, lánveitanda, innborgun og lánstíma. Á sérstakri síðu um fjármögnun er stutt eyðublað ef þú vilt að við hringjum í þig.",
+  "remove": false,
+  "note": "Dropped the sentence about cars 'sem hægt er að flytja inn'."
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "card 'Mínar síður'",
+  "old": "Hægt er að stofna aðgang til að fylgjast með bíl sem Draumabílar selja eða bíl í innflutningi. Á Mínum síðum er hægt að sjá framvindu flutningsins þegar hún er skráð. Starfsfólk tengir bílinn við aðganginn.",
+  "new": "Þú getur stofnað aðgang til að fylgjast með bíl sem Draumabílar selja eða bíl sem er á leiðinni. Á Mínum síðum sérðu hvar bíllinn er staddur í ferlinu þegar það er skráð. Starfsfólk tengir bílinn við aðganginn þinn.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "card 'Umsagnir og kort'",
+  "old": "Forsíðan sýnir einkunn frá Google, hvort bílasalan er opin núna og kort sem sýnir hvar hún er.",
+  "new": "Á forsíðunni sérðu einkunn frá Google, hvort bílasalan er opin núna og á korti hvar hún er.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "card 'Lækkað verð'",
+  "old": "Bílar með lækkað verð eru merktir á listanum. Á síðu bílsins sést fyrra verð og hvenær verðið var lækkað.",
+  "new": "Bílar sem hafa lækkað í verði eru merktir á listanum. Á síðu bílsins sérðu fyrra verð og hvenær það var lækkað.",
+  "remove": false,
+  "note": "Kept as a shop feature, but it is about price. See unsure list."
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "card 'Deila og svipaðir bílar'",
+  "old": "Á síðu bíls er hægt að deila honum á Facebook eða afrita hlekkinn, og þar eru svipaðir bílar í sama verðflokki. Á síðum bíla sem hægt er að flytja inn er líka eyðublað fyrir þá sem finna ekki réttan bíl, þar sem hægt er að tilgreina árgerð og verðbil.",
+  "new": "Á síðu bílsins getur þú deilt honum á Facebook eða afritað hlekkinn, og þar sérðu svipaða bíla í sama verðflokki. Þar er líka eyðublað fyrir þá sem finna ekki réttan bíl, þar sem þú getur nefnt árgerð.",
+  "remove": false,
+  "note": "Dropped 'á síðum bíla sem hægt er að flytja inn' and 'verðbil'. Meaning change."
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "card 'Um okkur og bílastæði'",
+  "old": "Síða um bílasöluna sýnir opnunartíma, kort og leiðbeiningar um bílastæðin tvö, og þar er eyðublað fyrir almennar fyrirspurnir.",
+  "new": "Á síðunni um bílasöluna eru opnunartími, kort og leiðbeiningar um bílastæðin tvö, og eyðublað fyrir almennar fyrirspurnir.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/draumabilar/",
+  "section": "card 'Sími og útlit'",
+  "old": "Á símanum er stika neðst á skjánum með forsíðu, bílum, vistuðum bílum og innskráningu. Hægt er að skipta á milli ljóss og dökks útlits, og hægt er að kveikja og slökkva á árstíðabundnu útliti, eins og jólaútliti.",
+  "new": "Í símanum er stika neðst á skjánum með forsíðu, bílum, vistuðum bílum og innskráningu. Þú getur skipt á milli ljóss og dökks útlits og kveikt eða slökkt á árstíðabundnu útliti, til dæmis jólaútlitinu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/kjarnaverk/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/verkefni/kjarnaverk/",
+  "section": "flip-card back text (Kjarnaverk) / meta description",
+  "old": "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka. Þjónusta í fimm flokkum, verk og beiðni um tilboð.",
+  "new": "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka. Þar sérðu þjónustuna í fimm flokkum, verkin og getur beðið um tilboð.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/kjarnaverk/",
+  "section": "section 'Þörfin'",
+  "old": "Kjarnaverk ehf. er byggingarverktaki sem tekur að sér stærri og minni verkefni, til dæmis húsbyggingar, byggingarstjórn, epoxýgólf, þakviðgerðir og innanhússframkvæmdir.",
+  "new": "Kjarnaverk ehf. er byggingarverktaki sem tekur að sér stór og smá verk, til dæmis húsbyggingar, byggingarstjórn, epoxýgólf, þakviðgerðir og framkvæmdir innanhúss.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/kjarnaverk/",
+  "section": "section 'Hvað við gerðum'",
+  "old": "Á kjarnaverk.is er þjónustunni skipt í fimm flokka og hver þjónusta hefur sína síðu. Þar eru líka verkasíða með myndum, síða um fyrirtækið, beiðni um tilboð, samskiptasíða og síða með merki og merkihandbók.",
+  "new": "Á kjarnaverk.is er þjónustan í fimm flokkum og hver þjónusta er með sína síðu. Þar er líka síða með myndum af verkum, síða um fyrirtækið, eyðublað til að biðja um tilboð, samskiptasíða og síða með merkinu og merkjahandbók.",
+  "remove": false,
+  "note": "'merkihandbók' -> 'merkjahandbók' (same stem as 'merkjapakki')."
+ },
+ {
+  "page": "/verkefni/kjarnaverk/",
+  "section": "section 'Hvað síðan gerir núna'",
+  "old": "Þú sérð fimm þjónustuflokka á forsíðunni, opnar síðu fyrir hverja þjónustu, skoðar verkin í myndasafni og sendir beiðni um tilboð eða hringir. Engar tölur um verk eða viðskiptavini eru birtar hér.",
+  "new": "Á forsíðunni sérðu þjónustuflokkana fimm. Þú getur opnað síðu fyrir hverja þjónustu, skoðað verkin í myndasafni og beðið um tilboð eða hringt.",
+  "remove": false,
+  "note": "Hjálmar's disclaimer 'Engar tölur um verk eða viðskiptavini eru birtar hér.' removed (REMOVE)."
+ },
+ {
+  "page": "/verkefni/kjarnaverk/",
+  "section": "disclaimer (inside the paragraph above)",
+  "old": "Engar tölur um verk eða viðskiptavini eru birtar hér.",
+  "new": "",
+  "remove": true,
+  "note": "Hjálmar's example. It is a sentence inside the same text node as above; the new text for that node already leaves it out."
+ },
+ {
+  "page": "/verkefni/kjarnaverk/",
+  "section": "card 'Þjónusta'",
+  "old": "Fimm flokkar: nýbyggingar, viðhald og endurbætur, innanhússframkvæmdir, verkstjórn og byggingarstjórn og byggingarvörur. Hver þjónusta, eins og epoxýgólf, þakskipti, gluggar og hurðir, innréttingar og byggingarstjórn, hefur sína síðu með hnappi til að fá tilboð.",
+  "new": "Flokkarnir eru fimm: nýbyggingar, viðhald og endurbætur, innanhússframkvæmdir, verkstjórn og byggingarstjórn og byggingarvörur. Hver þjónusta, til dæmis epoxýgólf, þakskipti, gluggar og hurðir, innréttingar og byggingarstjórn, er með sína síðu og hnapp til að biðja um tilboð.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/kjarnaverk/",
+  "section": "card 'Verk'",
+  "old": "Síða með myndum úr verkum, flokkuðum í hús, vinnubúðir, þök, gólf, undirstöður, framkvæmdir og teikningar.",
+  "new": "Myndir úr verkum Kjarnaverks. Þú getur flett eftir tegund, til dæmis hús, vinnubúðir, þök, gólf, undirstöður, framkvæmdir og teikningar.",
+  "remove": false,
+  "note": "Hjálmar's example."
+ },
+ {
+  "page": "/verkefni/kjarnaverk/",
+  "section": "card 'Beiðni um tilboð'",
+  "old": "Eyðublað í sex skrefum þar sem meðal annars er spurt um tegund verks, umfang, staðsetningu og tengilið. Þegar það er sent opnast tölvupóstforrit notandans með beiðninni. Notandinn hengir svo myndir við póstinn.",
+  "new": "Eyðublað í sex skrefum. Þar er meðal annars spurt um tegund verks, umfang, staðsetningu og tengilið. Þegar þú sendir það opnast tölvupóstforritið þitt með beiðninni tilbúinni og þar hengirðu myndir við.",
+  "remove": false,
+  "note": "Hjálmar's example: 'notandinn' -> 'þú'."
+ },
+ {
+  "page": "/verkefni/kjarnaverk/",
+  "section": "card 'Um fyrirtækið'",
+  "old": "Síða um það sem fyrirtækið sérhæfir sig í, með spurningum og svörum um verkin.",
+  "new": "Síða um það sem fyrirtækið gerir, með spurningum og svörum um verkin.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/kjarnaverk/",
+  "section": "card 'Merki'",
+  "old": "Síða með merki Kjarnaverks í mismunandi útgáfum, merkihandbók með litum og letri og merkjapakka til að sækja.",
+  "new": "Merki Kjarnaverks í mismunandi útgáfum, merkjahandbók með litum og letri og merkjapakki til að sækja.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/kjarnaverk/",
+  "section": "card 'Sími'",
+  "old": "Á símanum eru hnapparnir Hringja og Fá tilboð fastir neðst á skjánum.",
+  "new": "Í símanum eru hnapparnir „Hringja“ og „Fá tilboð“ fastir neðst á skjánum.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/thruman/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/verkefni/thruman/",
+  "section": "flip-card back text (Þruman) / meta description",
+  "old": "Vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Sérsniðið þema og vörulisti á íslensku.",
+  "new": "Vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Við smíðuðum þemað og vörulistinn er á íslensku.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/thruman/",
+  "section": "intro paragraph 1",
+  "old": "Þruman er íslensk verslun sem selur rafmótorhjól, varahluti, dekk, hlífðarfatnað og aukahluti. Þar fást meðal annars Torrot rafmótorhjól, varahlutir fyrir Torrot og Sur-Ron, Michelin Starcross dekk, Torrot bremsuklossar, Rockbros hanskar og vörur fyrir bíla. Verslunin þurfti vefverslun þar sem allt þetta er á einum stað, á íslensku.",
+  "new": "Þruman er íslensk netverslun með rafmótorhjól, varahluti, dekk, hlífðarfatnað og aukahluti. Þar fást meðal annars Torrot rafmótorhjól, varahlutir fyrir Torrot og Sur-Ron, Michelin Starcross dekk, Torrot bremsuklossar, Rockbros hanskar og vörur fyrir bíla. Hún þurfti vefverslun þar sem allt er á einum stað, á íslensku.",
+  "remove": false,
+  "note": "'netverslun' because Þruman is online-only."
+ },
+ {
+  "page": "/verkefni/thruman/",
+  "section": "intro paragraph 2",
+  "old": "Við smíðuðum vefverslunina á Shopify, með sérsniðnu þema byggðu á Dawn, í svörtu og rauðu, með Montserrat-letri. Hún kom í stað eldri WordPress-síðu. Við skrifuðum íslensku textana, röðuðum vörunum í söfn eftir tegund og vörumerki, bjuggum til vörusíðurnar og tengdum lénið við Cloudflare.",
+  "new": "Við smíðuðum vefverslunina á Shopify, með sérsniðnu þema sem byggir á Dawn, í svörtu og rauðu og með Montserrat-letri. Hún kom í stað eldri WordPress-síðu. Við skrifuðum íslensku textana, röðuðum vörunum í söfn eftir tegund og vörumerki, bjuggum til vörusíðurnar og tengdum lénið við Cloudflare.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/thruman/",
+  "section": "card 'Forsíða'",
+  "old": "Efst er hreyfimynd, svo fjögur flokkaspjöld fyrir rafmótorhjól, varahluti, fatnað og hlífar og aukahluti. Neðar er röðin „Nýtt í búð“ með nýjum vörum.",
+  "new": "Efst er hreyfimynd og undir henni fjögur flokkaspjöld: rafmótorhjól, varahlutir, fatnaður og hlífar og aukahlutir. Neðar er röðin „Nýtt í búð“ með nýjum vörum.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/thruman/",
+  "section": "card 'Valmynd og flokkar'",
+  "old": "Valmyndin skiptist í rafmótorhjól, dekk og felgur, aukahluti, bílavörur, varahluti, fatnað og hlífar og vörumerki. Leit, aðgangur og karfa eru í hausnum og í símanum opnast valmyndin þegar ýtt er á valmyndartáknið.",
+  "new": "Valmyndin skiptist í rafmótorhjól, dekk og felgur, aukahluti, bílavörur, varahluti, fatnað og hlífar og vörumerki. Leit, aðgangur og karfa eru efst á síðunni, og í símanum opnast valmyndin þegar þú ýtir á valmyndartáknið.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/thruman/",
+  "section": "card 'Vörusíður'",
+  "old": "Á vörusíðu eru myndir, verð með vsk., lagerstaða, val á útgáfu eða stærð og hnappur til að setja í körfu. Vara sem fæst í fleiri en einni stærð eða gerð er ein vara með valmöguleikum. Undir hnappinum sérðu hvort hægt er að sækja vöruna á Fossháls 1, auk spjalda um fría afhendingu og verkstæði. Í símanum er líka stika neðst á skjánum með hnappinum „Setja í körfu“.",
+  "new": "Á vörusíðunni eru myndir, verð með vsk., lagerstaða, val á útgáfu eða stærð og hnappur til að setja vöruna í körfu. Vara sem fæst í fleiri en einni stærð eða gerð er ein vara með valkostum. Undir hnappinum sérðu hvort hægt er að sækja vöruna á Fossháls 1, og þar eru líka spjöld um fría afhendingu og verkstæði. Í símanum er stika neðst á skjánum með hnappinum „Setja í körfu“.",
+  "remove": false,
+  "note": "Check the 'fría afhendingu' and 'verkstæði' cards, see unsure list."
+ },
+ {
+  "page": "/verkefni/thruman/",
+  "section": "card 'Síur og leit'",
+  "old": "Í söfnunum er hægt að sía eftir framboði, verði, tegund, merki, stærð og því hvað varan passar á, og raða vörunum. Leit er í hausnum og leitarsíða sýnir niðurstöður.",
+  "new": "Í söfnunum getur þú síað eftir framboði, verði, tegund, merki, stærð og því sem varan passar á, og raðað vörunum. Leitin er efst á síðunni og leitarsíða sýnir niðurstöðurnar.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/thruman/",
+  "section": "card 'Tilboð'",
+  "old": "Á vörum á tilboði sést fyrra verð yfirstrikað við hlið nýja verðsins.",
+  "new": "Á vörum á tilboði sérðu fyrra verð yfirstrikað við hlið nýja verðsins.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/thruman/",
+  "section": "card 'Leitarvélar'",
+  "old": "Hver vörusíða er með íslenskan titil og lýsingu og skipulögð vörugögn með verði og lagerstöðu. Í vefkortinu eru allar vörur og söfn.",
+  "new": "Hver vörusíða er með íslenskan titil og lýsingu, auk skipulagðra vörugagna um verð og lagerstöðu fyrir leitarvélar. Í vefkortinu eru allar vörur og söfn.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/thruman/",
+  "section": "card 'Þema og sími'",
+  "old": "Sérsniðið þema byggt á Dawn. Svart, rautt og hvítt, með Montserrat-letri. Verslunin er löguð að símum, með flokkaspjöldin í einum dálki.",
+  "new": "Sérsniðið þema sem byggir á Dawn, í svörtu, rauðu og hvítu með Montserrat-letri. Verslunin lagar sig að símum og þar eru flokkaspjöldin í einum dálki.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verkefni/thruman/",
+  "section": "card 'Fyrirspurnir'",
+  "old": "Á síðunni Hafa samband er eyðublað fyrir fyrirspurnir, sem fara á thruman@thruman.is. Neðst á hverri síðu er skráning á póstlista.",
+  "new": "Á síðunni „Hafa samband“ er eyðublað fyrir fyrirspurnir og þær berast á thruman@thruman.is. Neðst á hverri síðu getur þú skráð þig á póstlista.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "FAQ question",
+  "old": "Hvað kostar vefsíða?",
+  "new": "",
+  "remove": true,
+  "note": "Whole Q&A is prices. Remove the question and its answer together."
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "FAQ answer (Hvað kostar vefsíða?)",
+  "old": "Wobo Start er frá 89.000 kr. Wobo Fyrirtæki er frá 189.000 kr. Sérlausn er frá 259.000 kr. Pakki með vef, CRM og umsjón byrjar á 189.000 kr. og 4.900 kr. á mánuði. CRM-uppsetning er frá 149.000 kr. Öll verð eru án vsk. Þú færð fast tilboð áður en vinna hefst.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "FAQ answer (Hvað tekur verkið langan tíma?)",
+  "old": "Það fer eftir umfangi. Tíminn stendur í tilboðinu, ásamt því hvað er innifalið. Við byrjum ekki fyrr en þið hafið samþykkt tilboðið. Við lofum ekki ákveðnum fjölda daga á þessari síðu.",
+  "new": "Það fer eftir umfangi. Tíminn stendur í tilboðinu, ásamt því sem er innifalið. Við byrjum ekki fyrr en þú hefur samþykkt tilboðið.",
+  "remove": false,
+  "note": "Dropped the disclaimer 'Við lofum ekki ákveðnum fjölda daga á þessari síðu.'"
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "FAQ answer (Er hýsing innifalin?)",
+  "old": "Hýsing fylgir umsjón. Lítil umsjón er 6.900 kr. á mánuði, umsjón 14.900 kr. og meiri umsjón 29.900 kr. Í pökkunum er umsjónin ódýrari, með 12 mánaða binditíma. Þið getið líka hýst vefinn annars staðar.",
+  "new": "Hýsing fylgir umsjón. Í pökkunum er umsjónin til 12 mánaða. Þú getur líka hýst vefinn annars staðar.",
+  "remove": false,
+  "note": "Price list and 'ódýrari' removed."
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "FAQ answer (Hver á síðuna?)",
+  "old": "Vefurinn er ykkar eign eftir afhendingu. Þið eigið líka textann og myndirnar sem þið leggið til. Ef þið kaupið umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.",
+  "new": "Vefurinn er þín eign eftir afhendingu. Þú átt líka textann og myndirnar sem þú leggur til. Ef þú kaupir umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "FAQ question",
+  "old": "Getum við breytt síðunni seinna?",
+  "new": "Get ég breytt síðunni seinna?",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "FAQ answer (Getum við breytt síðunni seinna?)",
+  "old": "Smærri breytingar fylgja umsjón. Fyrir stærri breytingar, eins og nýja síðu eða nýja tengingu, færðu sérstakt tilboð. Tímagjald fyrir vinnu utan pakka er 16.900 kr. á klukkustund, án vsk. Í tilboðinu kemur fram hve margar klukkustundir þarf.",
+  "new": "Smærri breytingar fylgja umsjón. Fyrir stærri breytingar, eins og nýja síðu eða nýja tengingu, færðu sérstakt tilboð.",
+  "remove": false,
+  "note": "Hourly rate sentences removed."
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "button",
+  "old": "Sjá verð",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "related links heading",
+  "old": "Áfram",
+  "new": "Sjá líka",
+  "remove": false,
+  "note": "'Áfram' reads like a button, not a heading. (Not on /verd/.)"
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "meta description / og:description / twitter:description",
+  "old": "Vefsíðugerð fyrir fyrirtæki: umfang, síður og verð. Vefsíða frá 89.000 kr. Pakkar frá 189.000 kr. án vsk. Fast tilboð áður en vinna hefst.",
+  "new": "Vefsíðugerð fyrir fyrirtæki: hvað fylgir vefsíðu frá Wobo og hvernig verkið gengur fyrir sig. Þú færð fast tilboð áður en vinna hefst.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "title / og:title / twitter:title",
+  "old": "Vefsíðugerð fyrir fyrirtæki | Umfang og verð – Wobo",
+  "new": "Vefsíðugerð fyrir fyrirtæki | Wobo",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "lede",
+  "old": "Hér sérðu hvað fylgir vefsíðu frá Wobo og hvað hún kostar. Síðan á að vera skýr í síma og í tölvu, og verðið á að liggja fyrir áður en við byrjum.",
+  "new": "Hér sérðu hvað fylgir vefsíðu frá Wobo. Hún á að vera skýr í síma og í tölvu og þú færð fast tilboð áður en við byrjum.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "section 'Hvað þú færð'",
+  "old": "Wobo Start er fyrir minni vef, eina til fimm síður. Innifalið er útlit sem virkar í síma, sambandseyðublað og grunnur fyrir leitarvélar: titill, lýsing og síðukort. Verðið er frá 89.000 kr. án vsk.",
+  "new": "Wobo Start er fyrir minni vef, eina til fimm síður. Innifalið er útlit sem virkar í síma, sambandseyðublað og grunnur fyrir leitarvélar: titill, lýsing og síðukort.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "section 'Hvað þú færð'",
+  "old": "Wobo Fyrirtæki er fyrir fleiri síður. Þar er pláss fyrir verkefni og fyrirspurnaform, og uppsetning í Google fylgir. Verðið er frá 189.000 kr. án vsk.",
+  "new": "Wobo Fyrirtæki er fyrir fleiri síður. Þar er pláss fyrir verkefni og fyrirspurnaform og uppsetning í Google fylgir.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "section 'Hvað þú færð'",
+  "old": "Ef síðan þarf vefverslun, bókanir eða tengingu við annað kerfi fellur það undir Sérlausn, frá 259.000 kr. án vsk. Í tilboðinu stendur hvað fylgir. Við bætum engu við eftir á nema verðið liggi fyrir.",
+  "new": "Ef síðan þarf vefverslun, bókanir eða tengingu við annað kerfi fellur það undir Sérlausn. Í tilboðinu stendur hvað fylgir og við bætum engu við eftir á nema þú samþykkir það fyrst.",
+  "remove": false,
+  "note": "Small meaning shift: 'nema verðið liggi fyrir' -> 'nema þú samþykkir það fyrst'."
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "section heading",
+  "old": "Pakki eða síða ein og sér",
+  "new": "Pakki eða bara síðan",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "section 'Pakki eða síða ein og sér'",
+  "old": "Pakki með vef, CRM og umsjón byrjar á 189.000 kr. og 4.900 kr. á mánuði. Í pökkunum er 12 mánaða binditími á umsjóninni. Mánaðargjaldið er fyrir hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar. Ný síða í hverjum mánuði fylgir því ekki.",
+  "new": "Þú getur líka tekið pakka með vef, CRM og umsjón. Umsjónin í pökkunum er til 12 mánaða. Hún nær yfir hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar. Ný síða í hverjum mánuði fylgir ekki.",
+  "remove": false,
+  "note": "'binditími' -> 'til 12 mánaða'."
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "section 'Pakki eða síða ein og sér'",
+  "old": "Verkið byrjar á spjalli. Þið segið hvað á að vera á síðunni. Við sendum fast tilboð áður en við byrjum, með umfangi og tíma. Svo smíðum við, þið skoðið, og við lögum það sem á að laga. Þegar þið eruð sátt fer síðan í loftið.",
+  "new": "Verkið byrjar á spjalli. Þú segir okkur hvað á að vera á síðunni og við sendum þér fast tilboð áður en við byrjum, með umfangi og tíma. Svo smíðum við, þú skoðar og við lögum það sem þarf að laga. Þegar allt er eins og það á að vera fer síðan í loftið.",
+  "remove": false,
+  "note": "'þið/sáttur' avoided; no gendered 'sátt(ur)'."
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "section 'Verkefni sem eru komin í loftið'",
+  "old": "Hér má skoða þrjú verkefni: Draumabíla, Kjarnaverk og Þrumuna. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit, innflutningi og fjármögnunarreiknivél. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Þruman er vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Við birtum ekki sölutölur og nefnum ekki aðra viðskiptavini.",
+  "new": "Hér getur þú skoðað þrjú verkefni: Draumabíla, Kjarnaverk og Þrumuna. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit og reiknivél fyrir afborganir. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Þruman er vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti.",
+  "remove": false,
+  "note": "Dropped 'innflutningi' and the disclaimer 'Við birtum ekki sölutölur og nefnum ekki aðra viðskiptavini.'"
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "section 'Verkefni sem eru komin í loftið'",
+  "old": "Um vefverslanir, bókanir og CRM eru sérstakar síður. Um stúdíóið má lesa á síðunni Vefsíðugerð í Reykjavík. Öll verð eru í verðskránni.",
+  "new": "Vefverslanir, bókanir og CRM eru með sínar eigin síður. Meira um stúdíóið er á síðunni Vefsíðugerð í Reykjavík.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd/",
+  "section": "related link",
+  "old": "Verðskrá",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "FAQ question",
+  "old": "Hvað kostar vefsíða?",
+  "new": "",
+  "remove": true,
+  "note": "Whole Q&A is prices. Remove the question and its answer together."
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "FAQ answer (Hvað kostar vefsíða?)",
+  "old": "Wobo Start er frá 89.000 kr. Wobo Fyrirtæki er frá 189.000 kr. Sérlausn er frá 259.000 kr. Pakki með vef, CRM og umsjón byrjar á 189.000 kr. og 4.900 kr. á mánuði. CRM-uppsetning er frá 149.000 kr. Öll verð eru án vsk. Þú færð fast tilboð áður en vinna hefst.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "FAQ answer (Hvað tekur verkið langan tíma?)",
+  "old": "Það fer eftir umfangi. Tíminn stendur í tilboðinu, ásamt því hvað er innifalið. Við byrjum ekki fyrr en þið hafið samþykkt tilboðið. Við lofum ekki ákveðnum fjölda daga á þessari síðu.",
+  "new": "Það fer eftir umfangi. Tíminn stendur í tilboðinu, ásamt því sem er innifalið. Við byrjum ekki fyrr en þú hefur samþykkt tilboðið.",
+  "remove": false,
+  "note": "Dropped the disclaimer 'Við lofum ekki ákveðnum fjölda daga á þessari síðu.'"
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "FAQ answer (Er hýsing innifalin?)",
+  "old": "Hýsing fylgir umsjón. Lítil umsjón er 6.900 kr. á mánuði, umsjón 14.900 kr. og meiri umsjón 29.900 kr. Í pökkunum er umsjónin ódýrari, með 12 mánaða binditíma. Þið getið líka hýst vefinn annars staðar.",
+  "new": "Hýsing fylgir umsjón. Í pökkunum er umsjónin til 12 mánaða. Þú getur líka hýst vefinn annars staðar.",
+  "remove": false,
+  "note": "Price list and 'ódýrari' removed."
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "FAQ answer (Hver á síðuna?)",
+  "old": "Vefurinn er ykkar eign eftir afhendingu. Þið eigið líka textann og myndirnar sem þið leggið til. Ef þið kaupið umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.",
+  "new": "Vefurinn er þín eign eftir afhendingu. Þú átt líka textann og myndirnar sem þú leggur til. Ef þú kaupir umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "FAQ question",
+  "old": "Getum við breytt síðunni seinna?",
+  "new": "Get ég breytt síðunni seinna?",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "FAQ answer (Getum við breytt síðunni seinna?)",
+  "old": "Smærri breytingar fylgja umsjón. Fyrir stærri breytingar, eins og nýja síðu eða nýja tengingu, færðu sérstakt tilboð. Tímagjald fyrir vinnu utan pakka er 16.900 kr. á klukkustund, án vsk. Í tilboðinu kemur fram hve margar klukkustundir þarf.",
+  "new": "Smærri breytingar fylgja umsjón. Fyrir stærri breytingar, eins og nýja síðu eða nýja tengingu, færðu sérstakt tilboð.",
+  "remove": false,
+  "note": "Hourly rate sentences removed."
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "button",
+  "old": "Sjá verð",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "related links heading",
+  "old": "Áfram",
+  "new": "Sjá líka",
+  "remove": false,
+  "note": "'Áfram' reads like a button, not a heading. (Not on /verd/.)"
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "meta description / og:description / twitter:description",
+  "old": "Vefverslun og netverslun fyrir fyrirtæki í Reykjavík. Sérlausn frá 259.000 kr. án vsk. Wobo sendir fast tilboð áður en vinna hefst.",
+  "new": "Vefverslun og netverslun fyrir fyrirtæki í Reykjavík. Þú færð fast tilboð áður en vinna hefst.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "lede",
+  "old": "Wobo smíðar vefverslanir fyrir fyrirtæki. Verslunin er hluti af Sérlausn, frá 259.000 kr. án vsk. Þruman er vefverslun á Shopify sem við smíðuðum. Draumabílar er bílasíða, ekki netverslun.",
+  "new": "Wobo smíðar vefverslanir fyrir fyrirtæki. Verslunin er hluti af Sérlausn. Þruman er vefverslun á Shopify sem við smíðuðum.",
+  "remove": false,
+  "note": "Dropped the disclaimer 'Draumabílar er bílasíða, ekki netverslun.'"
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "section 'Hvað verslunin þarf'",
+  "old": "Síðan á að vera nothæf í síma. Fólk skoðar vöru á litlum skjá og á að geta séð mynd, lesið verð og sent pöntun án þess að þysja inn. Í tölvu á flokkunin að vera skýr svo varan finnist.",
+  "new": "Síðan á að virka vel í síma. Fólk skoðar vörur á litlum skjá og á að geta séð mynd, lesið verðið og sent pöntun án þess að þysja inn. Í tölvu á flokkunin að vera skýr svo varan finnist.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "section 'Hvað verslunin þarf'",
+  "old": "Texti á vörusíðu á að segja hvað varan er, hvað hún kostar og hvernig pöntunin fer áfram. Við fyllum ekki síðuna af lýsingum sem þið hafið ekki samþykkt. Efnið kemur frá ykkur.",
+  "new": "Textinn á vörusíðu á að segja hvað varan er og hvernig pöntunin gengur fyrir sig. Við fyllum ekki síðuna af lýsingum sem þú hefur ekki samþykkt. Efnið kemur frá þér.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "section 'Birgðir og önnur kerfi'",
+  "old": "Ef vörurnar koma úr öðru kerfi er tengingin hluti af Sérlausninni. Umfangið er mismunandi. Þess vegna er gefið upp upphafsverð. Fast tilboð kemur áður en vinna hefst, með lista yfir það sem fylgir og það sem fylgir ekki.",
+  "new": "Ef vörurnar koma úr öðru kerfi er tengingin hluti af Sérlausninni. Umfangið er mismunandi, svo þú færð fast tilboð áður en vinna hefst, með lista yfir það sem fylgir og það sem fylgir ekki.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "section 'Birgðir og önnur kerfi'",
+  "old": "Umsjón eftir afhendingu er seld sér. Lítil umsjón er 6.900 kr. á mánuði, umsjón 14.900 kr. og meiri umsjón 29.900 kr. Innifalin eru hýsing, uppfærslur og smærri breytingar. Nýr vöruflokkur eða ný tenging telst ekki smábreyting. Slíkt fær eigið tilboð, eða tímagjald sem er 16.900 kr. á klukkustund, án vsk.",
+  "new": "Umsjón eftir afhendingu er seld sér. Hún nær yfir hýsingu, uppfærslur og smærri breytingar. Nýr vöruflokkur eða ný tenging telst ekki smábreyting. Slíkt fær eigið tilboð eða er unnið í tímavinnu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "section 'Birgðir og önnur kerfi'",
+  "old": "Pakki með Sérlausn, sérsmíðuðu CRM og meiri umsjón byrjar á 489.000 kr. og 24.900 kr. á mánuði. Verðið er upphafsverð því umfangið er misjafnt. Mánaðarleg umsjón í pökkunum er með 12 mánaða binditíma.",
+  "new": "Þú getur líka fengið pakka með Sérlausn, sérsmíðuðu CRM og meiri umsjón. Mánaðarleg umsjón í pökkunum er til 12 mánaða.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "section 'Ef þetta er ekki verslun'",
+  "old": "Ef þú þarft kynningarsíðu, ekki verslun, er betra að byrja á vefsíðugerð, frá 89.000 kr. Ef pantanir eiga að lenda í lista yfir viðskiptavini er CRM næsta skref, frá 149.000 kr.",
+  "new": "Ef þú þarft kynningarsíðu en ekki verslun er betra að byrja á vefsíðugerð. Ef pantanir eiga að lenda í lista yfir viðskiptavini er CRM næsta skref.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "section 'Ef þetta er ekki verslun'",
+  "old": "Wobo er vefsíðustúdíó í Reykjavík. Sama nafn er til á öðrum vefjum. Þessi síða er um vefi, verslanir og CRM, ekki um tól eða öpp.",
+  "new": "Wobo er vefsíðustúdíó í Reykjavík. Við smíðum vefi, verslanir og CRM, ekki tól eða öpp.",
+  "remove": false,
+  "note": "Dropped 'Sama nafn er til á öðrum vefjum' (SEO-style disambiguation)."
+ },
+ {
+  "page": "/vefverslun/",
+  "section": "related link",
+  "old": "Verðskrá",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "FAQ question",
+  "old": "Hvað kostar vefsíða?",
+  "new": "",
+  "remove": true,
+  "note": "Whole Q&A is prices. Remove the question and its answer together."
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "FAQ answer (Hvað kostar vefsíða?)",
+  "old": "Wobo Start er frá 89.000 kr. Wobo Fyrirtæki er frá 189.000 kr. Sérlausn er frá 259.000 kr. Pakki með vef, CRM og umsjón byrjar á 189.000 kr. og 4.900 kr. á mánuði. CRM-uppsetning er frá 149.000 kr. Öll verð eru án vsk. Þú færð fast tilboð áður en vinna hefst.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "FAQ answer (Hvað tekur verkið langan tíma?)",
+  "old": "Það fer eftir umfangi. Tíminn stendur í tilboðinu, ásamt því hvað er innifalið. Við byrjum ekki fyrr en þið hafið samþykkt tilboðið. Við lofum ekki ákveðnum fjölda daga á þessari síðu.",
+  "new": "Það fer eftir umfangi. Tíminn stendur í tilboðinu, ásamt því sem er innifalið. Við byrjum ekki fyrr en þú hefur samþykkt tilboðið.",
+  "remove": false,
+  "note": "Dropped the disclaimer 'Við lofum ekki ákveðnum fjölda daga á þessari síðu.'"
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "FAQ answer (Er hýsing innifalin?)",
+  "old": "Hýsing fylgir umsjón. Lítil umsjón er 6.900 kr. á mánuði, umsjón 14.900 kr. og meiri umsjón 29.900 kr. Í pökkunum er umsjónin ódýrari, með 12 mánaða binditíma. Þið getið líka hýst vefinn annars staðar.",
+  "new": "Hýsing fylgir umsjón. Í pökkunum er umsjónin til 12 mánaða. Þú getur líka hýst vefinn annars staðar.",
+  "remove": false,
+  "note": "Price list and 'ódýrari' removed."
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "FAQ answer (Hver á síðuna?)",
+  "old": "Vefurinn er ykkar eign eftir afhendingu. Þið eigið líka textann og myndirnar sem þið leggið til. Ef þið kaupið umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.",
+  "new": "Vefurinn er þín eign eftir afhendingu. Þú átt líka textann og myndirnar sem þú leggur til. Ef þú kaupir umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "FAQ question",
+  "old": "Getum við breytt síðunni seinna?",
+  "new": "Get ég breytt síðunni seinna?",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "FAQ answer (Getum við breytt síðunni seinna?)",
+  "old": "Smærri breytingar fylgja umsjón. Fyrir stærri breytingar, eins og nýja síðu eða nýja tengingu, færðu sérstakt tilboð. Tímagjald fyrir vinnu utan pakka er 16.900 kr. á klukkustund, án vsk. Í tilboðinu kemur fram hve margar klukkustundir þarf.",
+  "new": "Smærri breytingar fylgja umsjón. Fyrir stærri breytingar, eins og nýja síðu eða nýja tengingu, færðu sérstakt tilboð.",
+  "remove": false,
+  "note": "Hourly rate sentences removed."
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "button",
+  "old": "Sjá verð",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "related links heading",
+  "old": "Áfram",
+  "new": "Sjá líka",
+  "remove": false,
+  "note": "'Áfram' reads like a button, not a heading. (Not on /verd/.)"
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "meta description / og:description / twitter:description",
+  "old": "Wobo er vefsíðustúdíó í Reykjavík. Hafðu samband á wobo@wobo.is. Hvað vefsíða kostar og hvað fylgir henni sérðu á síðunni um vefsíðugerð.",
+  "new": "Wobo er vefsíðustúdíó í Reykjavík. Hafðu samband á wobo@wobo.is. Á síðunni um vefsíðugerð sérðu hvað fylgir vefsíðu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "lede",
+  "old": "Wobo er vefsíðustúdíó í Reykjavík. Hér segjum við frá stúdíóinu og hvernig þú nærð í okkur. Hvað vefsíða kostar og hvað fylgir henni sérðu á síðunni um vefsíðugerð.",
+  "new": "Wobo er vefsíðustúdíó í Reykjavík. Hér segjum við frá stúdíóinu og hvernig þú nærð í okkur. Á síðunni um vefsíðugerð sérðu hvað fylgir vefsíðu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "section 'Stúdíó í Reykjavík'",
+  "old": "Við gefum ekki upp heimilisfang skrifstofu. Þú nærð í okkur í tölvupósti á wobo@wobo.is eða í gegnum formið á síðunni. Við svörum í tölvupósti. Við höfum ekki símanúmer á þessari síðu.",
+  "new": "Þú nærð í okkur í tölvupósti á wobo@wobo.is eða í gegnum formið á síðunni. Við svörum í tölvupósti.",
+  "remove": false,
+  "note": "Dropped two disclaimers: no office address and no phone number. See unsure list."
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "section 'Stúdíó í Reykjavík'",
+  "old": "Textinn á síðunum er á íslensku nema þið biðjið um annað. Verðin eru í krónum og án vsk. Tilboðið kemur áður en við byrjum. Tölurnar eru þær sömu hvort sem fyrirtækið er í Reykjavík eða úti á landi.",
+  "new": "Textinn á síðunum er á íslensku nema þú biðjir um annað. Tilboðið kemur áður en við byrjum, hvort sem fyrirtækið er í Reykjavík eða úti á landi.",
+  "remove": false,
+  "note": "Price sentences removed."
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "section 'Stúdíó í Reykjavík'",
+  "old": "Wobo er vefsíðustúdíó sem smíðar vefi fyrir fyrirtæki. Við gerum ekki tól eða öpp.",
+  "new": "Við smíðum vefi fyrir fyrirtæki, ekki tól eða öpp.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "section heading",
+  "old": "Verðin okkar",
+  "new": "Tilboð",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "section 'Verðin okkar'",
+  "old": "Vefsíða byrjar á 89.000 kr. fyrir eina til fimm síður. Wobo Fyrirtæki er frá 189.000 kr. Pakki með vef, CRM og umsjón byrjar á 189.000 kr. og 4.900 kr. á mánuði. Vefverslun og bókanir eru í Sérlausn, frá 259.000 kr. CRM-uppsetning er frá 149.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "section 'Verðin okkar'",
+  "old": "Í pökkunum er 12 mánaða binditími á umsjóninni. Utan pakka er lítil umsjón 6.900 kr. á mánuði, umsjón 14.900 kr. og meiri umsjón 29.900 kr. Tímagjald er 16.900 kr. á klukkustund. Allt án vsk.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "section 'Verðin okkar'",
+  "old": "Í föstu tilboði kemur fram hvað er innifalið og hvað verkið tekur langan tíma. Við byrjum ekki á verki fyrr en þið hafið samþykkt það. Við skrifum ekki ákveðinn fjölda daga hér, af því verkin eru misstór.",
+  "new": "Í föstu tilboði kemur fram hvað er innifalið og hvað verkið tekur langan tíma. Við byrjum ekki á verki fyrr en þú hefur samþykkt það.",
+  "remove": false,
+  "note": "Dropped 'Við skrifum ekki ákveðinn fjölda daga hér, af því verkin eru misstór.'"
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "section heading",
+  "old": "Verkefnin sem eru sýnd",
+  "new": "Verkefni",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "section 'Verkefnin sem eru sýnd'",
+  "old": "Verkefnin sem við sýnum eru þrjú: Draumabílar (bílasala á Fosshálsi 1 í Reykjavík), Kjarnaverk (byggingarverktaki) og Þruman (vefverslun). Á síðu Draumabíla er bílaleit, síða um innflutning og reiknivél fyrir afborganir. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Þruman er vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Við nefnum ekki aðra viðskiptavini hér og birtum ekki umsagnir.",
+  "new": "Hér sýnum við þrjú verkefni: Draumabíla (bílasala á Fosshálsi 1 í Reykjavík), Kjarnaverk (byggingarverktaki) og Þrumuna (vefverslun). Á síðu Draumabíla er bílaleit og reiknivél fyrir afborganir. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Þruman er vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti.",
+  "remove": false,
+  "note": "Dropped 'síða um innflutning' and the disclaimer about other clients/umsagnir."
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "closing paragraph",
+  "old": "Ertu að leita að vefsíðugerð, vefstofu eða vefhönnun í Reykjavík? Þá ertu á réttum stað. Næsta skref er að senda fyrirspurn eða skoða verðskrána og CRM-síðuna.",
+  "new": "Vantar þig vefsíðu eða vefverslun í Reykjavík? Næsta skref er að senda okkur fyrirspurn eða skoða CRM-síðuna.",
+  "remove": false,
+  "note": "Keyword-stuffed question removed. SEO note in unsure list."
+ },
+ {
+  "page": "/vefsidugerd-reykjavik/",
+  "section": "related link",
+  "old": "Vefsíðugerð: umfang og verð",
+  "new": "Vefsíðugerð: hvað fylgir",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "FAQ question",
+  "old": "Hvað kostar vefsíða?",
+  "new": "",
+  "remove": true,
+  "note": "Whole Q&A is prices. Remove the question and its answer together."
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "FAQ answer (Hvað kostar vefsíða?)",
+  "old": "Wobo Start er frá 89.000 kr. Wobo Fyrirtæki er frá 189.000 kr. Sérlausn er frá 259.000 kr. Pakki með vef, CRM og umsjón byrjar á 189.000 kr. og 4.900 kr. á mánuði. CRM-uppsetning er frá 149.000 kr. Öll verð eru án vsk. Þú færð fast tilboð áður en vinna hefst.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "FAQ answer (Hvað tekur verkið langan tíma?)",
+  "old": "Það fer eftir umfangi. Tíminn stendur í tilboðinu, ásamt því hvað er innifalið. Við byrjum ekki fyrr en þið hafið samþykkt tilboðið. Við lofum ekki ákveðnum fjölda daga á þessari síðu.",
+  "new": "Það fer eftir umfangi. Tíminn stendur í tilboðinu, ásamt því sem er innifalið. Við byrjum ekki fyrr en þú hefur samþykkt tilboðið.",
+  "remove": false,
+  "note": "Dropped the disclaimer 'Við lofum ekki ákveðnum fjölda daga á þessari síðu.'"
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "FAQ answer (Er hýsing innifalin?)",
+  "old": "Hýsing fylgir umsjón. Lítil umsjón er 6.900 kr. á mánuði, umsjón 14.900 kr. og meiri umsjón 29.900 kr. Í pökkunum er umsjónin ódýrari, með 12 mánaða binditíma. Þið getið líka hýst vefinn annars staðar.",
+  "new": "Hýsing fylgir umsjón. Í pökkunum er umsjónin til 12 mánaða. Þú getur líka hýst vefinn annars staðar.",
+  "remove": false,
+  "note": "Price list and 'ódýrari' removed."
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "FAQ answer (Hver á síðuna?)",
+  "old": "Vefurinn er ykkar eign eftir afhendingu. Þið eigið líka textann og myndirnar sem þið leggið til. Ef þið kaupið umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.",
+  "new": "Vefurinn er þín eign eftir afhendingu. Þú átt líka textann og myndirnar sem þú leggur til. Ef þú kaupir umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "FAQ question",
+  "old": "Getum við breytt síðunni seinna?",
+  "new": "Get ég breytt síðunni seinna?",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "FAQ answer (Getum við breytt síðunni seinna?)",
+  "old": "Smærri breytingar fylgja umsjón. Fyrir stærri breytingar, eins og nýja síðu eða nýja tengingu, færðu sérstakt tilboð. Tímagjald fyrir vinnu utan pakka er 16.900 kr. á klukkustund, án vsk. Í tilboðinu kemur fram hve margar klukkustundir þarf.",
+  "new": "Smærri breytingar fylgja umsjón. Fyrir stærri breytingar, eins og nýja síðu eða nýja tengingu, færðu sérstakt tilboð.",
+  "remove": false,
+  "note": "Hourly rate sentences removed."
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "button",
+  "old": "Sjá verð",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "related links heading",
+  "old": "Áfram",
+  "new": "Sjá líka",
+  "remove": false,
+  "note": "'Áfram' reads like a button, not a heading. (Not on /verd/.)"
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "meta description / og:description / twitter:description",
+  "old": "Veföryggi, fyrirtækjapóstur, vöktun og afrit fyrir vefi. Hluti af umsjón hjá Wobo. Öryggisyfirferð líka fyrir vefi sem Wobo smíðaði ekki. Verð eftir umfangi.",
+  "new": "Veföryggi, fyrirtækjapóstur, vöktun og afrit fyrir vefi. Hluti af umsjón hjá Wobo. Við gerum líka öryggisyfirferð á vefjum sem Wobo smíðaði ekki.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "section 'Fyrirtækjapóstur'",
+  "old": "Við setjum póstinn rétt upp, með SPF, DKIM og DMARC. Þær stillingar segja móttakandanum að pósturinn komi í raun frá ykkur, og gera öðrum erfiðara að senda póst í ykkar nafni. Við kveikjum líka á tveggja þátta auðkenningu við innskráningu.",
+  "new": "Við setjum póstinn rétt upp, með SPF, DKIM og DMARC. Þær stillingar segja móttakandanum að pósturinn komi í raun frá þér og gera öðrum erfiðara að senda póst í þínu nafni. Við kveikjum líka á tveggja þátta auðkenningu við innskráningu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "section 'Fyrirtækjapóstur'",
+  "old": "Uppsetningin er einskiptisverk. Viðhaldið er hluti af umsjón. Verð eftir umfangi.",
+  "new": "Uppsetningin er einskiptisverk. Viðhaldið er hluti af umsjón.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "section 'Vöktun og afrit'",
+  "old": "Við fylgjumst með síðunni og fáum tilkynningu ef hún fer niður. Þá byrjum við að skoða hvað gerðist. Við erum ekki á vakt alla nóttina og lofum ekki ákveðnum viðbragðstíma.",
+  "new": "Við fylgjumst með síðunni og fáum tilkynningu ef hún fer niður. Þá förum við að skoða hvað gerðist. Við erum ekki á vakt allan sólarhringinn.",
+  "remove": false,
+  "note": "Shortened; no response-time promise either way."
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "section 'Vöktun og afrit'",
+  "old": "Hversu oft afrit eru tekin og hve lengi þau eru geymd fer eftir síðunni og stendur í tilboðinu.",
+  "new": "Hversu oft við tökum afrit og hve lengi þau eru geymd fer eftir síðunni og stendur í tilboðinu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "section 'Öryggisyfirferð'",
+  "old": "Öryggisyfirferð er skoðun á vef sem er þegar kominn í loftið. Hún er gerð einu sinni eða árlega og stendur líka til boða fyrir vefi sem Wobo smíðaði ekki.",
+  "new": "Öryggisyfirferð er skoðun á vef sem er þegar kominn í loftið. Hún er gerð einu sinni eða árlega og við bjóðum hana líka fyrir vefi sem Wobo smíðaði ekki.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "section 'Öryggisyfirferð'",
+  "old": "Þú færð skriflegan lista yfir það sem er í lagi og það sem þarf að laga. Við breytum engu á vefnum nema þú biðjir um það. Verð eftir umfangi.",
+  "new": "Þú færð skriflegan lista yfir það sem er í lagi og það sem þarf að laga. Við breytum engu á vefnum nema þú biðjir um það.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "section 'Hvað er í umsjón'",
+  "old": "Verð á umsjón er á verðsíðunni og í tilboðinu kemur fram hvað fylgir hverju stigi. Verð á fyrirtækjapósti og öryggisyfirferð fer eftir umfangi. Þú getur beðið um tilboð hér fyrir neðan.",
+  "new": "Í tilboðinu kemur fram hvað fylgir hverju stigi umsjónar. Þú getur beðið um tilboð hér fyrir neðan.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/veforyggi/",
+  "section": "related link",
+  "old": "Verðskrá",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "FAQ question",
+  "old": "Hvað kostar vefsíða?",
+  "new": "",
+  "remove": true,
+  "note": "Whole Q&A is prices. Remove the question and its answer together."
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "FAQ answer (Hvað kostar vefsíða?)",
+  "old": "Wobo Start er frá 89.000 kr. Wobo Fyrirtæki er frá 189.000 kr. Sérlausn er frá 259.000 kr. Pakki með vef, CRM og umsjón byrjar á 189.000 kr. og 4.900 kr. á mánuði. CRM-uppsetning er frá 149.000 kr. Öll verð eru án vsk. Þú færð fast tilboð áður en vinna hefst.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "FAQ answer (Hvað tekur verkið langan tíma?)",
+  "old": "Það fer eftir umfangi. Tíminn stendur í tilboðinu, ásamt því hvað er innifalið. Við byrjum ekki fyrr en þið hafið samþykkt tilboðið. Við lofum ekki ákveðnum fjölda daga á þessari síðu.",
+  "new": "Það fer eftir umfangi. Tíminn stendur í tilboðinu, ásamt því sem er innifalið. Við byrjum ekki fyrr en þú hefur samþykkt tilboðið.",
+  "remove": false,
+  "note": "Dropped the disclaimer 'Við lofum ekki ákveðnum fjölda daga á þessari síðu.'"
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "FAQ answer (Er hýsing innifalin?)",
+  "old": "Hýsing fylgir umsjón. Lítil umsjón er 6.900 kr. á mánuði, umsjón 14.900 kr. og meiri umsjón 29.900 kr. Í pökkunum er umsjónin ódýrari, með 12 mánaða binditíma. Þið getið líka hýst vefinn annars staðar.",
+  "new": "Hýsing fylgir umsjón. Í pökkunum er umsjónin til 12 mánaða. Þú getur líka hýst vefinn annars staðar.",
+  "remove": false,
+  "note": "Price list and 'ódýrari' removed."
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "FAQ answer (Hver á síðuna?)",
+  "old": "Vefurinn er ykkar eign eftir afhendingu. Þið eigið líka textann og myndirnar sem þið leggið til. Ef þið kaupið umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.",
+  "new": "Vefurinn er þín eign eftir afhendingu. Þú átt líka textann og myndirnar sem þú leggur til. Ef þú kaupir umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "FAQ question",
+  "old": "Getum við breytt síðunni seinna?",
+  "new": "Get ég breytt síðunni seinna?",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "FAQ answer (Getum við breytt síðunni seinna?)",
+  "old": "Smærri breytingar fylgja umsjón. Fyrir stærri breytingar, eins og nýja síðu eða nýja tengingu, færðu sérstakt tilboð. Tímagjald fyrir vinnu utan pakka er 16.900 kr. á klukkustund, án vsk. Í tilboðinu kemur fram hve margar klukkustundir þarf.",
+  "new": "Smærri breytingar fylgja umsjón. Fyrir stærri breytingar, eins og nýja síðu eða nýja tengingu, færðu sérstakt tilboð.",
+  "remove": false,
+  "note": "Hourly rate sentences removed."
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "button",
+  "old": "Sjá verð",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "related links heading",
+  "old": "Áfram",
+  "new": "Sjá líka",
+  "remove": false,
+  "note": "'Áfram' reads like a button, not a heading. (Not on /verd/.)"
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "meta description / og:description / twitter:description",
+  "old": "Bókunarkerfi og tímapantanir á vefnum, með eyðublaði eða tengingu. Hluti af Sérlausn, frá 259.000 kr. án vsk. CRM er á sér síðu.",
+  "new": "Bókunarkerfi og tímapantanir á vefnum, með eyðublaði eða tengingu. Hluti af Sérlausn. CRM er á sérstakri síðu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "section 'Bókun á vefnum'",
+  "old": "Á vefsíðu getur bókunin verið eyðublað með nafni, síma, því sem beðið er um og tíma. Hvað nákvæmlega er á eyðublaðinu stendur í tilboðinu. Við tengjum það ekki við tiltekið bókunarkerfi nema það sé skrifað þar.",
+  "new": "Bókunin getur verið eyðublað á vefsíðunni þar sem fólk skrifar nafn, síma, hvað það vill bóka og hvenær. Hvað er nákvæmlega á eyðublaðinu stendur í tilboðinu. Við tengjum það ekki við tiltekið bókunarkerfi nema það sé tekið fram þar.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "section 'Bókun á vefnum'",
+  "old": "Bókanir eru liður í Sérlausn, frá 259.000 kr. án vsk. Sérlausn nær líka yfir vefverslun og tengingar við önnur kerfi. Ef þið þurfið bara eyðublað á venjulegri síðu getur Wobo Start eða Wobo Fyrirtæki dugað. Það kemur í ljós í tilboðinu.",
+  "new": "Bókanir eru hluti af Sérlausn. Hún nær líka yfir vefverslun og tengingar við önnur kerfi. Ef þú þarft bara eyðublað á venjulegri síðu getur Wobo Start eða Wobo Fyrirtæki dugað. Það kemur í ljós í tilboðinu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "section 'Bókun á vefnum'",
+  "old": "Draumabílar er ekki bókunarkerfi. Þar er leit að bílum og reiknir fyrir afborgun. Við notum það ekki sem dæmi um tímapantanir.",
+  "new": "",
+  "remove": true,
+  "note": "Disclaimer. Also had a typo: 'reiknir' should be 'reiknivél'."
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "section 'Listinn sem tekur við'",
+  "old": "CRM-listinn sýnir hvað er óafgreitt. Ný fyrirspurn, tilboð í vinnslu og viðskiptavinur sem hefur haft samband áður. Uppsetning á HubSpot eða Pipedrive er frá 149.000 kr. CRM Light er frá 290.000 kr. Sérsmíðað CRM er frá 360.000 kr.",
+  "new": "CRM-listinn sýnir hvað er óafgreitt: ný fyrirspurn, tilboð í vinnslu og viðskiptavinur sem hefur haft samband áður. Við setjum upp HubSpot eða Pipedrive, CRM Light eða sérsmíðað CRM.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "section 'Listinn sem tekur við'",
+  "old": "Nánari lýsing og sýnishorn eru á CRM-síðunni. Sýnishornið þar er ekki skjámynd úr raunverulegu kerfi og ekki með raunverulegum nöfnum.",
+  "new": "Nánari lýsingu og sýnishorn finnur þú á CRM-síðunni.",
+  "remove": false,
+  "note": "Dropped the sentence saying the sample is not a real screenshot. The CRM page still labels it 'Sýnishorn'."
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "section 'Listinn sem tekur við'",
+  "old": "Þegar bókunin fer beint í listann lendir allt á einum stað. Þú sérð hvort einhver hefur svarað. Ef þið eruð fá getur pósturinn dugað. Ef beiðnirnar eru orðnar margar er listinn oft skýrari en innhólfið. Við fullyrðum ekki um hversu margar beiðnir þið fáið.",
+  "new": "Þegar bókunin fer beint í listann lendir allt á einum stað og þú sérð hvort einhver hefur svarað. Ef beiðnirnar eru fáar getur pósturinn dugað. Ef þær eru orðnar margar er listinn oft skýrari en innhólfið.",
+  "remove": false,
+  "note": "Dropped 'Við fullyrðum ekki um hversu margar beiðnir þið fáið.'"
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "section heading",
+  "old": "Tilboð og eftirvinna",
+  "new": "Tilboð og umsjón eftir afhendingu",
+  "remove": false,
+  "note": "'eftirvinna' means overtime in Icelandic."
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "section 'Tilboð og eftirvinna'",
+  "old": "Fast tilboð kemur áður en vinna hefst. Þar stendur hvort verkið er bara listi, bara eyðublað, eða hvort tveggja. Tíminn stendur líka þar. Við lofum ekki ákveðnum fjölda daga á þessari síðu.",
+  "new": "Fast tilboð kemur áður en vinna hefst. Þar stendur hvort verkið er bara listi, bara eyðublað eða hvort tveggja, og hvað það tekur langan tíma.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "section 'Tilboð og eftirvinna'",
+  "old": "Eftir afhendingu er umsjón í boði ef þið viljið að við sjáum um hýsingu og smærri breytingar. Áskrift að bókunarkerfi fylgir ekki mánaðargjaldinu. Stærri breyting fær eigið tilboð. Tímagjald er 16.900 kr. á klukkustund, án vsk.",
+  "new": "Eftir afhendingu getur þú fengið umsjón ef þú vilt að við sjáum um hýsingu og smærri breytingar. Áskrift að bókunarkerfi fylgir ekki umsjóninni. Stærri breyting fær eigið tilboð.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "related link",
+  "old": "CRM-kerfi og verð",
+  "new": "CRM-kerfi",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/bokunarkerfi-og-crm/",
+  "section": "related link",
+  "old": "Öll verð",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "meta description / og:description / twitter:description",
+  "old": "CRM-kerfi fyrir lítil fyrirtæki: fyrirspurnir, tilboð og viðskiptavinir á einum lista. HubSpot, Pipedrive, CRM Light eða sérsmíði. Frá 149.000 kr. án vsk.",
+  "new": "CRM-kerfi fyrir lítil fyrirtæki: fyrirspurnir, tilboð og viðskiptavinir á einum lista. HubSpot, Pipedrive, CRM Light eða sérsmíði.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "section 'Bókanir'",
+  "old": "Bókun er beiðni um tíma eða verk. Hún getur verið eyðublað á síðunni. CRM er listinn sem tekur við henni. Bókanir eru liður í Sérlausn, frá 259.000 kr. án vsk. Við tengjum ekki tiltekið bókunarkerfi nema það standi í tilboðinu.",
+  "new": "Bókun er beiðni um tíma eða verk. Hún getur verið eyðublað á síðunni. CRM er listinn sem tekur við henni. Bókanir eru hluti af Sérlausn. Við tengjum ekki tiltekið bókunarkerfi nema það standi í tilboðinu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "section heading",
+  "old": "Verð",
+  "new": "Þrjár leiðir",
+  "remove": false,
+  "note": "The h2 above the three CRM cards. Cards keep their feature bullets, prices go."
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "price card",
+  "old": "Verð án virðisaukaskatts:",
+  "new": "",
+  "remove": true,
+  "note": "Screen-reader label for each price. Three cards."
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "price card",
+  "old": "frá 149.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "price card",
+  "old": "184.760 kr. með vsk",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "price card",
+  "old": "frá 290.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "price card",
+  "old": "359.600 kr. með vsk",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "price card",
+  "old": "frá 360.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "price card",
+  "old": "446.400 kr. með vsk",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "card 'CRM-uppsetning'",
+  "old": "Ein yfirferð þegar þetta er komið í gang",
+  "new": "Ein yfirferð eftir að kerfið er komið í gang",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "card 'Sérsmíðað CRM'",
+  "old": "Byggt eftir ykkar vinnulagi",
+  "new": "Byggt eftir þínu vinnulagi",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "note under cards",
+  "old": "Upphafsverð, án vsk. Annað kemur fram í tilboðinu.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/thjonusta/crm/",
+  "section": "button",
+  "old": "Sjá öll verð",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/verd/",
+  "section": "FAQ question",
+  "old": "Hvað kostar vefsíða?",
+  "new": "",
+  "remove": true,
+  "note": "Whole Q&A is prices. Remove the question and its answer together."
+ },
+ {
+  "page": "/verd/",
+  "section": "FAQ answer (Hvað kostar vefsíða?)",
+  "old": "Wobo Start er frá 89.000 kr. Wobo Fyrirtæki er frá 189.000 kr. Sérlausn er frá 259.000 kr. Pakki með vef, CRM og umsjón byrjar á 189.000 kr. og 4.900 kr. á mánuði. CRM-uppsetning er frá 149.000 kr. Öll verð eru án vsk. Þú færð fast tilboð áður en vinna hefst.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "FAQ answer (Hvað tekur verkið langan tíma?)",
+  "old": "Það fer eftir umfangi. Tíminn stendur í tilboðinu, ásamt því hvað er innifalið. Við byrjum ekki fyrr en þið hafið samþykkt tilboðið. Við lofum ekki ákveðnum fjölda daga á þessari síðu.",
+  "new": "Það fer eftir umfangi. Tíminn stendur í tilboðinu, ásamt því sem er innifalið. Við byrjum ekki fyrr en þú hefur samþykkt tilboðið.",
+  "remove": false,
+  "note": "Dropped the disclaimer 'Við lofum ekki ákveðnum fjölda daga á þessari síðu.'"
+ },
+ {
+  "page": "/verd/",
+  "section": "FAQ answer (Er hýsing innifalin?)",
+  "old": "Hýsing fylgir umsjón. Lítil umsjón er 6.900 kr. á mánuði, umsjón 14.900 kr. og meiri umsjón 29.900 kr. Í pökkunum er umsjónin ódýrari, með 12 mánaða binditíma. Þið getið líka hýst vefinn annars staðar.",
+  "new": "Hýsing fylgir umsjón. Í pökkunum er umsjónin til 12 mánaða. Þú getur líka hýst vefinn annars staðar.",
+  "remove": false,
+  "note": "Price list and 'ódýrari' removed."
+ },
+ {
+  "page": "/verd/",
+  "section": "FAQ answer (Hver á síðuna?)",
+  "old": "Vefurinn er ykkar eign eftir afhendingu. Þið eigið líka textann og myndirnar sem þið leggið til. Ef þið kaupið umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.",
+  "new": "Vefurinn er þín eign eftir afhendingu. Þú átt líka textann og myndirnar sem þú leggur til. Ef þú kaupir umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "FAQ question",
+  "old": "Getum við breytt síðunni seinna?",
+  "new": "Get ég breytt síðunni seinna?",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "FAQ answer (Getum við breytt síðunni seinna?)",
+  "old": "Smærri breytingar fylgja umsjón. Fyrir stærri breytingar, eins og nýja síðu eða nýja tengingu, færðu sérstakt tilboð. Tímagjald fyrir vinnu utan pakka er 16.900 kr. á klukkustund, án vsk. Í tilboðinu kemur fram hve margar klukkustundir þarf.",
+  "new": "Smærri breytingar fylgja umsjón. Fyrir stærri breytingar, eins og nýja síðu eða nýja tengingu, færðu sérstakt tilboð.",
+  "remove": false,
+  "note": "Hourly rate sentences removed."
+ },
+ {
+  "page": "/verd/",
+  "section": "meta description / og:description / twitter:description",
+  "old": "Verð hjá Wobo í Reykjavík. Vefsíða frá 89.000 kr., pakkar frá 189.000 kr., CRM frá 149.000 kr. Allt án vsk. Fast tilboð áður en vinna hefst.",
+  "new": "",
+  "remove": true,
+  "note": "The whole /verd/ page is prices. Recommended: remove the page, its nav and footer links and sitemap entry. Entries below are only what to do if it stays."
+ },
+ {
+  "page": "/verd/",
+  "section": "title / og:title / twitter:title",
+  "old": "Verð | Vefsíðugerð og CRM-kerfi – Wobo",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "lede",
+  "old": "Verðin eru án vsk. Uppgefin verð eru upphafsverð. Við sendum fast tilboð áður en við byrjum.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "section 'Pakkar'",
+  "old": "Vefur, CRM og umsjón saman. Ódýrara en að kaupa hvert í sínu lagi.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "package card price",
+  "old": "Venjulega 238.000 kr. og 6.900 kr./mán.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "package card price",
+  "old": "189.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "package card price",
+  "old": "og 4.900 kr./mán.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "package card price",
+  "old": "234.360 kr. og 6.076 kr./mán. með vsk",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "package card price",
+  "old": "Venjulega 479.000 kr. og 14.900 kr./mán.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "package card price",
+  "old": "379.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "package card price",
+  "old": "og 11.900 kr./mán.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "package card price",
+  "old": "469.960 kr. og 14.756 kr./mán. með vsk",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "package card price",
+  "old": "Venjulega 619.000 kr. og 29.900 kr./mán.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "package card price",
+  "old": "frá 489.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "package card price",
+  "old": "og 24.900 kr./mán.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "package card price",
+  "old": "frá 606.360 kr. og 30.876 kr./mán. með vsk",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "section 'Pakkar'",
+  "old": "Mánaðarleg umsjón í pökkunum er bundin í 12 mánuði.",
+  "new": "Mánaðarleg umsjón í pökkunum er til 12 mánaða.",
+  "remove": false,
+  "note": "Stiff 'bundin'. Not a price, so kept if the page stays."
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "frá 89.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "110.360 kr. með vsk",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "234.360 kr. með vsk",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "frá 259.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "321.160 kr. með vsk",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "frá 149.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "184.760 kr. með vsk",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "frá 290.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "359.600 kr. með vsk",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "frá 360.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "446.400 kr. með vsk",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "6.900 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "8.556 kr. með vsk á mánuði",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "14.900 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "18.476 kr. með vsk á mánuði",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "29.900 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "37.076 kr. með vsk á mánuði",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "16.900 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "20.956 kr. með vsk á klukkustund",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price figure",
+  "old": "Verð án virðisaukaskatts:",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price unit",
+  "old": "á mánuði",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "price unit",
+  "old": "á klukkustund",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "section 'Umsjón á mánuði'",
+  "old": "Hýsing, uppfærslur og smáar breytingar. Við erum ekki á vakt alla nóttina.",
+  "new": "Hýsing, uppfærslur og smáar breytingar. Við erum ekki á vakt allan sólarhringinn.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "section 'Tímagjald'",
+  "old": "Tímagjald",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/verd/",
+  "section": "section 'Tímagjald'",
+  "old": "Fyrir vinnu sem er ekki í pakka. Í tilboðinu kemur fram hve margar klukkustundir þarf.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/blogg/",
+  "section": "article card description (bókunarkerfi)",
+  "old": "Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Verð, kostir og spurningar sem gott er að spyrja áður en þú velur.",
+  "new": "Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Kostir, gallar og spurningar sem gott er að spyrja áður en þú velur.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/",
+  "section": "article card title (vefverslun)",
+  "old": "Hvað kostar að stofna vefverslun? Shopify, WooCommerce eða sérlausn",
+  "new": "Hvernig stofnar þú vefverslun? Shopify, WooCommerce eða sérlausn",
+  "remove": false,
+  "note": "Title is about cost. Meaning change: the article body is still mostly about costs. See unsure list."
+ },
+ {
+  "page": "/blogg/",
+  "section": "article card description (vefverslun)",
+  "old": "Hvað kostar að stofna vefverslun á Íslandi? Shopify, WooCommerce eða sérlausn, greiðslugáttir, vsk og mánaðargjöld. Sérlausn frá 259.000 kr. án vsk.",
+  "new": "Hvernig stofnar þú vefverslun á Íslandi? Shopify, WooCommerce eða sérlausn, greiðslugáttir, vsk og mánaðargjöld.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/",
+  "section": "article card title (vefsíða)",
+  "old": "Hvað kostar vefsíða á Íslandi? Verð og kostnaðarliðir",
+  "new": "",
+  "remove": true,
+  "note": "Whole article is about prices. Recommend unpublishing. See unsure list."
+ },
+ {
+  "page": "/blogg/",
+  "section": "article card description (vefsíða)",
+  "old": "Hvað kostar vefsíða? Við förum yfir verðbilið á íslenskum markaði, hvað ræður verðinu, kostnað sem gleymist og verð Wobo, frá 89.000 kr. án vsk.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvernig-velja-bokunarkerfi/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/blogg/hvernig-velja-bokunarkerfi/",
+  "section": "meta description / og:description / twitter:description",
+  "old": "Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Verð, kostir og spurningar sem gott er að spyrja áður en þú velur.",
+  "new": "Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Kostir, gallar og spurningar sem gott er að spyrja áður en þú velur.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvernig-velja-bokunarkerfi/",
+  "section": "section 'Hjá Wobo'",
+  "old": "Hjá Wobo eru bókanir liður í Sérlausn, sem kostar frá 259.000 kr. án vsk (321.160 kr. með vsk). Sérlausn nær líka yfir vefverslun og tengingar við önnur kerfi. Ef þú þarft bara eyðublað á venjulegri síðu getur Wobo Start, frá 89.000 kr., eða Wobo Fyrirtæki, frá 189.000 kr., dugað. Það kemur í ljós í tilboðinu.",
+  "new": "Hjá Wobo eru bókanir hluti af Sérlausn. Sérlausn nær líka yfir vefverslun og tengingar við önnur kerfi. Ef þú þarft bara eyðublað á venjulegri síðu getur Wobo Start eða Wobo Fyrirtæki dugað. Það kemur í ljós í tilboðinu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvernig-velja-bokunarkerfi/",
+  "section": "section 'Hjá Wobo'",
+  "old": "Vefurinn er þín eign eftir afhendingu. Umsjón er valfrjáls og kostar frá 6.900 kr. á mánuði. Hún nær yfir hýsingu, uppfærslur og smærri breytingar, en ef bókanirnar eru smíðaðar inn í vefinn greiðir þú enga sérstaka áskrift að bókunarkerfi. Nánar um hvað vefsíða kostar almennt má lesa í greininni",
+  "new": "Vefurinn er þín eign eftir afhendingu. Umsjón er valfrjáls. Hún nær yfir hýsingu, uppfærslur og smærri breytingar, en ef bókanirnar eru smíðaðar inn í vefinn greiðir þú enga sérstaka áskrift að bókunarkerfi.",
+  "remove": false,
+  "note": "The sentence 'Nánar um hvað vefsíða kostar almennt má lesa í greininni' + its link is removed (links to the price article)."
+ },
+ {
+  "page": "/blogg/hvernig-velja-bokunarkerfi/",
+  "section": "section 'Þegar bókanir og fyrirspurnir lenda á sama lista'",
+  "old": "Hjá Wobo kostar uppsetning á HubSpot eða Pipedrive frá 149.000 kr. án vsk, CRM Light frá 290.000 kr. og sérsmíðað CRM frá 360.000 kr. Byrjunarpakkinn, sem inniheldur Wobo Start, CRM-uppsetningu og litla umsjón, kostar 189.000 kr. og 4.900 kr. á mánuði, og binditími umsjónarinnar er 12 mánuðir. Lestu meira á",
+  "new": "Hjá Wobo setjum við upp HubSpot eða Pipedrive, CRM Light eða sérsmíðað CRM. Byrjunarpakkinn inniheldur Wobo Start, CRM-uppsetningu og litla umsjón, með 12 mánaða umsjón. Lestu meira á",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvernig-velja-bokunarkerfi/",
+  "section": "CTA link",
+  "old": "öll verð",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvernig-velja-bokunarkerfi/",
+  "section": "FAQ question",
+  "old": "Hvað kostar bókunarvirkni á vef hjá Wobo?",
+  "new": "Hvernig fæ ég bókanir á vefinn hjá Wobo?",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvernig-velja-bokunarkerfi/",
+  "section": "FAQ answer",
+  "old": "Bókanir eru liður í Sérlausn, frá 259.000 kr. án vsk. Ef einfalt eyðublað á venjulegri síðu nægir getur Wobo Start eða Wobo Fyrirtæki dugað. Það kemur fram í tilboðinu.",
+  "new": "Bókanir eru hluti af Sérlausn. Ef einfalt eyðublað á venjulegri síðu nægir getur Wobo Start eða Wobo Fyrirtæki dugað. Það kemur fram í tilboðinu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvernig-velja-bokunarkerfi/",
+  "section": "related-article link",
+  "old": "Hvað kostar að stofna vefverslun? Shopify, WooCommerce eða sérlausn",
+  "new": "Hvernig stofnar þú vefverslun? Shopify, WooCommerce eða sérlausn",
+  "remove": false,
+  "note": "Follows the retitle of that article."
+ },
+ {
+  "page": "/blogg/hvernig-velja-bokunarkerfi/",
+  "section": "related-article link",
+  "old": "Hvað kostar vefsíða á Íslandi? Verð og kostnaðarliðir",
+  "new": "",
+  "remove": true,
+  "note": "Link to the price article, if that article is unpublished."
+ },
+ {
+  "page": "/blogg/hvernig-velja-bokunarkerfi/",
+  "section": "related-article link",
+  "old": "Hvað kostar vefsíða á Íslandi?",
+  "new": "",
+  "remove": true,
+  "note": "Inline link inside the 'Hjá Wobo' paragraph; goes with the sentence 'Nánar um hvað vefsíða kostar almennt...'"
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "meta description / og:description / twitter:description",
+  "old": "Hvað kostar að stofna vefverslun á Íslandi? Shopify, WooCommerce eða sérlausn, greiðslugáttir, vsk og mánaðargjöld. Sérlausn frá 259.000 kr. án vsk.",
+  "new": "Hvernig stofnar þú vefverslun á Íslandi? Shopify, WooCommerce eða sérlausn, greiðslugáttir, vsk og mánaðargjöld.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "title / og:title / twitter:title / h1",
+  "old": "Hvað kostar að stofna vefverslun? Shopify, WooCommerce eða sérlausn",
+  "new": "Hvernig stofnar þú vefverslun? Shopify, WooCommerce eða sérlausn",
+  "remove": false,
+  "note": "Title is about cost. Meaning change, see unsure list. Also the same string appears in the TOC and related-articles links."
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "intro",
+  "old": "Verð Wobo í greininni eru án vsk. Verð erlendra kerfa eru í bandaríkjadölum eins og þau birtust á vefjum fyrirtækjanna 26. nóvember 2026.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "section 'Shopify'",
+  "old": "Kostirnir eru að kerfið er fljótlegt að setja upp og mikið úrval af viðbótum (öppum) er í boði. Á móti kemur að mánaðargjöld bætast við fyrir öpp og verslunin er bundin við kerfi Shopify.",
+  "new": "Kostirnir eru að kerfið er fljótlegt að setja upp og mikið úrval af viðbótum (öppum) er í boði. Á móti kemur að mánaðargjöld bætast við fyrir öpp og verslunin er föst í kerfi Shopify.",
+  "remove": false,
+  "note": "Stiff 'bundin við' replaced."
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "section 'Hvenær hentar Sérlausn frá Wobo?'",
+  "old": "Hjá Wobo er vefverslun hluti af Sérlausn, sem kostar frá 259.000 kr. án vsk (321.160 kr. með vsk). Sérlausn er fyrir verk sem þurfa meira en kynningarsíðu: vefverslun, bókanir eða tengingar við önnur kerfi.",
+  "new": "Hjá Wobo er vefverslun hluti af Sérlausn. Sérlausn er fyrir verk sem þurfa meira en kynningarsíðu: vefverslun, bókanir eða tengingar við önnur kerfi.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "section 'Hvenær hentar Sérlausn frá Wobo?'",
+  "old": "Hvaða greiðsluleið er notuð stendur í tilboðinu. Ef ákveðin greiðslugátt fylgir stendur það þar. Sama á við um tengingar við birgða- eða bókhaldskerfi: umfangið er mismunandi og þess vegna gefum við upp frá-verð.",
+  "new": "Hvaða greiðsluleið er notuð stendur í tilboðinu. Ef ákveðin greiðslugátt fylgir stendur það þar. Sama á við um tengingar við birgða- eða bókhaldskerfi: umfangið er mismunandi og þess vegna fer það eftir tilboði.",
+  "remove": false,
+  "note": "Dropped 'frá-verð'."
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "section 'Eftir afhendingu'",
+  "old": "Verslunin er þín eign eftir afhendingu og þú átt líka textann og myndirnar sem þú leggur til. Umsjón eftir afhendingu er valfrjáls. Lítil umsjón kostar 6.900 kr. á mánuði, umsjón 14.900 kr. og meiri umsjón 29.900 kr., öll verð án vsk. Í öllum þremur leiðunum eru innifalin hýsing, uppfærslur og smærri breytingar.",
+  "new": "Verslunin er þín eign eftir afhendingu og þú átt líka textann og myndirnar sem þú leggur til. Umsjón eftir afhendingu er valfrjáls. Í öllum þremur leiðunum eru innifalin hýsing, uppfærslur og smærri breytingar.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "section 'Eftir afhendingu'",
+  "old": "Nýr vöruflokkur eða ný tenging telst ekki smábreyting. Slíkt fær eigið tilboð eða er unnið í tímavinnu, sem kostar 16.900 kr. á klukkustund án vsk.",
+  "new": "Nýr vöruflokkur eða ný tenging telst ekki smábreyting. Slíkt fær eigið tilboð eða er unnið í tímavinnu.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "section 'Verslun og CRM saman'",
+  "old": "Ef pantanir og fyrirspurnir eiga að lenda í lista yfir viðskiptavini getur Heildarpakkinn hentað. Hann inniheldur Sérlausn, sérsmíðað CRM og meiri umsjón og kostar frá 489.000 kr. og 24.900 kr. á mánuði. Binditími á mánaðarlegri umsjón í pakkanum er 12 mánuðir. Öll verðin eru á",
+  "new": "Ef pantanir og fyrirspurnir eiga að lenda í lista yfir viðskiptavini getur Heildarpakkinn hentað. Hann inniheldur Sérlausn, sérsmíðað CRM og meiri umsjón, með 12 mánaða umsjón.",
+  "remove": false,
+  "note": "Sentence continues in a link 'verðsíðunni' that should go as well."
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "section 'Verslun og CRM saman'",
+  "old": "Öll verðin eru á",
+  "new": "",
+  "remove": true,
+  "note": "Followed by link 'verðsíðunni' and '.'; remove all three text nodes."
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "section 'Verslun og CRM saman'",
+  "old": "verðsíðunni",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "section 'Verslun og CRM saman'",
+  "old": "betri byrjun, frá 89.000 kr.",
+  "new": "betri byrjun.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "FAQ question",
+  "old": "Hvað kostar vefverslun hjá Wobo?",
+  "new": "Hvernig fæ ég vefverslun hjá Wobo?",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "FAQ answer",
+  "old": "Vefverslun er hluti af Sérlausn, frá 259.000 kr. án vsk. Þú færð fast tilboð áður en vinna hefst, með lista yfir það sem fylgir.",
+  "new": "Vefverslun er hluti af Sérlausn. Þú færð fast tilboð áður en vinna hefst, með lista yfir það sem fylgir.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "related-article link",
+  "old": "Hvað kostar vefsíða á Íslandi? Verð og kostnaðarliðir",
+  "new": "",
+  "remove": true,
+  "note": "Link to the price article, if that article is unpublished."
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "intro link",
+  "old": "Hvað kostar vefsíða á Íslandi?",
+  "new": "",
+  "remove": true,
+  "note": "Link to price article, if unpublished (also adjust the sentence before it)."
+ },
+ {
+  "page": "/blogg/stofna-vefverslun/",
+  "section": "list item under 'Hvenær hentar Sérlausn'",
+  "old": "þú vilt fast verð áður en vinna hefst",
+  "new": "þú vilt fast tilboð áður en vinna hefst",
+  "remove": false,
+  "note": "'fast verð' -> 'fast tilboð'."
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "nav + footer link 'Verð' (only if /verd/ is removed)",
+  "old": "Verð",
+  "new": "",
+  "remove": true,
+  "note": "Conditional on dropping the price page."
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "related-article link",
+  "old": "Hvað kostar að stofna vefverslun? Shopify, WooCommerce eða sérlausn",
+  "new": "Hvernig stofnar þú vefverslun? Shopify, WooCommerce eða sérlausn",
+  "remove": false,
+  "note": "Follows the retitle of that article."
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "birt upphafsverð frá um 50.000 kr. upp í um 300.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "algengt er að verðið byrji á bilinu 190.000 til 400.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "birt upphafsverð frá um 150.000 kr. upp í um 600.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "sumar stofur rukka ekkert stofngjald en taka mánaðargjald í staðinn, oft á bilinu 6.000 til 50.000 kr. á mánuði með 12 eða 24 mánaða binditíma.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Wobo Start, frá 89.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Wobo Fyrirtæki, frá 189.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Sérlausn, frá 259.000 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Með 24% vsk kostar Wobo Start frá 110.360 kr. og Wobo Fyrirtæki frá 234.360 kr.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Byrjunarpakki: 189.000 kr. og 4.900 kr. á mánuði.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Wobo Start, CRM-uppsetning og lítil umsjón. Keypt hvert í sínu lagi kostar þetta 238.000 kr. og 6.900 kr. á mánuði.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Fyrirtækjapakki: 379.000 kr. og 11.900 kr. á mánuði.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Wobo Fyrirtæki, CRM Light og umsjón. Venjulega 479.000 kr. og 14.900 kr. á mánuði.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Heildarpakki: frá 489.000 kr. og 24.900 kr. á mánuði.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Lítil umsjón: 6.900 kr. á mánuði",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Umsjón: 14.900 kr. á mánuði",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Meiri umsjón: 29.900 kr. á mánuði",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Vinna sem er ekki í pakka kostar 16.900 kr. á klukkustund. Fyrir stærri breytingar færðu sérstakt tilboð. Mánaðargjaldið felur ekki í sér nýja síðu í hverjum mánuði.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Öll verð á wobo.is eru án vsk. Wobo Start kostar frá 89.000 kr. án vsk., eða 110.360 kr. með 24% vsk.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Hjá Wobo kostar vefur með einni til fimm síðum frá 89.000 kr. án vsk. Stærri fyrirtækjavefur er frá 189.000 kr. Endanlegt verð kemur fram í föstu tilboði áður en vinna hefst.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Nei, hýsingin fylgir umsjón. Lítil umsjón kostar 6.900 kr. á mánuði án vsk. Þú getur líka hýst vefinn annars staðar.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "price content (whole article is a price article)",
+  "old": "Smábreytingar fylgja umsjón. Önnur vinna kostar 16.900 kr. á klukkustund án vsk. og fyrir stærri breytingar færðu sérstakt tilboð.",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "meta description / og:description / twitter:description",
+  "old": "Hvað kostar vefsíða? Við förum yfir verðbilið á íslenskum markaði, hvað ræður verðinu, kostnað sem gleymist og verð Wobo, frá 89.000 kr. án vsk.",
+  "new": "",
+  "remove": true,
+  "note": "Whole article is about prices. Recommend unpublishing; REMOVE here means the article's price text. See unsure list."
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "title / og:title / twitter:title / h1 / breadcrumb",
+  "old": "Hvað kostar vefsíða á Íslandi? Verð og kostnaðarliðir",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "section 'Hvað kostar vefsíða hjá Wobo?'",
+  "old": "Hvað kostar vefsíða hjá Wobo?",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "section 'Hvað kostar vefsíða hjá Wobo?'",
+  "old": "Öll verðin okkar eru á",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "section",
+  "old": "Hjá Wobo greiðir þú smíðina einu sinni. Umsjón er valfrjáls og binditíminn er aðeins 12 mánuðir þegar hún er hluti af pakka.",
+  "new": "Hjá Wobo greiðir þú smíðina einu sinni. Umsjón er valfrjáls og er til 12 mánaða þegar hún er hluti af pakka.",
+  "remove": false,
+  "note": "'binditíminn er aðeins 12 mánuðir' dropped; 'aðeins' was a sales claim."
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "section",
+  "old": "Mánaðarleg umsjón í pökkunum er bundin í 12 mánuði.",
+  "new": "Mánaðarleg umsjón í pökkunum er til 12 mánaða.",
+  "remove": false,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "FAQ question",
+  "old": "Eru verðin á wobo.is með eða án vsk?",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "FAQ question",
+  "old": "Hvað kostar einföld vefsíða fyrir lítið fyrirtæki?",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "FAQ question",
+  "old": "Er hýsing innifalin í verðinu?",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "/blogg/hvad-kostar-vefsida/",
+  "section": "FAQ question",
+  "old": "Hvað kostar að breyta vefsíðunni seinna?",
+  "new": "",
+  "remove": true,
+  "note": ""
+ },
+ {
+  "page": "(JS bundle /assets/index-XslM2rHp.js, shown on / form)",
+  "section": "form error message (shown after a failed send)",
+  "old": "Ekki tókst að senda. Sendu okkur frekar póst á ",
+  "new": "Það tókst ekki að senda. Sendu okkur frekar tölvupóst á ",
+  "remove": false,
+  "note": "JS-only string, not in the HTML"
+ }
+]

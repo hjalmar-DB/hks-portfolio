@@ -140,23 +140,26 @@ function patchBundle(js) {
   }
 
   // 2. Footer link.
-  js = mustReplace(
-    js,
-    "{href:`/thjonusta/crm/`,label:`CRM-kerfi`},{href:`/verd/`,label:`Verð`}",
-    "{href:`/thjonusta/crm/`,label:`CRM-kerfi`},{href:`/veforyggi/`,label:`Veföryggi og rekstur`},{href:`/verd/`,label:`Verð`}",
-    "footer links",
-  );
+  // /verd/ is unpublished (post-build rewrite removes that link), so accept a footer that already has Veföryggi without /verd/.
+  if (!js.includes("{href:`/veforyggi/`,label:`Veföryggi og rekstur`}")) {
+    js = mustReplace(
+      js,
+      "{href:`/thjonusta/crm/`,label:`CRM-kerfi`},{href:`/verd/`,label:`Verð`}",
+      "{href:`/thjonusta/crm/`,label:`CRM-kerfi`},{href:`/veforyggi/`,label:`Veföryggi og rekstur`}",
+      "footer links",
+    );
+  }
 
   // 3. Home: the Umsjón step.
-  js = mustReplace(
+  if (!js.includes("Eftir það getum við séð um hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar")) js = mustReplace(
     js,
     "Eftir það: hýsing, uppfærslur, veföryggi, vöktun og smáar breytingar, ef þið viljið.",
     "Eftir það sjáum við um hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar, ef þið viljið.",
     "home process step",
   );
 
-  // 4. /verd/: spell out what umsjón includes, with a link.
-  js = mustReplace(
+  // 4. /verd/: unpublished (redirect stub); skip when its component is gone.
+  if (js.includes("monthly:!0")) js = mustReplace(
     js,
     "children:Lr.map(e=>(0,A.jsx)(Gr,{item:e,monthly:!0},e.id))}),(0,A.jsxs)(`p`,{children:[`Veföryggi, vöktun og afrit eru hluti af umsjón. Hvað fylgir hverju stigi stendur í tilboðinu. `,(0,A.jsx)(Dn,{className:`text-link`,to:`/veforyggi/`,children:`Sjá veföryggi og rekstur`})]})]})",
     "children:Lr.map(e=>(0,A.jsx)(Gr,{item:e,monthly:!0},e.id))}),(0,A.jsxs)(`p`,{children:[`Veföryggi, vöktun og afrit eru hluti af umsjón. Í tilboðinu kemur fram hvað fylgir hverju stigi. `,(0,A.jsx)(Dn,{className:`text-link`,to:`/veforyggi/`,children:`Sjá veföryggi og rekstur`}),`.`]})]})",
@@ -164,13 +167,13 @@ function patchBundle(js) {
   );
 
   // 5. /vefsidugerd/: the monthly fee sentence and a link to the new page.
-  js = mustReplace(
+  if (!js.includes("Hún nær yfir hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar. Ný síða í hverjum mánuði fylgir ekki.")) js = mustReplace(
     js,
     "Mánaðargjaldið er fyrir hýsingu, uppfærslur, veföryggi, vöktun og smáar breytingar. Það er ekki ný síða í hverjum mánuði.",
     "Mánaðargjaldið er fyrir hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar. Ný síða í hverjum mánuði fylgir því ekki.",
     "vefsidugerd monthly fee",
   );
-  js = mustReplace(
+  if (!/\{href:`\/veforyggi\/`,label:`Veföryggi og rekstur`\}(,\{href:`\/verd\/`)?(,\{href:`\/blogg\/hvad-kostar-vefsida\/`)?,\{href:`\/verkefni\/draumabilar\/`/.test(js)) js = mustReplace(
     js,
     "links:[{href:`/vefverslun/`,label:`Vefverslun`},{href:`/vefsidugerd-reykjavik/`,label:`Vefsíðugerð í Reykjavík`},{href:`/bokunarkerfi-og-crm/`,label:`Bókunarkerfi`},{href:`/verd/`,label:`Verðskrá`},{href:`/verkefni/draumabilar/`,label:`Draumabílar`}]},{path:`/vefverslun/`",
     "links:[{href:`/vefverslun/`,label:`Vefverslun`},{href:`/vefsidugerd-reykjavik/`,label:`Vefsíðugerð í Reykjavík`},{href:`/bokunarkerfi-og-crm/`,label:`Bókunarkerfi`},{href:`/veforyggi/`,label:`Veföryggi og rekstur`},{href:`/verd/`,label:`Verðskrá`},{href:`/verkefni/draumabilar/`,label:`Draumabílar`}]},{path:`/vefverslun/`",
@@ -203,7 +206,7 @@ function patchPages() {
   // Home.
   const home = path.join(root, "index.html");
   let h = read(home);
-  h = mustReplace(
+  if (!h.includes("Eftir það getum við séð um hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar")) h = mustReplace(
     h,
     "Eftir það: hýsing, uppfærslur, veföryggi, vöktun og smáar breytingar, ef þið viljið.",
     "Eftir það sjáum við um hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar, ef þið viljið.",
@@ -211,27 +214,29 @@ function patchPages() {
   );
   write(home, h);
 
-  // /verd/.
+  // /verd/ (unpublished: redirect stub, nothing to patch).
   const verd = path.join(root, "verd", "index.html");
   let v = read(verd);
+  if (!v.includes('http-equiv="refresh"')) {
   v = mustReplace(
     v,
     '<p>Veföryggi, vöktun og afrit eru hluti af umsjón. Hvað fylgir hverju stigi stendur í tilboðinu. <a class="text-link" href="/veforyggi/" data-discover="true">Sjá veföryggi og rekstur</a></p>',
     '<p>Veföryggi, vöktun og afrit eru hluti af umsjón. Í tilboðinu kemur fram hvað fylgir hverju stigi. <a class="text-link" href="/veforyggi/" data-discover="true">Sjá veföryggi og rekstur</a>.</p>',
     "verd html",
   );
+  }
   write(verd, v);
 
   // /vefsidugerd/.
   const vef = path.join(root, "vefsidugerd", "index.html");
   let w = read(vef);
-  w = mustReplace(
+  if (!w.includes("Hún nær yfir hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar. Ný síða í hverjum mánuði fylgir ekki.")) w = mustReplace(
     w,
     "Mánaðargjaldið er fyrir hýsingu, uppfærslur, veföryggi, vöktun og smáar breytingar. Það er ekki ný síða í hverjum mánuði.",
     "Mánaðargjaldið er fyrir hýsingu, uppfærslur, veföryggi, vöktun og smærri breytingar. Ný síða í hverjum mánuði fylgir því ekki.",
     "vefsidugerd html fee",
   );
-  w = mustReplace(
+  if (/<li><a href="\/veforyggi\/" data-discover="true">Veföryggi og rekstur<\/a><\/li>(<li><a href="\/verd\/"[^>]*>Verðskrá<\/a><\/li>)?(<li><a href="\/blogg\/hvad-kostar-vefsida\/"[^>]*>[^<]*<\/a><\/li>)?<li><a href="\/verkefni\/draumabilar\/"/.test(w)) {} else w = mustReplace(
     w,
     '<li><a href="/bokunarkerfi-og-crm/" data-discover="true">Bókunarkerfi</a></li><li><a href="/verd/" data-discover="true">Verðskrá</a></li><li><a href="/verkefni/draumabilar/" data-discover="true">Draumabílar</a></li></ul></nav>',
     '<li><a href="/bokunarkerfi-og-crm/" data-discover="true">Bókunarkerfi</a></li><li><a href="/veforyggi/" data-discover="true">Veföryggi og rekstur</a></li><li><a href="/verd/" data-discover="true">Verðskrá</a></li><li><a href="/verkefni/draumabilar/" data-discover="true">Draumabílar</a></li></ul></nav>',

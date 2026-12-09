@@ -8,6 +8,20 @@ services:
     branch: preview
     buildCommand: node scripts/publish.mjs
     staticPublishPath: public
+    routes:
+      # /verd/ and the cost article are unpublished: 301 to the homepage.
+      - type: redirect
+        source: /verd
+        destination: /
+      - type: redirect
+        source: /verd/*
+        destination: /
+      - type: redirect
+        source: /blogg/hvad-kostar-vefsida
+        destination: /
+      - type: redirect
+        source: /blogg/hvad-kostar-vefsida/*
+        destination: /
     pullRequestPreviewsEnabled: false
     headers:
       - path: /*

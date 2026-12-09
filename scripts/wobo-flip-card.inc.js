@@ -1,4 +1,5 @@
 function WOBOFlipCard({site:e,copy:t,shot:n,soon:r}){
+  let m=vi(e.id).shots.find(e=>e.device===`mobile`);
   let[i,a]=(0,u.useState)(!1),[o,s]=(0,u.useState)(!1),c=(0,u.useRef)(null),l=(0,u.useRef)(null),d=(0,u.useRef)(!1),f="project-card-back-"+e.id;
   (0,u.useEffect)(()=>{if(!d.current){d.current=!0;return}if(i)l.current&&l.current.focus();else c.current&&c.current.focus()},[i]);
   let p=e=>{s(!0),a(e),setTimeout(()=>s(!1),650)};
@@ -12,10 +13,11 @@ function WOBOFlipCard({site:e,copy:t,shot:n,soon:r}){
                 (0,A.jsxs)("span",{className:"project-card-dots",children:[(0,A.jsx)("i",{}),(0,A.jsx)("i",{}),(0,A.jsx)("i",{})]}),
                 (0,A.jsx)("span",{className:"project-card-url",children:e.domain})
               ]}),
-              (0,A.jsx)("span",{className:"project-card-shot",children:n?(0,A.jsx)("img",{src:n.src,width:n.width,height:n.height,alt:"Skjámynd af "+(e.id==="draumabilar"?"vef Draumabíla":e.id==="kjarnaverk"?"vef Kjarnaverks":e.id==="thruman"?"vefverslun Þrumunnar":e.name)+". "+(t&&t.summary||"Verkefni hjá Wobo."),loading:"lazy",decoding:"async"}):(0,A.jsx)("span",{className:"work-empty",children:e.name})})
+              (0,A.jsx)("span",{className:"project-card-shot",children:n?(0,A.jsxs)("picture",{children:[m?(0,A.jsx)("source",{media:"(max-width: 699px)",srcSet:m.src,width:m.width,height:m.height}):null,(0,A.jsx)("img",{src:n.src,width:n.width,height:n.height,alt:t&&t.alt||("Skjámynd af "+(e.id==="draumabilar"?"vef Draumabíla":e.id==="kjarnaverk"?"vef Kjarnaverks":e.id==="thruman"?"vefverslun Þrumunnar":e.name)+". "+(t&&t.summary||"Verkefni hjá Wobo.")),loading:"lazy",decoding:"async"})]}):(0,A.jsx)("span",{className:"work-empty",children:e.name})})
             ]}),
             (0,A.jsxs)("span",{className:"project-card-caption",children:[
               (0,A.jsx)("span",{className:"project-card-name",children:e.name}),
+              t&&t.summary?(0,A.jsx)("span",{className:"project-card-desc",children:t.summary}):null,
               (0,A.jsx)("span",{className:"project-card-hint","aria-hidden":"true",children:"Smelltu til að sjá meira"})
             ]})
           ]})

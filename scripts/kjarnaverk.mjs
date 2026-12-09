@@ -187,7 +187,11 @@ const KJ_DR_OLD = ["Kjarnaverk services", "Kjarnaverk gallery", "Kjarnaverk quot
 
 function refreshBundle(js) {
   js = replaceObject(js, KJ_SITE, 0, siteObject(), "kjarnaverk site");
-  js = replaceObject(js, `${ID}:{category:\`Vefsíðuhönnun · Vefþróun\``, `${ID}:`.length, crObject(), "kjarnaverk cr");
+  {
+    // The post-build rewrite may have added an `alt:` field first, so locate the object by its start.
+    const crNeedle = js.includes(`${ID}:{category:\`Vefsíðuhönnun · Vefþróun\``) ? `${ID}:{category:\`Vefsíðuhönnun · Vefþróun\`` : `${ID}:{alt:`;
+    js = replaceObject(js, crNeedle, `${ID}:`.length, crObject(), "kjarnaverk cr");
+  }
   js = replaceObject(js, `${ID}:{logo:`, `${ID}:`.length, shotsObject(), "kjarnaverk shots");
   // Integration text: drop the old Kjarnaverk entries, then add the current ones before "Service pages".
   const keys = [...new Set([...KJ_DR_OLD, ...P.integrations.map((i) => i.key)])];

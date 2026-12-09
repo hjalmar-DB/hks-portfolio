@@ -26,10 +26,12 @@ const PROJECTS = [
     name: "Draumabílar",
     category: "Vefþróun · Bílasala",
     summary:
-      "Vefsíða fyrir bílasölu. Leit, innflutningur, fjármögnun og aðgangur fyrir viðskiptavini.",
+      "Vefsíða fyrir Draumabíla, bílasölu á Fosshálsi 1. Þú getur leitað að bílum, reiknað afborganir og stofnað aðgang til að fylgjast með bílnum þínum.",
+    alt: "Skjámynd af vef Draumabíla, bílasölu á Fosshálsi 1.",
     src: "/assets/hero-Draum27b.webp",
     width: 1400,
     height: 875,
+    mobileSrc: "/assets/mobile-Draum27b.webp",
     tech: ["HTML, CSS og JavaScript", "Node.js", "JSON-viðmót fyrir bíla", "Render", "Cloudflare"],
     colors: ["#0C3C5C", "#5DB6D0", "#f4f7fa", "#22272b"],
     fonts: "Montserrat",
@@ -39,10 +41,12 @@ const PROJECTS = [
     domain: "kjarnaverk.is",
     name: "Kjarnaverk",
     category: "Vefsíðuhönnun · Vefþróun",
-    summary: "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka. Þjónusta í fimm flokkum, verk og beiðni um tilboð.",
+    summary: "Vefsíða fyrir Kjarnaverk ehf., byggingarverktaka. Þar sérðu þjónustuna í fimm flokkum, verkin og getur beðið um tilboð.",
+    alt: "Skjámynd af vef Kjarnaverks, byggingarverktaka.",
     src: "/assets/hero-Kjarn27.webp",
     width: 1400,
     height: 875,
+    mobileSrc: "/assets/mobile-Kjarn27.webp",
     tech: ["HTML, CSS og JavaScript", "Cloudflare"],
     colors: ["#16163A", "#25265D", "#F05A2B", "#F6F3EC"],
     fonts: "Montserrat, Schibsted Grotesk",
@@ -53,10 +57,12 @@ const PROJECTS = [
     name: "Þruman",
     category: "Vefverslun · Shopify",
     summary:
-      "Vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Sérsniðið þema og vörulisti á íslensku.",
+      "Vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti. Við smíðuðum þemað og vörulistinn er á íslensku.",
+    alt: "Skjámynd af vefverslun Þrumunnar fyrir rafmótorhjól, varahluti, dekk og aukahluti.",
     src: "/assets/hero-Thruman28.webp",
     width: 1400,
     height: 875,
+    mobileSrc: "/assets/mobile-Thruman28.webp",
     tech: ["Shopify", "Liquid", "HTML, CSS og JavaScript", "Cloudflare"],
     colors: ["#0A0B0F", "#E8202A", "#FFFFFF", "#F0B429"],
     fonts: "Montserrat",
@@ -82,7 +88,7 @@ function esc(s) {
 
 function cardHtml(p) {
   const altOf = { draumabilar: "vef Draumabíla", kjarnaverk: "vef Kjarnaverks", thruman: "vefverslun Þrumunnar" };
-  const alt = `Skjámynd af ${altOf[p.id] || p.name}. ${p.summary}`;
+  const alt = p.alt || `Skjámynd af ${altOf[p.id] || p.name}. ${p.summary}`;
   const backId = `project-card-back-${p.id}`;
   const swatches = p.colors
     .map(
@@ -91,7 +97,7 @@ function cardHtml(p) {
     )
     .join("");
   const tech = esc(p.tech.join(" · "));
-  return `<li class="project-card"><div class="project-card-scene"><div class="project-card-inner"><div class="project-card-face project-card-front"><button type="button" class="project-card-toggle" aria-expanded="false" aria-controls="${backId}"><span class="project-card-media"><span class="project-card-chrome" aria-hidden="true"><span class="project-card-dots"><i></i><i></i><i></i></span><span class="project-card-url">${esc(p.domain)}</span></span><span class="project-card-shot"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${esc(alt)}" loading="lazy" decoding="async"></span></span><span class="project-card-caption"><span class="project-card-name">${esc(p.name)}</span><span class="project-card-hint" aria-hidden="true">Smelltu til að sjá meira</span></span></button></div><div class="project-card-face project-card-back" id="${backId}" inert=""><div class="project-card-back-body"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.category)}</p>${p.soon ? '<p class="status-pill">Í vinnslu</p>' : ""}<p>${esc(p.summary)}</p><dl class="project-card-specs"><dt class="meta">Tækni</dt><dd class="project-card-tech">${tech}</dd><dt class="meta">Litir</dt><dd><ul class="project-card-swatches">${swatches}</ul></dd><dt class="meta">Letur</dt><dd>${esc(p.fonts)}</dd></dl></div><div class="project-card-back-actions"><a class="button solid" href="/verkefni/${p.id}/" data-discover="true">Skoða verkefni</a><button type="button" class="project-card-unflip" aria-label="Fletta spjaldi aftur">↺</button></div></div></div></div></li>`;
+  return `<li class="project-card"><div class="project-card-scene"><div class="project-card-inner"><div class="project-card-face project-card-front"><button type="button" class="project-card-toggle" aria-expanded="false" aria-controls="${backId}"><span class="project-card-media"><span class="project-card-chrome" aria-hidden="true"><span class="project-card-dots"><i></i><i></i><i></i></span><span class="project-card-url">${esc(p.domain)}</span></span><span class="project-card-shot"><picture><source media="(max-width: 699px)" srcset="${p.mobileSrc}" width="390" height="844"><img src="${p.src}" width="${p.width}" height="${p.height}" alt="${esc(alt)}" loading="lazy" decoding="async"></picture></span></span><span class="project-card-caption"><span class="project-card-name">${esc(p.name)}</span><span class="project-card-desc">${esc(p.summary)}</span><span class="project-card-hint" aria-hidden="true">Smelltu til að sjá meira</span></span></button></div><div class="project-card-face project-card-back" id="${backId}" inert=""><div class="project-card-back-body"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.category)}</p>${p.soon ? '<p class="status-pill">Í vinnslu</p>' : ""}<p>${esc(p.summary)}</p><dl class="project-card-specs"><dt class="meta">Tækni</dt><dd class="project-card-tech">${tech}</dd><dt class="meta">Litir</dt><dd><ul class="project-card-swatches">${swatches}</ul></dd><dt class="meta">Letur</dt><dd>${esc(p.fonts)}</dd></dl></div><div class="project-card-back-actions"><a class="button solid" href="/verkefni/${p.id}/" data-discover="true">Skoða verkefni</a><button type="button" class="project-card-unflip" aria-label="Fletta spjaldi aftur">↺</button></div></div></div></div></li>`;
 }
 
 const LIST_HTML_TO = `<ol class="work-list flip-grid">${PROJECTS.map(cardHtml).join("")}</ol>`;

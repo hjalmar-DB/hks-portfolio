@@ -190,8 +190,18 @@ const write = (f, t) => {
   fs.writeFileSync(f, t);
 };
 
+
+// Islenskur wording applied by scripts/rewrite-noprice.mjs after this script.
+const REWRITE_DONE = {
+  "vefsidugerd málsgrein": ["Hér getur þú skoðað þrjú verkefni: Draumabíla, Kjarnaverk og Þrumuna. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit og reiknivél fyrir afborganir. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Þruman er vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti."],
+  "vefsidugerd html": ["Hér getur þú skoðað þrjú verkefni: Draumabíla, Kjarnaverk og Þrumuna. Draumabílar er vefsíða fyrir bílasölu á Fosshálsi 1 í Reykjavík, með leit og reiknivél fyrir afborganir. Kjarnaverk er vefsíða fyrir byggingarverktaka, með þjónustu, verkum og beiðni um tilboð. Þruman er vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti."],
+  "reykjavik málsgrein": ["Hér sýnum við þrjú verkefni: Draumabíla (bílasala á Fosshálsi 1 í Reykjavík), Kjarnaverk (byggingarverktaki) og Þrumuna (vefverslun). Á síðu Draumabíla er bílaleit og reiknivél fyrir afborganir. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Þruman er vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti."],
+  "reykjavik html": ["Hér sýnum við þrjú verkefni: Draumabíla (bílasala á Fosshálsi 1 í Reykjavík), Kjarnaverk (byggingarverktaki) og Þrumuna (vefverslun). Á síðu Draumabíla er bílaleit og reiknivél fyrir afborganir. Á síðu Kjarnaverks er þjónusta, verk og beiðni um tilboð. Þruman er vefverslun á Shopify fyrir rafmótorhjól, varahluti, dekk og aukahluti."],
+};
 function replaceOnce(hay, from, to, label) {
   if (hay.includes(to)) return hay;
+  // The post-build rewrite may already have replaced `to` with Islenskur's wording.
+  for (const done of REWRITE_DONE[label] || []) if (hay.includes(done)) return hay;
   if (!hay.includes(from)) throw new Error(`Fann ekki streng: ${label}`);
   const i = hay.indexOf(from);
   if (hay.indexOf(from, i + from.length) !== -1) throw new Error(`Fleiri en eitt tilvik: ${label}`);
@@ -231,9 +241,11 @@ function patchBundle(js) {
     js = js.slice(0, siteStart) + newSite + js.slice(siteEnd);
   }
 
-  const crStart = js.indexOf("draumabilar:{category:`Vefþróun · Bílasala`");
+  let crStart = js.indexOf("draumabilar:{category:`Vefþróun · Bílasala`");
+  if (crStart < 0) crStart = js.indexOf("cr={draumabilar:{alt:") >= 0 ? js.indexOf("cr={draumabilar:{alt:") + "cr={".length : -1;
   if (crStart < 0) throw new Error("Fann ekki cr.draumabilar");
-  const crEnd = js.indexOf(",kjarnaverk:{category:`Vefsíðuhönnun · Vefþróun`", crStart);
+  let crEnd = js.indexOf(",kjarnaverk:{category:`Vefsíðuhönnun · Vefþróun`", crStart);
+  if (crEnd < 0) crEnd = js.indexOf(",kjarnaverk:{alt:", crStart);
   if (crEnd < 0) throw new Error("Fann ekki enda á cr.draumabilar");
   const newCr = crObject();
   if (js.slice(crStart, crEnd) !== newCr) {

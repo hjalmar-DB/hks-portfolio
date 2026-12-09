@@ -187,12 +187,12 @@ function patchBundle(js) {
   const navLive = "{href:`/verd/`,label:`Verð`}],ar=";
   const navNext = "{href:`/verd/`,label:`Verð`},{href:`/blogg/`,label:`Blogg`}],ar=";
   if (js.includes(navLive)) js = js.replace(navLive, navNext);
-  else if (!js.includes(navNext)) throw new Error("Fann ekki aðalvalmynd");
+  else if (!js.includes(navNext) && !/\{href:`\/thjonusta\/crm\/`,label:`CRM`\},\{href:`\/blogg\/`,label:`Blogg`\}\],ar=/.test(js)) throw new Error("Fann ekki aðalvalmynd");
 
   const footLive = "{href:`/verd/`,label:`Verð`}],or=";
   const footNext = "{href:`/verd/`,label:`Verð`},{href:`/blogg/`,label:`Blogg`}],or=";
   if (js.includes(footLive)) js = js.replace(footLive, footNext);
-  else if (!js.includes(footNext)) throw new Error("Fann ekki fótsíðu-tengla");
+  else if (!js.includes(footNext) && !/\{href:`\/veforyggi\/`,label:`Veföryggi og rekstur`\},\{href:`\/blogg\/`,label:`Blogg`\}\],or=/.test(js)) throw new Error("Fann ekki fótsíðu-tengla");
 
   js = applyCopy(js);
   return { js, siteIndexable };

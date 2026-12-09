@@ -2,6 +2,7 @@
 title: Hvað kostar vefsíða á Íslandi? Verð og kostnaðarliðir
 description: Hvað kostar vefsíða? Við förum yfir verðbilið á íslenskum markaði, hvað ræður verðinu, kostnað sem gleymist og verð Wobo, frá 89.000 kr. án vsk.
 slug: hvad-kostar-vefsida
+draft: true
 date: 2026-11-30
 updated: 2026-11-30
 author: Wobo
