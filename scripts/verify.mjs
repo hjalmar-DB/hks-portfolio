@@ -92,7 +92,7 @@ check(!fs.existsSync(path.join(root, "blogg", "hvad-fylgir-vefsidu")), "removed 
 const articleSource = parseFrontmatter(read("content/blogg/hvad-kostar-vefsida.md"), "hvad-kostar-vefsida.md");
 validatePost(articleSource.data, "hvad-kostar-vefsida.md");
 check(articleSource.data.draft !== true, "article is still a draft");
-for (const file of ["content/blogg/stofna-vefverslun.md", "content/blogg/hvernig-velja-bokunarkerfi.md"]) {
+for (const file of ["content/blogg/stofna-vefverslun.md", "content/blogg/hvernig-velja-bokunarkerfi.md", "content/blogg/hvad-er-crm-kerfi.md"]) {
   const source = parseFrontmatter(read(file), file);
   validatePost(source.data, file);
   check(source.data.draft !== true, `${file} is a draft`);
@@ -117,6 +117,7 @@ check(blog.includes('href="/blogg/">Blogg</a>'), "blog nav link missing on the b
 check(blog.includes("/blogg/hvad-kostar-vefsida/"), "published article missing from the blog index");
 check(blog.includes("/blogg/stofna-vefverslun/"), "shop article missing from the blog index");
 check(blog.includes("/blogg/hvernig-velja-bokunarkerfi/"), "booking article missing from the blog index");
+check(blog.includes("/blogg/hvad-er-crm-kerfi/"), "crm article missing from the blog index");
 check(!blog.includes("hvad-fylgir-vefsidu"), "removed slug leaked into the blog index");
 
 const article = read("blogg/hvad-kostar-vefsida/index.html");
@@ -157,6 +158,11 @@ checkPublishedArticle(
   "Hvernig velur þú bókunarkerfi? Noona, Calendly eða bókanir á eigin vef",
   "Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Verð, kostir og spurningar sem gott er að spyrja áður en þú velur.",
 );
+checkPublishedArticle(
+  "hvad-er-crm-kerfi",
+  "Hvað er CRM-kerfi og þarf lítið fyrirtæki slíkt?",
+  "Hvað er CRM-kerfi? Einföld útskýring fyrir lítil fyrirtæki, merki um að pósthólfið dugi ekki, HubSpot, Pipedrive eða sérsmíði, og hvað uppsetning kostar.",
+);
 
 const feed = read("blogg/feed.xml");
 check(feed.includes("<rss version=\"2.0\">"), "feed is not rss");
@@ -164,6 +170,7 @@ check(feed.includes("<language>is</language>"), "feed language missing");
 check(feed.includes("https://wobo.is/blogg/hvad-kostar-vefsida/"), "feed is missing the article");
 check(feed.includes("https://wobo.is/blogg/stofna-vefverslun/"), "feed is missing the shop article");
 check(feed.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/"), "feed is missing the booking article");
+check(feed.includes("https://wobo.is/blogg/hvad-er-crm-kerfi/"), "feed is missing the crm article");
 check(!feed.includes("hvad-fylgir-vefsidu"), "feed still lists the removed post");
 
 const sitemap = read("sitemap.xml");
@@ -174,6 +181,11 @@ check(
   sitemap.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/</loc><lastmod>2026-12-07</lastmod>"),
   "sitemap is missing the booking article",
 );
+check(
+  sitemap.includes("https://wobo.is/blogg/hvad-er-crm-kerfi/</loc><lastmod>2026-12-10</lastmod>"),
+  "sitemap is missing the crm article",
+);
+check(sitemap.includes("https://wobo.is/blogg/</loc><lastmod>2026-12-10</lastmod>"), "sitemap blog index lastmod is not the newest article");
 check(sitemap.includes("<lastmod>2026-11-30</lastmod>"), "sitemap lastmod is not the article date");
 check(sitemap.includes("https://wobo.is/vefsidugerd/"), "sitemap lost an existing url");
 check(!sitemap.includes("hvad-fylgir-vefsidu"), "sitemap still lists the removed post");
@@ -190,6 +202,7 @@ for (const bit of [
   "https://wobo.is/blogg/hvad-kostar-vefsida/",
   "https://wobo.is/blogg/stofna-vefverslun/",
   "https://wobo.is/blogg/hvernig-velja-bokunarkerfi/",
+  "https://wobo.is/blogg/hvad-er-crm-kerfi/",
   "Bókunarkerfi",
   "Reykjavík",
 ]) {
@@ -241,7 +254,7 @@ check(encoded, "client blog payload missing");
 const blogState = encoded ? JSON.parse(decodeURIComponent(encoded[1])) : {};
 check(!blogState.indexHtml?.includes("Greinar koma brátt"), "client blog still shows the empty state");
 check(blogState.indexRobots === "index, follow", "client blog robots are not indexable");
-const publishedSlugs = ["hvad-kostar-vefsida", "stofna-vefverslun", "hvernig-velja-bokunarkerfi"];
+const publishedSlugs = ["hvad-kostar-vefsida", "stofna-vefverslun", "hvernig-velja-bokunarkerfi", "hvad-er-crm-kerfi"];
 check(
   Array.isArray(blogState.posts) &&
     blogState.posts.length === publishedSlugs.length &&
@@ -311,6 +324,7 @@ check(!blogRes.text.includes("Greinar koma brátt"), "/blogg/ still shows the em
 check(blogRes.text.includes("/blogg/hvad-kostar-vefsida/"), "/blogg/ is missing the article");
 check(blogRes.text.includes("/blogg/stofna-vefverslun/"), "/blogg/ is missing the shop article");
 check(blogRes.text.includes("/blogg/hvernig-velja-bokunarkerfi/"), "/blogg/ is missing the booking article");
+check(blogRes.text.includes("/blogg/hvad-er-crm-kerfi/"), "/blogg/ is missing the crm article");
 check(!blogRes.text.includes("noindex"), "/blogg/ response is noindex");
 
 const articleRes = await get("/blogg/hvad-kostar-vefsida/");
@@ -322,6 +336,7 @@ check(!articleRes.text.includes("noindex"), "article response is noindex");
 for (const [slug, title] of [
   ["stofna-vefverslun", "Hvað kostar að stofna vefverslun?"],
   ["hvernig-velja-bokunarkerfi", "Hvernig velur þú bókunarkerfi?"],
+  ["hvad-er-crm-kerfi", "Hvað er CRM-kerfi"],
 ]) {
   const res = await get(`/blogg/${slug}/`);
   check(res.response.status === 200, `${slug} was not served`);
@@ -337,6 +352,7 @@ check(feedRes.response.status === 200, "feed was not served");
 check(feedRes.text.includes("https://wobo.is/blogg/hvad-kostar-vefsida/"), "served feed is missing the article");
 check(feedRes.text.includes("https://wobo.is/blogg/stofna-vefverslun/"), "served feed is missing the shop article");
 check(feedRes.text.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/"), "served feed is missing the booking article");
+check(feedRes.text.includes("https://wobo.is/blogg/hvad-er-crm-kerfi/"), "served feed is missing the crm article");
 
 server.close();
 

@@ -47,6 +47,7 @@ Mánaðargjaldið nær yfir hýsingu, uppfærslur og smáar breytingar. Það fe
 
 ## Blogg
 
+- [Hvað er CRM-kerfi og þarf lítið fyrirtæki slíkt?](https://wobo.is/blogg/hvad-er-crm-kerfi/): Hvað er CRM-kerfi? Einföld útskýring fyrir lítil fyrirtæki, merki um að pósthólfið dugi ekki, HubSpot, Pipedrive eða sérsmíði, og hvað uppsetning kostar.
 - [Hvernig velur þú bókunarkerfi? Noona, Calendly eða bókanir á eigin vef](https://wobo.is/blogg/hvernig-velja-bokunarkerfi/): Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Verð, kostir og spurningar sem gott er að spyrja áður en þú velur.
 - [Hvað kostar að stofna vefverslun? Shopify, WooCommerce eða sérlausn](https://wobo.is/blogg/stofna-vefverslun/): Hvað kostar að stofna vefverslun á Íslandi? Shopify, WooCommerce eða sérlausn, greiðslugáttir, vsk og mánaðargjöld. Sérlausn frá 259.000 kr. án vsk.
 - [Hvað kostar vefsíða á Íslandi? Verð og kostnaðarliðir](https://wobo.is/blogg/hvad-kostar-vefsida/): Hvað kostar vefsíða? Við förum yfir verðbilið á íslenskum markaði, hvað ræður verðinu, kostnað sem gleymist og verð Wobo, frá 89.000 kr. án vsk.
