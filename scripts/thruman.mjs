@@ -16,11 +16,11 @@ const URL_PATH = `/verkefni/${ID}/`;
 const MARK = "/*WOBO_THRUMAN*/";
 
 const IMG = {
-  hero: { src: "/assets/hero-Thruman27.webp", width: 1400, height: 875, label: "Forsíða", enLabel: "Home" },
-  categories: { src: "/assets/flokkar-Thruman27.webp", width: 1400, height: 741, label: "Flokkar", enLabel: "Categories" },
-  product: { src: "/assets/vara-Thruman27.webp", width: 1400, height: 572, label: "Vörusíða", enLabel: "Product" },
-  mobileHome: { src: "/assets/mobile-Thruman27.webp", width: 390, height: 844, label: "Forsíða", enLabel: "Home" },
-  mobileProduct: { src: "/assets/mobile-vara-Thruman27.webp", width: 390, height: 844, label: "Vörusíða", enLabel: "Product" },
+  hero: { src: "/assets/hero-Thruman28.webp", width: 1400, height: 875, label: "Forsíða", enLabel: "Home" },
+  categories: { src: "/assets/flokkar-Thruman28.webp", width: 1400, height: 816, label: "Flokkar", enLabel: "Categories" },
+  product: { src: "/assets/vara-Thruman28.webp", width: 1400, height: 875, label: "Vörusíða", enLabel: "Product" },
+  mobileHome: { src: "/assets/mobile-Thruman28.webp", width: 390, height: 844, label: "Forsíða", enLabel: "Home" },
+  mobileProduct: { src: "/assets/mobile-vara-Thruman28.webp", width: 390, height: 844, label: "Vörusíða", enLabel: "Product" },
 };
 
 const P = {
@@ -42,10 +42,10 @@ const P = {
     {
       key: "Thruman homepage",
       category: "Homepage",
-      en: "The homepage opens with a looping video, then four category tiles (electric bikes, parts, clothing and protection, accessories) and a row of brand logos.",
+      en: "The homepage opens with a looping video, then four category tiles (electric bikes, parts, clothing and protection, accessories). Further down is a “Nýtt í búð” row of new products.",
       title: "Forsíða",
       description:
-        "Efst er hreyfimynd, svo fjögur flokkaspjöld fyrir rafmótorhjól, varahluti, fatnað og hlífar og aukahluti, og röð vörumerkja: Torrot, Michelin, Mitas, Thor, Brisker, Rockbros og KMC.",
+        "Efst er hreyfimynd, svo fjögur flokkaspjöld fyrir rafmótorhjól, varahluti, fatnað og hlífar og aukahluti. Neðar er röðin „Nýtt í búð“ með nýjum vörum.",
     },
     {
       key: "Thruman menu",
@@ -66,10 +66,10 @@ const P = {
     {
       key: "Thruman products",
       category: "Products",
-      en: "A product page has photos, the price including VAT, stock status, a choice of version or size, and an add-to-cart button. A product sold in more than one size or model is one product with options.",
+      en: "A product page has photos, the price including VAT, stock status, a choice of version or size, and an add-to-cart button. A product sold in more than one size or model is one product with options. Under the button you see whether the product can be picked up at Fossháls 1, plus cards about free delivery and the workshop. On a phone a bar at the bottom of the screen also has the add-to-cart button.",
       title: "Vörusíður",
       description:
-        "Á vörusíðu eru myndir, verð með vsk., lagerstaða, val á útgáfu eða stærð og hnappur til að setja í körfu. Vara sem fæst í fleiri en einni stærð eða gerð er ein vara með valmöguleikum.",
+        "Á vörusíðu eru myndir, verð með vsk., lagerstaða, val á útgáfu eða stærð og hnappur til að setja í körfu. Vara sem fæst í fleiri en einni stærð eða gerð er ein vara með valmöguleikum. Undir hnappinum sérðu hvort hægt er að sækja vöruna á Fossháls 1, auk spjalda um fría afhendingu og verkstæði. Í símanum er líka stika neðst á skjánum með hnappinum „Setja í körfu“.",
     },
     {
       key: "Thruman filters",
@@ -189,7 +189,12 @@ function objectEnd(js, open) {
 function replaceObject(js, needle, braceOffset, text, label) {
   const at = js.indexOf(needle);
   if (at < 0) throw new Error(`Fann ekki: ${label}`);
-  const open = at + braceOffset;
+  let open = at + braceOffset;
+  if (js[open] !== "{") {
+    // The post-build rewrite may have put `alt:` first, so the needle can point inside the object.
+    const objStart = at + braceOffset - "`category:`".length;
+    if (braceOffset > 0 && js.slice(objStart, objStart + 6) === "{alt:`") open = objStart;
+  }
   if (js[open] !== "{") throw new Error(`Rangur upphafspunktur: ${label}`);
   const end = objectEnd(js, open);
   return js.slice(0, at) + text + js.slice(end);
@@ -198,7 +203,8 @@ function replaceObject(js, needle, braceOffset, text, label) {
 function refreshBundle(js) {
   const siteNeedle = `{id:${t(ID)},name:`;
   js = replaceObject(js, siteNeedle, 0, siteObject(), "thruman site");
-  js = replaceObject(js, `${ID}:{category:`, `${ID}:`.length, crObject(), "thruman cr");
+  const crNeedle = js.includes(`${ID}:{category:`) ? `${ID}:{category:` : `${ID}:{alt:`;
+  js = replaceObject(js, crNeedle, `${ID}:`.length, crObject(), "thruman cr");
   js = replaceObject(js, `${ID}:{shots:`, `${ID}:`.length, shotsObject(), "thruman shots");
   const keys = P.integrations.map((i) => i.key);
   for (const k of keys) {
@@ -235,14 +241,15 @@ function patchBundle(js) {
     "},jarnverk:{category:`Vefsíðuhönnun · Vefþróun`,summary:`Vefsíða fyrir Járnverk.",
     `},${crObj},jarnverk:{category:\`Vefsíðuhönnun · Vefþróun\`,summary:\`Vefsíða fyrir Járnverk.`,
     "case data",
-    `${ID}:{category:`,
+    /,thruman:\{(?:alt:`[^`]*`,)?category:`/.test(js) ? js.match(/,thruman:\{(?:alt:`[^`]*`,)?category:`/)[0] : `${ID}:{category:`,
   );
 
   const shotObj = (x, device) => `{src:${t(x.src)},label:${t(x.enLabel)},device:\`${device}\`,width:${x.width},height:${x.height}}`;
   const shots = `${ID}:{shots:[${[shotObj(IMG.hero, "desktop"), shotObj(IMG.categories, "desktop"), shotObj(IMG.product, "desktop"), shotObj(IMG.mobileHome, "mobile"), shotObj(IMG.mobileProduct, "mobile")].join(",")}]}`;
   js = mustReplace(js, "]},jarnverk:{logo:`/assets/logo-Cw7Hhn3I.svg`", `]},${shots},jarnverk:{logo:\`/assets/logo-Cw7Hhn3I.svg\``, "screenshots", `${ID}:{shots:`);
 
-  js = mustReplace(js, "pr={Home:`Forsíða`,Inventory:`Bílar`,Services:`Þjónusta`}", "pr={Home:`Forsíða`,Inventory:`Bílar`,Services:`Þjónusta`,Categories:`Flokkar`,Product:`Vörusíða`,Brand:`Merki`}", "shot labels");
+  js = mustReplace(js, "pr={Home:`Forsíða`,Inventory:`Bílar`,Services:`Þjónusta`}", "pr={Home:`Forsíða`,Inventory:`Bílar`,Services:`Þjónusta`,Categories:`Flokkar`,Product:`Vörusíða`,Brand:`Merki`}", "shot labels", "Brand:`Merki`,\"Christmas look\"");
+  js = mustReplace(js, "Brand:`Merki`}", "Brand:`Merki`,\"Christmas look\":`Jólaútlit`}", "christmas shot label");
 
   const dr = P.integrations.map((i) => `${JSON.stringify(i.key)}:{title:${t(i.title)},description:${t(i.description)}}`).join(",");
   js = mustReplace(js, '"Service pages":{title:`Þjónustusíður`', `${dr},"Service pages":{title:\`Þjónustusíður\``, "integration text", '"Thruman homepage":');

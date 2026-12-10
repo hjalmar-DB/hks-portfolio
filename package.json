@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/hydration.mjs strip && node scripts/veforyggi.mjs && node scripts/kjarnaverk.mjs && node scripts/forms.mjs && node scripts/draumabilar-refresh.mjs && node scripts/copyfix.mjs && node scripts/headline.mjs && node scripts/flipcards.mjs && node scripts/islenskur.mjs && node scripts/thruman.mjs && node scripts/build.mjs && node scripts/islenskur.mjs && node scripts/hydration.mjs add",
+    "build": "node scripts/hydration.mjs strip && node scripts/veforyggi.mjs && node scripts/kjarnaverk.mjs && node scripts/forms.mjs && node scripts/draumabilar-refresh.mjs && node scripts/copyfix.mjs && node scripts/headline.mjs && node scripts/flipcards.mjs && node scripts/islenskur.mjs && node scripts/thruman.mjs && node scripts/build.mjs && node scripts/islenskur.mjs && node scripts/rewrite-noprice.mjs && node scripts/hydration.mjs add",
     "verify": "node scripts/verify.mjs",
     "publish": "node scripts/publish.mjs"
   },

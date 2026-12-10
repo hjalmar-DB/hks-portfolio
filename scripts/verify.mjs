@@ -91,7 +91,7 @@ check(!fs.existsSync(path.join(root, "blogg", "hvad-fylgir-vefsidu")), "removed 
 
 const articleSource = parseFrontmatter(read("content/blogg/hvad-kostar-vefsida.md"), "hvad-kostar-vefsida.md");
 validatePost(articleSource.data, "hvad-kostar-vefsida.md");
-check(articleSource.data.draft !== true, "article is still a draft");
+check(articleSource.data.draft === true, "cost article should be an unpublished draft");
 for (const file of ["content/blogg/stofna-vefverslun.md", "content/blogg/hvernig-velja-bokunarkerfi.md", "content/blogg/hvad-er-crm-kerfi.md"]) {
   const source = parseFrontmatter(read(file), file);
   validatePost(source.data, file);
@@ -101,7 +101,7 @@ for (const file of ["content/blogg/stofna-vefverslun.md", "content/blogg/hvernig
 check(articleSource.data.slug === "hvad-kostar-vefsida", "article slug changed");
 const rendered = renderMarkdown(articleSource.body);
 check(rendered.html.includes("<h2"), "article markdown did not render an h2");
-check(rendered.html.includes('href="/verd/"'), "article markdown lost an internal link");
+
 check(rendered.toc.length >= 2, "article is missing a table of contents");
 
 const blog = read("blogg/index.html");
@@ -114,27 +114,20 @@ check(blog.includes("og:description"), "blog og description missing");
 check(blog.includes("twitter:title"), "blog twitter title missing");
 check(blog.includes("BreadcrumbList"), "blog breadcrumbs json-ld missing");
 check(blog.includes('href="/blogg/">Blogg</a>'), "blog nav link missing on the blog page");
-check(blog.includes("/blogg/hvad-kostar-vefsida/"), "published article missing from the blog index");
+check(!blog.includes("/blogg/hvad-kostar-vefsida/"), "unpublished cost article is linked from the blog index");
 check(blog.includes("/blogg/stofna-vefverslun/"), "shop article missing from the blog index");
 check(blog.includes("/blogg/hvernig-velja-bokunarkerfi/"), "booking article missing from the blog index");
 check(blog.includes("/blogg/hvad-er-crm-kerfi/"), "crm article missing from the blog index");
 check(!blog.includes("hvad-fylgir-vefsidu"), "removed slug leaked into the blog index");
 
 const article = read("blogg/hvad-kostar-vefsida/index.html");
+check(article.includes('http-equiv="refresh" content="0; url=/"'), "cost article is not a redirect stub");
 check(
-  article.includes("<title>Hvað kostar vefsíða á Íslandi? Verð og kostnaðarliðir | Wobo blogg</title>"),
-  "article title missing",
+article.includes("noindex, nofollow") && article.includes('rel="canonical" href="https://wobo.is/"'),
+  "cost article stub is not noindex / canonical homepage",
 );
-check(
-  article.includes(
-    'name="description" content="Hvað kostar vefsíða? Við förum yfir verðbilið á íslenskum markaði, hvað ræður verðinu, kostnað sem gleymist og verð Wobo, frá 89.000 kr. án vsk."',
-  ),
-  "article meta description missing",
-);
-check(article.includes('"@type":["Article","BlogPosting"]'), "article Article json-ld missing");
-check(article.includes('"@type":"FAQPage"'), "article FAQPage json-ld missing");
-check(article.includes('rel="canonical" href="https://wobo.is/blogg/hvad-kostar-vefsida/"'), "article canonical missing");
-check(!article.includes("noindex"), "article is noindex");
+check(!article.includes('"@type":["Article","BlogPosting"]'), "cost article stub still has Article json-ld");
+check(!article.includes('"@type":"FAQPage"'), "cost article stub still has FAQPage json-ld");
 
 function checkPublishedArticle(slug, title, description) {
   const page = read(`blogg/${slug}/index.html`);
@@ -150,24 +143,24 @@ function checkPublishedArticle(slug, title, description) {
 
 checkPublishedArticle(
   "stofna-vefverslun",
-  "Hvað kostar að stofna vefverslun? Shopify, WooCommerce eða sérlausn",
-  "Hvað kostar að stofna vefverslun á Íslandi? Shopify, WooCommerce eða sérlausn, greiðslugáttir, vsk og mánaðargjöld. Sérlausn frá 259.000 kr. án vsk.",
+  "Hvernig stofnar þú vefverslun? Shopify, WooCommerce eða sérlausn",
+  "Hvernig stofnar þú vefverslun á Íslandi? Shopify, WooCommerce eða sérlausn, greiðslugáttir, vsk og mánaðargjöld.",
 );
 checkPublishedArticle(
   "hvernig-velja-bokunarkerfi",
   "Hvernig velur þú bókunarkerfi? Noona, Calendly eða bókanir á eigin vef",
-  "Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Verð, kostir og spurningar sem gott er að spyrja áður en þú velur.",
+  "Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Kostir, gallar og spurningar sem gott er að spyrja áður en þú velur.",
 );
 checkPublishedArticle(
   "hvad-er-crm-kerfi",
   "Hvað er CRM-kerfi og þarf lítið fyrirtæki slíkt?",
-  "Hvað er CRM-kerfi? Einföld útskýring fyrir lítil fyrirtæki, merki um að pósthólfið dugi ekki, HubSpot, Pipedrive eða sérsmíði, og hvað uppsetning kostar.",
+  "Hvað er CRM-kerfi? Einföld útskýring fyrir lítil fyrirtæki, merki um að pósthólfið dugi ekki, HubSpot, Pipedrive eða sérsmíði, og hvernig þú byrjar.",
 );
 
 const feed = read("blogg/feed.xml");
 check(feed.includes("<rss version=\"2.0\">"), "feed is not rss");
 check(feed.includes("<language>is</language>"), "feed language missing");
-check(feed.includes("https://wobo.is/blogg/hvad-kostar-vefsida/"), "feed is missing the article");
+check(!feed.includes("hvad-kostar-vefsida"), "feed still lists the unpublished cost article");
 check(feed.includes("https://wobo.is/blogg/stofna-vefverslun/"), "feed is missing the shop article");
 check(feed.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/"), "feed is missing the booking article");
 check(feed.includes("https://wobo.is/blogg/hvad-er-crm-kerfi/"), "feed is missing the crm article");
@@ -175,7 +168,8 @@ check(!feed.includes("hvad-fylgir-vefsidu"), "feed still lists the removed post"
 
 const sitemap = read("sitemap.xml");
 check(sitemap.includes("https://wobo.is/blogg/</loc>"), "sitemap is missing /blogg/");
-check(sitemap.includes("https://wobo.is/blogg/hvad-kostar-vefsida/</loc>"), "sitemap is missing the article");
+check(!sitemap.includes("hvad-kostar-vefsida"), "sitemap still lists the unpublished cost article");
+check(!sitemap.includes("/verd/"), "sitemap still lists the unpublished /verd/ page");
 check(sitemap.includes("https://wobo.is/blogg/stofna-vefverslun/</loc><lastmod>2026-12-07</lastmod>"), "sitemap is missing the shop article");
 check(
   sitemap.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/</loc><lastmod>2026-12-07</lastmod>"),
@@ -186,20 +180,13 @@ check(
   "sitemap is missing the crm article",
 );
 check(sitemap.includes("https://wobo.is/blogg/</loc><lastmod>2026-12-10</lastmod>"), "sitemap blog index lastmod is not the newest article");
-check(sitemap.includes("<lastmod>2026-11-30</lastmod>"), "sitemap lastmod is not the article date");
 check(sitemap.includes("https://wobo.is/vefsidugerd/"), "sitemap lost an existing url");
 check(!sitemap.includes("hvad-fylgir-vefsidu"), "sitemap still lists the removed post");
 
 const llms = read("llms.txt");
 for (const bit of [
   "wobo@wobo.is",
-  "89.000",
-  "189.000",
-  "259.000",
-  "149.000",
-  "16.900",
   "https://wobo.is/blogg/",
-  "https://wobo.is/blogg/hvad-kostar-vefsida/",
   "https://wobo.is/blogg/stofna-vefverslun/",
   "https://wobo.is/blogg/hvernig-velja-bokunarkerfi/",
   "https://wobo.is/blogg/hvad-er-crm-kerfi/",
@@ -210,12 +197,15 @@ for (const bit of [
 }
 check(!llms.includes("Engar greinar hafa birst"), "llms.txt still says the blog is empty");
 check(!llms.includes("hvad-fylgir-vefsidu"), "llms.txt still lists the removed post");
+check(!llms.includes("hvad-kostar-vefsida") && !llms.includes("/verd/"), "llms.txt still links unpublished price pages");
+check(!/verð|kostna|kr\./i.test(llms), "llms.txt still mentions price");
 
 const ownership =
+  "Vefurinn er þín eign eftir afhendingu. Þú átt líka textann og myndirnar sem þú leggur til. Ef þú kaupir umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.";
+const ownershipOld =
   "Vefurinn er ykkar eign eftir afhendingu. Þið eigið líka textann og myndirnar sem þið leggið til. Ef þið kaupið umsjón höldum við áfram að uppfæra vefinn. Annars lýkur okkar vinnu við afhendingu.";
 const verd = read("verd/index.html");
-const verdFaq = (verd.match(new RegExp(ownership.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length;
-check(verdFaq >= 2, "verd FAQ answer missing from the page and JSON-LD");
+check(verd.includes('http-equiv="refresh" content="0; url=/"'), "/verd/ is not a redirect stub");
 check(!verd.includes("Annars skiljum við við verkið þegar það er afhent."), "old verd FAQ answer remains");
 
 const notFound = read("404.html");
@@ -225,7 +215,7 @@ const booking = read("bokunarkerfi-og-crm/index.html");
 check(booking.includes("<title>Bókunarkerfi fyrir lítil fyrirtæki | Wobo</title>"), "booking title was not differentiated");
 check(booking.includes("<h1>Bókunarkerfi</h1>"), "booking h1 was not differentiated");
 check(!booking.includes("Bókanakerfi"), "booking page still has the typo");
-check(booking.includes("CRM er á sér síðu"), "booking description was not differentiated");
+check(booking.includes("CRM er á sérstakri síðu"), "booking description was not differentiated");
 
 const crm = read("thjonusta/crm/index.html");
 check(crm.includes("<h1>CRM-kerfi fyrir lítil fyrirtæki</h1>"), "crm h1 was not differentiated");
@@ -233,13 +223,13 @@ check(crm.includes("fyrirspurnir, tilboð og viðskiptavinir"), "crm description
 check(crm.includes("Nánar um bókunarkerfi"), "crm page does not cross-link to bookings");
 
 const general = read("vefsidugerd/index.html");
-check(general.includes("Umfang og verð"), "general web page title was not differentiated");
-check(general.includes("Um stúdíóið má lesa á síðunni Vefsíðugerð í Reykjavík."), "general page does not point at the local page");
+check(general.includes("<title>Vefsíðugerð fyrir fyrirtæki | Wobo</title>") && !general.includes("Umfang og verð"), "general web page title was not differentiated");
+check(general.includes("Meira um stúdíóið er á síðunni Vefsíðugerð í Reykjavík."), "general page does not point at the local page");
 check(!general.includes("Vefsíðugerð fyrir fyrirtæki í Reykjavík."), "general description still leads with Reykjavík");
 
 const local = read("vefsidugerd-reykjavik/index.html");
 check(local.includes("Vefsíðustúdíó – Wobo"), "local title was not differentiated");
-check(local.includes("Vefsíðugerð: umfang og verð"), "local page does not cross-link to the general page");
+check(local.includes("Vefsíðugerð: hvað fylgir") && !local.includes("umfang og verð"), "local page does not cross-link to the general page");
 check(local.includes('content="is_IS"'), "og:locale missing");
 
 const home = read("index.html");
@@ -254,7 +244,7 @@ check(encoded, "client blog payload missing");
 const blogState = encoded ? JSON.parse(decodeURIComponent(encoded[1])) : {};
 check(!blogState.indexHtml?.includes("Greinar koma brátt"), "client blog still shows the empty state");
 check(blogState.indexRobots === "index, follow", "client blog robots are not indexable");
-const publishedSlugs = ["hvad-kostar-vefsida", "stofna-vefverslun", "hvernig-velja-bokunarkerfi", "hvad-er-crm-kerfi"];
+const publishedSlugs = ["stofna-vefverslun", "hvernig-velja-bokunarkerfi", "hvad-er-crm-kerfi"];
 check(
   Array.isArray(blogState.posts) &&
     blogState.posts.length === publishedSlugs.length &&
@@ -321,7 +311,7 @@ check(llmsRes.response.headers.get("content-type").includes("text/plain"), "llms
 const blogRes = await get("/blogg/");
 check(blogRes.response.status === 200, "/blogg/ was not served");
 check(!blogRes.text.includes("Greinar koma brátt"), "/blogg/ still shows the empty state");
-check(blogRes.text.includes("/blogg/hvad-kostar-vefsida/"), "/blogg/ is missing the article");
+check(!blogRes.text.includes("hvad-kostar-vefsida"), "/blogg/ links the unpublished cost article");
 check(blogRes.text.includes("/blogg/stofna-vefverslun/"), "/blogg/ is missing the shop article");
 check(blogRes.text.includes("/blogg/hvernig-velja-bokunarkerfi/"), "/blogg/ is missing the booking article");
 check(blogRes.text.includes("/blogg/hvad-er-crm-kerfi/"), "/blogg/ is missing the crm article");
@@ -329,12 +319,11 @@ check(!blogRes.text.includes("noindex"), "/blogg/ response is noindex");
 
 const articleRes = await get("/blogg/hvad-kostar-vefsida/");
 check(articleRes.response.status === 200, "article was not served");
-check(articleRes.text.includes("Hvað kostar vefsíða á Íslandi?"), "article response is missing the title");
-check(articleRes.text.includes('"@type":"FAQPage"'), "article response is missing FAQPage");
-check(!articleRes.text.includes("noindex"), "article response is noindex");
+check(articleRes.text.includes('http-equiv="refresh" content="0; url=/"'), "cost article response is not a redirect stub");
+check(articleRes.text.includes("noindex"), "cost article stub response is not noindex");
 
 for (const [slug, title] of [
-  ["stofna-vefverslun", "Hvað kostar að stofna vefverslun?"],
+  ["stofna-vefverslun", "Hvernig stofnar þú vefverslun?"],
   ["hvernig-velja-bokunarkerfi", "Hvernig velur þú bókunarkerfi?"],
   ["hvad-er-crm-kerfi", "Hvað er CRM-kerfi"],
 ]) {
@@ -349,7 +338,7 @@ for (const [slug, title] of [
 
 const feedRes = await get("/blogg/feed.xml");
 check(feedRes.response.status === 200, "feed was not served");
-check(feedRes.text.includes("https://wobo.is/blogg/hvad-kostar-vefsida/"), "served feed is missing the article");
+check(!feedRes.text.includes("hvad-kostar-vefsida"), "served feed lists the unpublished cost article");
 check(feedRes.text.includes("https://wobo.is/blogg/stofna-vefverslun/"), "served feed is missing the shop article");
 check(feedRes.text.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/"), "served feed is missing the booking article");
 check(feedRes.text.includes("https://wobo.is/blogg/hvad-er-crm-kerfi/"), "served feed is missing the crm article");

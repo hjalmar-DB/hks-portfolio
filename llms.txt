@@ -1,6 +1,6 @@
 # Wobo
 
-> Wobo er vefsíðustúdíó í Reykjavík. Við smíðum vefsíður, vefverslanir og CRM-kerfi fyrir lítil fyrirtæki. Textinn á síðunni er á íslensku. Verð eru án vsk. Fast tilboð kemur áður en vinna hefst.
+> Wobo er vefsíðustúdíó í Reykjavík. Við smíðum vefsíður, vefverslanir og CRM-kerfi fyrir lítil fyrirtæki. Textinn á síðunni er á íslensku. Þú færð fast tilboð áður en vinna hefst.
 
 Wobo gefur ekki upp heimilisfang skrifstofu og birtir ekki símanúmer. Hægt er að hafa samband með tölvupósti eða í gegnum formið á síðunni.
 
@@ -12,45 +12,23 @@ Wobo gefur ekki upp heimilisfang skrifstofu og birtir ekki símanúmer. Hægt er
 
 ## Síður
 
-- [Forsíða](https://wobo.is/): vefsíðustúdíó í Reykjavík. Vefsíður fyrir fyrirtæki. Pakki með vef, CRM og umsjón frá 189.000 kr. Vefsíða ein og sér frá 89.000 kr.
-- [Vefsíðugerð](https://wobo.is/vefsidugerd/): almenn síða um umfang og verð vefsíðu, ekki bundin við Reykjavík.
+- [Forsíða](https://wobo.is/): vefsíðustúdíó í Reykjavík. Vefsíður, vefverslanir og CRM fyrir lítil fyrirtæki.
+- [Vefsíðugerð](https://wobo.is/vefsidugerd/): almenn síða um hvað fylgir vefsíðu og hvernig verkið gengur fyrir sig, ekki bundin við Reykjavík.
 - [Vefsíðugerð í Reykjavík](https://wobo.is/vefsidugerd-reykjavik/): stúdíóið í Reykjavík, samband og verkefnin sem eru komin í loftið.
-- [Vefverslun](https://wobo.is/vefverslun/): vefverslun er hluti af Sérlausn, frá 259.000 kr.
+- [Vefverslun](https://wobo.is/vefverslun/): vefverslun er hluti af Sérlausn.
 - [Bókunarkerfi](https://wobo.is/bokunarkerfi-og-crm/): tímapantanir og eyðublöð á vefnum. CRM er á sér síðu.
 - [CRM-kerfi](https://wobo.is/thjonusta/crm/): listi yfir fyrirspurnir, tilboð og viðskiptavini. HubSpot, Pipedrive, CRM Light eða sérsmíði.
-- [Veföryggi og rekstur](https://wobo.is/veforyggi/): veföryggi, fyrirtækjapóstur, vöktun og afrit sem hluti af umsjón, og öryggisyfirferð á vefjum. Verð eftir umfangi.
-- [Verð](https://wobo.is/verd/): öll verð á einum stað, án vsk.
+- [Veföryggi og rekstur](https://wobo.is/veforyggi/): veföryggi, fyrirtækjapóstur, vöktun og afrit sem hluti af umsjón, og öryggisyfirferð á vefjum.
 - [Draumabílar](https://wobo.is/verkefni/draumabilar/): verkefni sem er sýnt opinberlega. Bílasala, ekki netverslun.
 - [Kjarnaverk](https://wobo.is/verkefni/kjarnaverk/): verkefni sem er sýnt opinberlega. Vefsíða byggingarverktaka.
 - [Þruman](https://wobo.is/verkefni/thruman/): verkefni sem er sýnt opinberlega. Vefverslun á Shopify.
 - [Blogg](https://wobo.is/blogg/): greinar. Straumur: https://wobo.is/blogg/feed.xml
 
-## Verð án vsk
-
-Uppgefin verð eru upphafsverð nema annað sé tekið fram. Fast tilboð kemur áður en vinna hefst.
-
-- Wobo Start: frá 89.000 kr. Ein til fimm síður, útlit fyrir síma, sambandsform, grunnur fyrir leitarvélar.
-- Wobo Fyrirtæki: frá 189.000 kr. Fleiri síður, verkefni, fyrirspurnaform, uppsetning í Google.
-- Sérlausn: frá 259.000 kr. Vefverslun, bókanir, tengingar við önnur kerfi.
-- CRM-uppsetning: frá 149.000 kr. HubSpot eða Pipedrive.
-- CRM Light: frá 290.000 kr.
-- Sérsmíðað CRM: frá 360.000 kr.
-- Byrjunarpakki: 189.000 kr. og 4.900 kr. á mánuði. Wobo Start, CRM-uppsetning og lítil umsjón. Umsjónin er bundin í 12 mánuði.
-- Fyrirtækjapakki: 379.000 kr. og 11.900 kr. á mánuði. Wobo Fyrirtæki, CRM Light og umsjón.
-- Heildarpakki: frá 489.000 kr. og 24.900 kr. á mánuði. Sérlausn, sérsmíðað CRM og meiri umsjón.
-- Lítil umsjón: 6.900 kr. á mánuði.
-- Umsjón: 14.900 kr. á mánuði.
-- Meiri umsjón: 29.900 kr. á mánuði.
-- Tímagjald: 16.900 kr. á klukkustund.
-
-Mánaðargjaldið nær yfir hýsingu, uppfærslur og smáar breytingar. Það felur ekki í sér nýja síðu í hverjum mánuði.
-
 ## Blogg
 
-- [Hvað er CRM-kerfi og þarf lítið fyrirtæki slíkt?](https://wobo.is/blogg/hvad-er-crm-kerfi/): Hvað er CRM-kerfi? Einföld útskýring fyrir lítil fyrirtæki, merki um að pósthólfið dugi ekki, HubSpot, Pipedrive eða sérsmíði, og hvað uppsetning kostar.
-- [Hvernig velur þú bókunarkerfi? Noona, Calendly eða bókanir á eigin vef](https://wobo.is/blogg/hvernig-velja-bokunarkerfi/): Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Verð, kostir og spurningar sem gott er að spyrja áður en þú velur.
-- [Hvað kostar að stofna vefverslun? Shopify, WooCommerce eða sérlausn](https://wobo.is/blogg/stofna-vefverslun/): Hvað kostar að stofna vefverslun á Íslandi? Shopify, WooCommerce eða sérlausn, greiðslugáttir, vsk og mánaðargjöld. Sérlausn frá 259.000 kr. án vsk.
-- [Hvað kostar vefsíða á Íslandi? Verð og kostnaðarliðir](https://wobo.is/blogg/hvad-kostar-vefsida/): Hvað kostar vefsíða? Við förum yfir verðbilið á íslenskum markaði, hvað ræður verðinu, kostnað sem gleymist og verð Wobo, frá 89.000 kr. án vsk.
+- [Hvað er CRM-kerfi og þarf lítið fyrirtæki slíkt?](https://wobo.is/blogg/hvad-er-crm-kerfi/): Hvað er CRM-kerfi? Einföld útskýring fyrir lítil fyrirtæki, merki um að pósthólfið dugi ekki, HubSpot, Pipedrive eða sérsmíði, og hvernig þú byrjar.
+- [Hvernig velur þú bókunarkerfi? Noona, Calendly eða bókanir á eigin vef](https://wobo.is/blogg/hvernig-velja-bokunarkerfi/): Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Kostir, gallar og spurningar sem gott er að spyrja áður en þú velur.
+- [Hvernig stofnar þú vefverslun? Shopify, WooCommerce eða sérlausn](https://wobo.is/blogg/stofna-vefverslun/): Hvernig stofnar þú vefverslun á Íslandi? Shopify, WooCommerce eða sérlausn, greiðslugáttir, vsk og mánaðargjöld.
 
 ## Hvað Wobo gerir ekki
 
