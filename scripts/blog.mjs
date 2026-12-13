@@ -675,6 +675,7 @@ Wobo gefur ekki upp heimilisfang skrifstofu og birtir ekki símanúmer. Hægt er
 - [Draumabílar](https://wobo.is/verkefni/draumabilar/): verkefni sem er sýnt opinberlega. Bílasala, ekki netverslun.
 - [Kjarnaverk](https://wobo.is/verkefni/kjarnaverk/): verkefni sem er sýnt opinberlega. Vefsíða byggingarverktaka.
 - [Þruman](https://wobo.is/verkefni/thruman/): verkefni sem er sýnt opinberlega. Vefverslun á Shopify.
+- [Járnverk](https://wobo.is/verkefni/jarnverk/): verkefni sem er sýnt opinberlega. Vefsíða verktakafyrirtækis.
 - [Blogg](https://wobo.is/blogg/): greinar. Straumur: https://wobo.is/blogg/feed.xml
 
 ## Blogg

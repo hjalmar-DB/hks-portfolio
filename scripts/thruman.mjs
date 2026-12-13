@@ -263,21 +263,21 @@ function patchBundle(js) {
     "{href:`/verkefni/kjarnaverk/`,label:`Kjarnaverk`}]},{path:`/vefverslun/`",
     "{href:`/verkefni/kjarnaverk/`,label:`Kjarnaverk`},{href:`/verkefni/thruman/`,label:`Þruman`}]},{path:`/vefverslun/`",
     "vefsidugerd links",
-    "label:`Þruman`}]},{path:`/vefverslun/`",
+    ["label:`Þruman`}]},{path:`/vefverslun/`", "label:`Járnverk`}]},{path:`/vefverslun/`"],
   );
   js = mustReplace(
     js,
     "{href:`/verkefni/kjarnaverk/`,label:`Kjarnaverk`}]},{path:`/bokunarkerfi-og-crm/`",
     "{href:`/verkefni/kjarnaverk/`,label:`Kjarnaverk`},{href:`/verkefni/thruman/`,label:`Þruman`}]},{path:`/bokunarkerfi-og-crm/`",
     "reykjavik links",
-    "label:`Þruman`}]},{path:`/bokunarkerfi-og-crm/`",
+    ["label:`Þruman`}]},{path:`/bokunarkerfi-og-crm/`", "label:`Járnverk`}]},{path:`/bokunarkerfi-og-crm/`"],
   );
   js = mustReplace(
     js,
     "{href:`/vefsidugerd-reykjavik/`,label:`Wobo í Reykjavík`}]},{path:`/vefsidugerd-reykjavik/`",
     "{href:`/vefsidugerd-reykjavik/`,label:`Wobo í Reykjavík`},{href:`/verkefni/thruman/`,label:`Þruman`}]},{path:`/vefsidugerd-reykjavik/`",
     "vefverslun links",
-    "label:`Þruman`}]},{path:`/vefsidugerd-reykjavik/`",
+    ["label:`Þruman`}]},{path:`/vefsidugerd-reykjavik/`", "label:`Járnverk`}]},{path:`/vefsidugerd-reykjavik/`"],
   );
   if (js.includes(`{id:${t(ID)},name:`)) js = refreshBundle(js);
   if (!js.includes(MARK)) js = js.replace("/*WOBO_ISLENSKUR*/", "/*WOBO_ISLENSKUR*/" + MARK);
@@ -304,6 +304,7 @@ function patchPages() {
     '{"@type":"CreativeWork","name":"Kjarnaverk","url":"https://wobo.is/verkefni/kjarnaverk/"}]',
     `{"@type":"CreativeWork","name":"Kjarnaverk","url":"https://wobo.is/verkefni/kjarnaverk/"},{"@type":"CreativeWork","name":"${P.name}","url":"${SITE}${URL_PATH}"}]`,
     "home json-ld",
+    '{"@type":"CreativeWork","name":"Járnverk","url":"https://wobo.is/verkefni/jarnverk/"}]',
   );
   write(home, h);
 
@@ -312,18 +313,18 @@ function patchPages() {
   const relT = `<li><a href="/verkefni/kjarnaverk/" data-discover="true">Kjarnaverk</a></li>${related("Þruman")}</ul></nav>`;
   const vef = path.join(root, "vefsidugerd", "index.html");
   let v = read(vef);
-  v = mustReplace(v, relK, relT, "vef html related");
+  if (!v.includes('/verkefni/jarnverk/" data-discover="true">Járnverk</a></li></ul></nav>')) v = mustReplace(v, relK, relT, "vef html related");
   write(vef, v);
 
   const rvk = path.join(root, "vefsidugerd-reykjavik", "index.html");
   let r = read(rvk);
-  r = mustReplace(r, relK, relT, "rvk html related");
+  if (!r.includes('/verkefni/jarnverk/" data-discover="true">Járnverk</a></li></ul></nav>')) r = mustReplace(r, relK, relT, "rvk html related");
   write(rvk, r);
 
   const shop = path.join(root, "vefverslun", "index.html");
   let s = read(shop);
   s = mustReplace(s, COPY.shopFrom, COPY.shopTo, "vefverslun html lede", "Þruman er vefverslun á Shopify sem við smíðuðum.");
-  s = mustReplace(
+  if (!s.includes('/verkefni/jarnverk/" data-discover="true">Járnverk</a></li></ul></nav>')) s = mustReplace(
     s,
     '<li><a href="/vefsidugerd-reykjavik/" data-discover="true">Wobo í Reykjavík</a></li></ul></nav>',
     `<li><a href="/vefsidugerd-reykjavik/" data-discover="true">Wobo í Reykjavík</a></li>${related("Þruman")}</ul></nav>`,
