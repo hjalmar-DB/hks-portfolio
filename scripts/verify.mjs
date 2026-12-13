@@ -343,6 +343,73 @@ check(feedRes.text.includes("https://wobo.is/blogg/stofna-vefverslun/"), "served
 check(feedRes.text.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/"), "served feed is missing the booking article");
 check(feedRes.text.includes("https://wobo.is/blogg/hvad-er-crm-kerfi/"), "served feed is missing the crm article");
 
+// ---- Fréttir (news) ----
+{
+  const newsDir = path.join(root, "content", "frettir");
+  const newsPosts = fs
+    .readdirSync(newsDir)
+    .filter((name) => name.endsWith(".md"))
+    .map((name) => {
+      const { data, body } = parseFrontmatter(read("content/frettir/" + name), name);
+      validatePost(data, name);
+      return { data, body, name };
+    })
+    .filter((p) => p.data.draft !== true);
+  check(newsPosts.length >= 1, "no published news posts");
+  const index = await get("/frettir/");
+  check(index.response.status === 200, "/frettir/ was not served");
+  check(index.text.includes('rel="canonical" href="https://wobo.is/frettir/"'), "/frettir/ canonical missing");
+  check(index.text.includes("<h1>Fréttir</h1>"), "/frettir/ h1 missing");
+  check(index.text.includes('<meta name="robots" content="index, follow">'), "/frettir/ meta robots is not index, follow");
+  check(index.text.includes('"@type":"ItemList"'), "/frettir/ is missing the ItemList JSON-LD");
+  check(index.text.includes('<ol class="news-timeline">'), "/frettir/ is not a timeline");
+  check(!index.text.includes("news-card"), "/frettir/ still uses cards");
+  check((index.text.match(/<li class="news-entry">/g) || []).length === newsPosts.length, "/frettir/ timeline does not list every post");
+  check(index.text.includes('class="news-rail"'), "/frettir/ timeline is missing the line and dot");
+  {
+    const dates = [...index.text.matchAll(/<li class="news-entry">[\s\S]*?<time datetime="(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]);
+    check(dates.length === newsPosts.length && dates.every((d, i) => i === 0 || dates[i - 1] >= d), "/frettir/ timeline is not newest first");
+  }
+  check(index.text.includes('href="/frettir/">Fréttir</a>'), "news link missing in nav or footer of /frettir/");
+  const home2 = read("index.html");
+  check(home2.includes('<a href="/frettir/">Fréttir</a></nav>'), "home nav is missing Fréttir");
+  check(home2.includes('<li><a href="/frettir/" data-discover="true">Fréttir</a></li>'), "home footer is missing Fréttir");
+  const jsNews = read("assets/" + jsName);
+  check(jsNews.includes("path:" + String.fromCharCode(96) + "/frettir/:slug" + String.fromCharCode(96)), "client router is missing /frettir/:slug");
+  const payloads = [...jsNews.matchAll(/decodeURIComponent\("([^"]+)"\)/g)].map((m) => JSON.parse(decodeURIComponent(m[1])));
+  const newsState = payloads.find((p) => p.indexTitle === "Fréttir | Wobo");
+  check(newsState, "client news payload missing");
+  const sitemapNews = read("sitemap.xml");
+  const llmsNews = read("llms.txt");
+  check(sitemapNews.includes("https://wobo.is/frettir/</loc>"), "sitemap is missing /frettir/");
+  check(llmsNews.includes("https://wobo.is/frettir/"), "llms.txt is missing /frettir/");
+  const forbidden = [/innflytj/i, /importer/i, /Lyngh[aá]ls/i, /younes/i, /\bs9\b/i, /dreamcars/i, /\d[\d.]*\s?kr\b/i, /\bkr\.\s/i];
+  for (const { data, body, name } of newsPosts) {
+    const slug = data.slug;
+    const res = await get("/frettir/" + slug + "/");
+    check(res.response.status === 200, slug + " was not served");
+    check(res.text.includes("<title>" + data.title + " | Wobo fréttir</title>"), slug + " title missing");
+    check(res.text.includes('rel="canonical" href="https://wobo.is/frettir/' + slug + '/"'), slug + " canonical missing");
+    check(res.text.includes('"@type":"Article"'), slug + " is missing Article JSON-LD");
+    check(res.text.includes('"datePublished":"' + data.date + '"'), slug + " is missing datePublished");
+    check(res.text.includes('<time datetime="' + data.date + '">'), slug + " is missing the visible date");
+    check(res.text.includes('<meta name="description" content="' + data.description.replace(/&/g, "&amp;") + '">'), slug + " meta description missing");
+    check(res.text.includes('<meta name="robots" content="index, follow">'), slug + " meta robots is not index, follow");
+    if (data.site) check(res.text.includes('href="' + data.site + '"'), slug + " does not link to the client site");
+    if (data.project) {
+      check(res.text.includes('href="' + data.project + '"'), slug + " does not link to the case study");
+      check(fs.existsSync(path.join(root, data.project.replace(/^\//, ""), "index.html")), slug + " links to a case study that does not exist");
+    }
+    check(sitemapNews.includes("https://wobo.is/frettir/" + slug + "/</loc><lastmod>" + (data.updated || data.date) + "</lastmod>"), slug + " is missing from the sitemap");
+    check(llmsNews.includes("https://wobo.is/frettir/" + slug + "/"), slug + " is missing from llms.txt");
+    check(newsState && newsState.posts.some((p) => p.slug === slug), slug + " is missing from the client bundle");
+    const visible = data.title + " " + data.description + " " + body;
+    for (const re of forbidden) check(!re.test(visible), name + " matches the forbidden pattern " + re);
+  }
+  check(!/verð|kostna|kr\./i.test(llmsNews), "llms.txt mentions price");
+  check(!sitemapNews.includes("/verd/"), "sitemap lists /verd/ (news pass)");
+}
+
 server.close();
 
 if (failures.length) {

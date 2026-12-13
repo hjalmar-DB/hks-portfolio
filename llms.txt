@@ -22,13 +22,25 @@ Wobo gefur ekki upp heimilisfang skrifstofu og birtir ekki símanúmer. Hægt er
 - [Draumabílar](https://wobo.is/verkefni/draumabilar/): verkefni sem er sýnt opinberlega. Bílasala, ekki netverslun.
 - [Kjarnaverk](https://wobo.is/verkefni/kjarnaverk/): verkefni sem er sýnt opinberlega. Vefsíða byggingarverktaka.
 - [Þruman](https://wobo.is/verkefni/thruman/): verkefni sem er sýnt opinberlega. Vefverslun á Shopify.
+- [Járnverk](https://wobo.is/verkefni/jarnverk/): verkefni sem er sýnt opinberlega. Vefsíða verktakafyrirtækis.
 - [Blogg](https://wobo.is/blogg/): greinar. Straumur: https://wobo.is/blogg/feed.xml
+- [Fréttir](https://wobo.is/frettir/): fréttir af verkefnum Wobo, til dæmis nýjum vefjum og vefverslunum.
 
 ## Blogg
 
 - [Hvað er CRM-kerfi og þarf lítið fyrirtæki slíkt?](https://wobo.is/blogg/hvad-er-crm-kerfi/): Hvað er CRM-kerfi? Einföld útskýring fyrir lítil fyrirtæki, merki um að pósthólfið dugi ekki, HubSpot, Pipedrive eða sérsmíði, og hvernig þú byrjar.
 - [Hvernig velur þú bókunarkerfi? Noona, Calendly eða bókanir á eigin vef](https://wobo.is/blogg/hvernig-velja-bokunarkerfi/): Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Kostir, gallar og spurningar sem gott er að spyrja áður en þú velur.
 - [Hvernig stofnar þú vefverslun? Shopify, WooCommerce eða sérlausn](https://wobo.is/blogg/stofna-vefverslun/): Hvernig stofnar þú vefverslun á Íslandi? Shopify, WooCommerce eða sérlausn, greiðslugáttir, vsk og mánaðargjöld.
+
+## Fréttir
+
+- [Járnverk: ný vefsíða fyrir Járn verktaka](https://wobo.is/frettir/jarnverk-vefsida/): Við hönnuðum og smíðuðum jarnverk.is fyrir Járn verktaka, með þjónustusíðum, tækjakosti og beiðni um tilboð. Vefurinn var samþykktur 10. desember.
+- [Draumabílar: Mínar síður, dökkt útlit og jólaútlit](https://wobo.is/frettir/draumabilar-minar-sidur-og-utlit/): Nýjungar á draumabilar.is: Mínar síður þar sem þú fylgist með bíl á leiðinni, dökkt útlit og jólaútlit sem hægt er að kveikja á.
+- [Þruman: ný vefverslun á Shopify](https://wobo.is/frettir/thruman-vefverslun/): Við smíðuðum nýja vefverslun fyrir Þrumuna á Shopify, með rafmótorhjólum, varahlutum, dekkjum og fatnaði á íslensku og sérsniðnu þema.
+- [Veföryggi og rekstur: ný síða og öryggishausar á þremur vefjum](https://wobo.is/frettir/veforyggi-og-rekstur/): Ný síða á wobo.is um veföryggi, fyrirtækjapóst, vöktun og afrit, og öryggishausar á þremur vefjum sem við smíðuðum.
+- [Kjarnaverk: vefur fyrir byggingarverktaka](https://wobo.is/frettir/kjarnaverk-vefur/): Við smíðuðum kjarnaverk.is fyrir Kjarnaverk ehf., með þjónustusíðum, myndasafni, tilboðsbeiðni í sex skrefum og merkjahandbók.
+- [wobo.is er komin í loftið](https://wobo.is/frettir/wobo-is-i-loftid/): Wobo er vefsíðustúdíó í Reykjavík. Hér segjum við frá því sem er á wobo.is og hvernig þú nærð í okkur.
+- [Nýr vefur fyrir Draumabíla](https://wobo.is/frettir/draumabilar-nyr-vefur/): Við smíðuðum nýjan vef fyrir bílasöluna Draumabíla á Fosshálsi 1, með bílalista, leit, reiknivél fyrir afborganir og Mínum síðum.
 
 ## Hvað Wobo gerir ekki
 

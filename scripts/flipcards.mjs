@@ -67,6 +67,21 @@ const PROJECTS = [
     colors: ["#0A0B0F", "#E8202A", "#FFFFFF", "#F0B429"],
     fonts: "Montserrat",
   },
+  {
+    id: "jarnverk",
+    domain: "jarnverk.is",
+    name: "Járnverk",
+    category: "Vefsíðuhönnun · Vefþróun",
+    summary: "Vefsíða fyrir Járn verktakar ehf. í Reykjavík. Þar sérðu þjónustuna og tækin og getur beðið um tilboð.",
+    alt: "Skjámynd af vef Járnverks, Járn verktaka ehf.",
+    src: "/assets/hero-Jarn29.webp",
+    width: 1400,
+    height: 875,
+    mobileSrc: "/assets/hero-Jarn29.webp",
+    tech: ["HTML, CSS og JavaScript", "Cloudflare"],
+    colors: ["#111416", "#1D2125", "#F5DF23", "#F4F4F4"],
+    fonts: "Barlow Condensed, Barlow",
+  },
 ];
 
 function hexToRgb(hex) {
@@ -87,7 +102,7 @@ function esc(s) {
 }
 
 function cardHtml(p) {
-  const altOf = { draumabilar: "vef Draumabíla", kjarnaverk: "vef Kjarnaverks", thruman: "vefverslun Þrumunnar" };
+  const altOf = { draumabilar: "vef Draumabíla", kjarnaverk: "vef Kjarnaverks", thruman: "vefverslun Þrumunnar", jarnverk: "vef Járnverks" };
   const alt = p.alt || `Skjámynd af ${altOf[p.id] || p.name}. ${p.summary}`;
   const backId = `project-card-back-${p.id}`;
   const swatches = p.colors
