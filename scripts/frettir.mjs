@@ -25,17 +25,42 @@ const contentDir = path.join(root, "content", "frettir");
 const mode = process.argv[2] || "build";
 
 const NEWS_CSS = [
-  ".news-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));align-items:stretch}",
-  ".news-card{overflow:hidden}",
-  ".news-card a{padding:0;gap:0;height:100%;align-content:start;grid-template-rows:auto 1fr}",
-  ".news-card img{display:block;aspect-ratio:16/10;object-fit:cover;object-position:top center;border-bottom:1px solid var(--line);border-radius:0}",
-  ".news-card-body{display:grid;gap:.45rem;padding:1.1rem 1.2rem 1.25rem;align-content:start}",
-  ".news-card h2{font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.15}",
-  ".news-card .news-more{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-top:.35rem}",
+  ".news-timeline{list-style:none;margin:2.4rem 0 0;padding:0;display:block;max-width:58rem}",
+  ".news-entry{position:relative}",
+  ".news-entry>a{display:grid;grid-template-columns:8.5rem 2.4rem minmax(0,1fr);column-gap:0;align-items:start;text-decoration:none;color:inherit;padding:0 0 2.6rem}",
+  ".news-entry:last-child>a{padding-bottom:.6rem}",
+  ".news-date{display:flex;flex-direction:column;gap:.15rem;padding-top:.05rem;padding-right:1rem;font-family:var(--mono);color:var(--ink)}",
+  ".news-date time{display:flex;flex-direction:column;gap:.3rem}",
+  ".news-date-day{font-size:2.3rem;line-height:1;letter-spacing:-.04em;font-weight:500}",
+  ".news-date-my{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}",
+  ".news-rail{position:relative;align-self:stretch}",
+  ".news-rail::before{content:\"\";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);transform:translateX(-50%)}",
+  ".news-entry:first-child .news-rail::before{top:.55rem}",
+  ".news-entry:last-child .news-rail::before{bottom:auto;height:.55rem}",
+  ".news-entry:only-child .news-rail::before{display:none}",
+  ".news-rail::after{content:\"\";position:absolute;left:50%;top:.5rem;width:11px;height:11px;border-radius:50%;background:var(--accent);transform:translateX(-50%);box-shadow:0 0 0 5px var(--bg)}",
+  ".news-content{display:grid;grid-template-columns:minmax(0,1fr) 11rem;column-gap:1.6rem;align-items:start;padding-left:1.3rem}",
+  ".news-text{display:grid;gap:.45rem;min-width:0}",
+  ".news-timeline h2,.news-entry h2{margin:0;font-family:inherit;font-size:clamp(1.3rem,2.1vw,1.7rem);font-weight:500;line-height:1.15;letter-spacing:-.03em;text-transform:none;color:var(--ink);transition:color .15s}",
+  ".news-entry>a:hover h2,.news-entry>a:focus-visible h2{color:var(--accent)}",
+  ".news-desc{margin:0;color:var(--muted);max-width:36rem}",
+  ".news-more{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-top:.25rem}",
+  ".news-thumb{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center;border:1px solid var(--line);border-radius:10px}",
   ".news-links{margin:2rem 0 0}",
   ".news-links .meta{margin:0 0 .6rem}",
   ".news-links .hero-actions{margin-top:.4rem}",
   ".news-post .blog-cover{aspect-ratio:16/10;object-fit:cover;object-position:top center}",
+  "@media (max-width:720px){",
+  ".news-timeline{margin-top:1.8rem}",
+  ".news-entry>a{grid-template-columns:1.5rem minmax(0,1fr);padding-bottom:2.2rem}",
+  ".news-date{grid-column:2;flex-direction:row;align-items:baseline;gap:.5rem;padding:0 0 .55rem 1rem}",
+  ".news-date time{flex-direction:row;align-items:baseline;gap:.5rem}",
+  ".news-date-day{font-size:1.35rem}",
+  ".news-content{grid-column:2;grid-template-columns:minmax(0,1fr) 5.6rem;column-gap:.9rem;padding-left:1rem}",
+  ".news-thumb{border-radius:8px}",
+  ".news-timeline h2,.news-entry h2{font-size:1.22rem}",
+  ".news-desc{font-size:.95rem}",
+  "}",
 ].join("\n");
 
 const CSS_START = "/*WOBO_FRETTIR_CSS_START*/";
@@ -183,19 +208,25 @@ function indexData(posts, indexable) {
     { name: "Forsíða", href: "/" },
     { name: "Fréttir", href: "/frettir/" },
   ];
+  const MONTHS_TL = ["janúar", "febrúar", "mars", "apríl", "maí", "júní", "júlí", "ágúst", "september", "október", "nóvember", "desember"];
   const cards = posts
     .map((p) => {
+      const dm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(p.date);
       const img = p.cover
-        ? '<img src="' + escapeHtml(p.cover) + '" alt="' + escapeHtml(p.coverAlt) + '"' + dims(p) + ' loading="lazy" decoding="async">'
+        ? '<img class="news-thumb" src="' + escapeHtml(p.cover) + '" alt=""' + dims(p) + ' loading="lazy" decoding="async">'
         : "";
-      return '<li class="blog-card news-card"><a href="' + escapeHtml(p.path) + '">' + img + '<div class="news-card-body"><p class="meta"><time datetime="' + escapeHtml(p.date) + '">' + escapeHtml(formatDate(p.date)) + "</time></p><h2>" + escapeHtml(p.title) + "</h2><p>" + escapeHtml(p.description) + '</p><span class="news-more">Lesa fréttina</span></div></a></li>';
+      return '<li class="news-entry"><a href="' + escapeHtml(p.path) + '">' +
+        '<span class="news-date"><time datetime="' + escapeHtml(p.date) + '"><span class="news-date-day">' + Number(dm[3]) + '</span> <span class="news-date-my">' + MONTHS_TL[Number(dm[2]) - 1] + " " + dm[1] + "</span></time></span>" +
+        '<span class="news-rail" aria-hidden="true"></span>' +
+        '<span class="news-content"><span class="news-text"><h2>' + escapeHtml(p.title) + '</h2><span class="news-desc">' + escapeHtml(p.description) + '</span><span class="news-more">Lesa fréttina</span></span>' + img + "</span>" +
+        "</a></li>";
     })
     .join("");
   const html = [
     crumbsHtml(crumbs),
     "<h1>Fréttir</h1>",
     '<p class="lede">Hér segjum við frá því sem Wobo hefur smíðað: nýjum vefjum, vefverslunum og uppfærslum.</p>',
-    '<ol class="blog-list news-list">' + cards + "</ol>",
+    '<ol class="news-timeline">' + cards + "</ol>",
   ].join("");
   const jsonld = graph([
     { "@type": ["WebPage", "CollectionPage"], name: title, url: SITE + "/frettir/", description, inLanguage: "is", isPartOf: { "@type": "WebSite", name: "Wobo", url: SITE + "/" } },

@@ -347,6 +347,14 @@ check(feedRes.text.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/")
   check(index.text.includes("<h1>Fréttir</h1>"), "/frettir/ h1 missing");
   check(index.text.includes('<meta name="robots" content="index, follow">'), "/frettir/ meta robots is not index, follow");
   check(index.text.includes('"@type":"ItemList"'), "/frettir/ is missing the ItemList JSON-LD");
+  check(index.text.includes('<ol class="news-timeline">'), "/frettir/ is not a timeline");
+  check(!index.text.includes("news-card"), "/frettir/ still uses cards");
+  check((index.text.match(/<li class="news-entry">/g) || []).length === newsPosts.length, "/frettir/ timeline does not list every post");
+  check(index.text.includes('class="news-rail"'), "/frettir/ timeline is missing the line and dot");
+  {
+    const dates = [...index.text.matchAll(/<li class="news-entry">[\s\S]*?<time datetime="(\d{4}-\d{2}-\d{2})"/g)].map((m) => m[1]);
+    check(dates.length === newsPosts.length && dates.every((d, i) => i === 0 || dates[i - 1] >= d), "/frettir/ timeline is not newest first");
+  }
   check(index.text.includes('href="/frettir/">Fréttir</a>'), "news link missing in nav or footer of /frettir/");
   const home2 = read("index.html");
   check(home2.includes('<a href="/frettir/">Fréttir</a></nav>'), "home nav is missing Fréttir");
