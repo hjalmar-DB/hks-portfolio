@@ -30,4 +30,14 @@
 .blog-cta h2{margin:.1rem 0 .55rem}
 .blog-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem;padding:0;list-style:none}
 .blog-tags li{border:1px solid var(--line);border-radius:999px;color:var(--muted);font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.28rem .6rem}
-.page-copy h1{letter-spacing:-.05em;margin:0 0 1.1rem;font-size:clamp(2.2rem,5vw,4.4rem);font-weight:400;line-height:.98}/*WOBO_BLOG_CSS_END*/
+.page-copy h1{letter-spacing:-.05em;margin:0 0 1.1rem;font-size:clamp(2.2rem,5vw,4.4rem);font-weight:400;line-height:.98}/*WOBO_BLOG_CSS_END*//*WOBO_FRETTIR_CSS_START*/.news-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));align-items:stretch}
+.news-card{overflow:hidden}
+.news-card a{padding:0;gap:0;height:100%;align-content:start;grid-template-rows:auto 1fr}
+.news-card img{display:block;aspect-ratio:16/10;object-fit:cover;object-position:top center;border-bottom:1px solid var(--line);border-radius:0}
+.news-card-body{display:grid;gap:.45rem;padding:1.1rem 1.2rem 1.25rem;align-content:start}
+.news-card h2{font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.15}
+.news-card .news-more{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-top:.35rem}
+.news-links{margin:2rem 0 0}
+.news-links .meta{margin:0 0 .6rem}
+.news-links .hero-actions{margin-top:.4rem}
+.news-post .blog-cover{aspect-ratio:16/10;object-fit:cover;object-position:top center}/*WOBO_FRETTIR_CSS_END*/
