@@ -395,6 +395,33 @@ check(feedRes.text.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/")
   check(!sitemapNews.includes("/verd/"), "sitemap lists /verd/ (news pass)");
 }
 
+// Demo page /demo/effektar/ (preview only): noindex, out of the sitemap, nav, footer and llms.txt.
+if (fs.existsSync(path.join(root, "content", "effektar"))) {
+  for (const f of ["index.html", "effektar.css", "effektar.js"]) {
+    const built = path.join(root, "demo", "effektar", f);
+    check(fs.existsSync(built), "demo/effektar/" + f + " is missing (run npm run build)");
+    if (fs.existsSync(built)) {
+      check(read("demo/effektar/" + f) === read("content/effektar/" + f).replace(/\r\n/g, "\n"), "demo/effektar/" + f + " is out of date (run npm run build)");
+    }
+  }
+  const demo = fs.existsSync(path.join(root, "demo/effektar/index.html")) ? read("demo/effektar/index.html") : "";
+  check(demo.includes('<meta name="robots" content="noindex, nofollow">'), "demo page is not noindex");
+  check(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(demo), "demo page has an inline script (blocked by CSP)");
+  check(!/\bkr\.|\bISK\b|verðskrá|verð frá/i.test(demo), "demo page mentions a price");
+  check(!read("sitemap.xml").includes("/demo/"), "sitemap lists /demo/");
+  check(!read("llms.txt").includes("/demo/"), "llms.txt lists /demo/");
+  const linkers = [];
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (["node_modules", "content", ".git", "public", "demo", "scripts"].includes(e.name)) continue;
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) walk(full);
+      else if (e.name.endsWith(".html") && fs.readFileSync(full, "utf8").includes('href="/demo/')) linkers.push(path.relative(root, full));
+    }
+  })(root);
+  check(!linkers.length, "pages link to /demo/: " + linkers.join(", "));
+}
+
 server.close();
 
 if (failures.length) {
