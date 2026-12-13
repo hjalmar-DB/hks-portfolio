@@ -1,6 +1,6 @@
 ---
 title: Járnverk: ný vefsíða fyrir Járn verktaka
-description: Við hönnuðum og smíðuðum jarnverk.is fyrir Járn verktaka. Þjónustusíður, tækjakostur og tilboðsbeiðni, og 10. desember var vefurinn samþykktur.
+description: Við hönnuðum og smíðuðum jarnverk.is fyrir Járn verktaka, með þjónustusíðum, tækjakosti og beiðni um tilboð. Vefurinn var samþykktur 10. desember.
 slug: jarnverk-vefsida
 date: 2026-12-10
 dateSource: Fyrsta útgáfa 19. nóvember 2026 og samþykkt fyrir opnun með leyfi fyrir leitarvélar 10. desember 2026 (kóðasafn jarnverk-site)
@@ -21,12 +21,12 @@ Járn verktakar ehf. er verktakafyrirtæki í Reykjavík. Aðalverkið er mokstu
 
 ## Hvernig vinnan gekk
 
-Fyrsta útgáfan varð til 19. nóvember. 22. nóvember var komin útgáfa til yfirlestrar og við fórum yfir íslenska textann. Síðan bættum við við myndum af tækjunum og vinnusvæðinu, og 10. desember var vefurinn samþykktur og leitarvélum leyft að skrá hann.
+Fyrsta útgáfan varð til 19. nóvember. 22. nóvember var komin útgáfa til yfirlestrar og við fórum yfir íslenska textann. Síðan bættum við myndum af tækjunum og vinnusvæðinu, og 10. desember var vefurinn samþykktur og leitarvélum leyft að skrá hann.
 
 ## Hvað er á vefnum
 
-Vefurinn er dökkur með gulum áherslulitum og merki fyrirtækisins. Á forsíðunni eru sjö þjónustuspjöld: lagnaþjónusta í jörðu, jarðvegsþjónusta, yfirborðsfrágangur, húsgrunnar, drenlagnir, mokstur fyrir palla og snjóþjónusta. Á síðunni Tækjakostur eru tækin talin upp, vörubílar, krókheysisbílar, hjólavélar, beltavélar, minigröfur og vélhjólbörur, með myndum.
+Vefurinn er dökkur með gulum áherslulitum og merki fyrirtækisins. Á forsíðunni eru sjö þjónustuspjöld: lagnaþjónusta í jörðu, jarðvegsþjónusta, yfirborðsfrágangur, húsgrunnar, drenlagnir, mokstur fyrir palla og snjóþjónusta. Á síðunni Tækjakostur eru tækin talin upp: vörubílar, krókheysisbílar, hjólavélar, beltavélar, minigröfur og vélhjólbörur, með myndum.
 
 ## Tilboð
 
-Á síðunni Hafa samband er eyðublað þar sem þú segir frá verkinu: hvar það er, hvers konar verk það er, hvenær þú vilt byrja og hver lýsingin er. Þegar þú sendir það opnast tölvupóstforritið þitt með beiðninni tilbúinni. Í símanum er hnappurinn „Óska eftir tilboði“ fastur neðst á skjánum.
+Á síðunni Hafa samband er eyðublað þar sem þú segir frá verkinu: hvar það er, hvers konar verk það er, hvenær þú vilt byrja og hvernig þú lýsir því. Þegar þú sendir það opnast tölvupóstforritið þitt með beiðninni tilbúinni. Í símanum er hnappurinn „Óska eftir tilboði“ fastur neðst á skjánum.

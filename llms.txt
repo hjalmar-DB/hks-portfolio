@@ -33,11 +33,11 @@ Wobo gefur ekki upp heimilisfang skrifstofu og birtir ekki símanúmer. Hægt er
 
 ## Fréttir
 
-- [Járnverk: ný vefsíða fyrir Járn verktaka](https://wobo.is/frettir/jarnverk-vefsida/): Við hönnuðum og smíðuðum jarnverk.is fyrir Járn verktaka. Þjónustusíður, tækjakostur og tilboðsbeiðni, og 10. desember var vefurinn samþykktur.
+- [Járnverk: ný vefsíða fyrir Járn verktaka](https://wobo.is/frettir/jarnverk-vefsida/): Við hönnuðum og smíðuðum jarnverk.is fyrir Járn verktaka, með þjónustusíðum, tækjakosti og beiðni um tilboð. Vefurinn var samþykktur 10. desember.
 - [Draumabílar: Mínar síður, dökkt útlit og jólaútlit](https://wobo.is/frettir/draumabilar-minar-sidur-og-utlit/): Nýjungar á draumabilar.is: Mínar síður þar sem þú fylgist með bíl á leiðinni, dökkt útlit og jólaútlit sem hægt er að kveikja á.
 - [Þruman: ný vefverslun á Shopify](https://wobo.is/frettir/thruman-vefverslun/): Við smíðuðum nýja vefverslun fyrir Þrumuna á Shopify, með rafmótorhjólum, varahlutum, dekkjum og fatnaði á íslensku og sérsniðnu þema.
 - [Veföryggi og rekstur: ný síða og öryggishausar á þremur vefjum](https://wobo.is/frettir/veforyggi-og-rekstur/): Ný síða á wobo.is um veföryggi, fyrirtækjapóst, vöktun og afrit, og öryggishausar á þremur vefjum sem við smíðuðum.
-- [Kjarnaverk: vefur fyrir byggingarverktaka](https://wobo.is/frettir/kjarnaverk-vefur/): Við smíðuðum kjarnaverk.is fyrir Kjarnaverk ehf. Þjónustusíður, myndasafn, tilboðsbeiðni í sex skrefum og merkjahandbók.
+- [Kjarnaverk: vefur fyrir byggingarverktaka](https://wobo.is/frettir/kjarnaverk-vefur/): Við smíðuðum kjarnaverk.is fyrir Kjarnaverk ehf., með þjónustusíðum, myndasafni, tilboðsbeiðni í sex skrefum og merkjahandbók.
 - [wobo.is er komin í loftið](https://wobo.is/frettir/wobo-is-i-loftid/): Wobo er vefsíðustúdíó í Reykjavík. Hér segjum við frá því sem er á wobo.is og hvernig þú nærð í okkur.
 - [Nýr vefur fyrir Draumabíla](https://wobo.is/frettir/draumabilar-nyr-vefur/): Við smíðuðum nýjan vef fyrir bílasöluna Draumabíla á Fosshálsi 1, með bílalista, leit, reiknivél fyrir afborganir og Mínum síðum.
 

@@ -1,6 +1,6 @@
 ---
 title: Kjarnaverk: vefur fyrir byggingarverktaka
-description: Við smíðuðum kjarnaverk.is fyrir Kjarnaverk ehf. Þjónustusíður, myndasafn, tilboðsbeiðni í sex skrefum og merkjahandbók.
+description: Við smíðuðum kjarnaverk.is fyrir Kjarnaverk ehf., með þjónustusíðum, myndasafni, tilboðsbeiðni í sex skrefum og merkjahandbók.
 slug: kjarnaverk-vefur
 date: 2026-11-27
 dateSource: Kjarnaverk bætt við verkefnin á wobo.is og sett í loftið 27. nóvember 2026 (færsla 8947697 og Render-útgáfa sama kvöld)
@@ -33,4 +33,4 @@ Eyðublaðið til að biðja um tilboð er í sex skrefum. Þar er spurt um tegu
 
 ## Merkið
 
-Á vefnum er síða með merki Kjarnaverks í mismunandi útgáfum, merkjahandbók með litum og letri og merkjapakki til að sækja.
+Á vefnum er síða með merki Kjarnaverks í mismunandi útgáfum, merkjahandbók með litum og letri og merkjapakka til að sækja.

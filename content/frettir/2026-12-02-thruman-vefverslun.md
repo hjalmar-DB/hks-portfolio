@@ -3,8 +3,7 @@ title: Þruman: ný vefverslun á Shopify
 description: Við smíðuðum nýja vefverslun fyrir Þrumuna á Shopify, með rafmótorhjólum, varahlutum, dekkjum og fatnaði á íslensku og sérsniðnu þema.
 slug: thruman-vefverslun
 date: 2026-12-02
-updated: 2026-12-13
-dateSource: Shopify-verslunin thruman.is var stofnuð 2. desember 2026 (Shopify, createdAt); vörufjöldi lesinn úr versluninni 13. desember 2026
+dateSource: Shopify-verslunin thruman.is var stofnuð 2. desember 2026 (Shopify, createdAt)
 author: Wobo
 cover: /assets/hero-Thruman28.webp
 coverAlt: Forsíða thruman.is á tölvuskjá
@@ -26,7 +25,7 @@ tags:
 
 ## Vörurnar
 
-Þegar þetta er skrifað, 13. desember, eru 173 vörur í sölu í 29 söfnum. Söfnin eru eftir tegund og vörumerki: rafmótorhjól, varahlutir, dekk og felgur, fatnaður og hlífar, aukahlutir og bílavörur, og sér safn fyrir hvert vörumerki, til dæmis Torrot, Michelin og Rockbros. Við skrifuðum íslensku textana og bjuggum til vörusíðurnar. Vara sem fæst í fleiri en einni stærð eða gerð er ein vara með valkostum.
+Söfnin eru eftir tegund og vörumerki: rafmótorhjól, varahlutir, dekk og felgur, fatnaður og hlífar, aukahlutir og bílavörur, og sérstakt safn fyrir hvert vörumerki, til dæmis Torrot, Michelin og Rockbros. Við skrifuðum íslensku textana og bjuggum til vörusíðurnar. Vara sem fæst í fleiri en einni stærð eða gerð er ein vara með valkostum.
 
 ## Að versla
 

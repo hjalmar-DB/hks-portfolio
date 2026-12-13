@@ -25,6 +25,6 @@ Wobo er vefsíðustúdíó í Reykjavík. Við smíðum vefsíður, vefverslanir
 
 ## Hvernig þú nærð í okkur
 
-Sendu okkur línu á [wobo@wobo.is](mailto:wobo@wobo.is) eða fylltu út fyrirspurnarformið á [forsíðunni](/#hafa-samband). Netfangið og formið komu 24. nóvember. Þú færð fast tilboð áður en vinna hefst.
+Sendu okkur tölvupóst á [wobo@wobo.is](mailto:wobo@wobo.is) eða fylltu út fyrirspurnarformið á [forsíðunni](/#hafa-samband). Netfangið og formið komu 24. nóvember. Þú færð fast tilboð áður en vinna hefst.
 
 Hér á fréttasíðunni segjum við frá því sem við höfum gert. Fyrstu fréttirnar eru um vefina sem við höfum þegar smíðað.

@@ -21,7 +21,7 @@ Draumabílar er bílasala á Fosshálsi 1 í Reykjavík. Við byrjuðum að smí
 
 ## Bílarnir
 
-Bílalistinn sækir bílana í bilasolur.is og uppfærist sjálfkrafa. Á vefnum eru bílar til sölu, bílar á staðnum og sérstakur listi yfir bíla sem eru á leiðinni, með afhendingartíma þegar hann liggur fyrir.
+Bílalistinn sækir bílana frá bilasolur.is og uppfærist sjálfkrafa. Á vefnum eru bílar til sölu, bílar á staðnum og sérstakur listi yfir bíla sem eru á leiðinni, með afhendingartíma þegar hann liggur fyrir.
 
 ## Að finna rétta bílinn
 
@@ -37,6 +37,6 @@ Forsíðan sýnir einkunn frá Google, hvort bílasalan er opin núna og á kort
 
 ## Mínar síður
 
-Þú getur stofnað aðgang til að fylgjast með bíl sem Draumabílar selja eða bíl sem er á leiðinni. Starfsfólk tengir bílinn við aðganginn þinn. Þessi hluti kom 5. nóvember.
+Þú getur stofnað aðgang til að fylgjast með bíl sem Draumabílar selja eða bíl sem er á leiðinni. Starfsfólk tengir bílinn við aðganginn þinn.
 
 Við höfum haldið áfram að bæta vefinn síðan. Það sem hefur bæst við er í [fréttinni um Mínar síður, dökkt útlit og jólaútlit](/frettir/draumabilar-minar-sidur-og-utlit/).

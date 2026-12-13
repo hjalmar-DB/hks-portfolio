@@ -26,4 +26,4 @@ Síðan [Veföryggi og rekstur](/veforyggi/) bættist við wobo.is 27. nóvember
 
 Á sama tíma fórum við yfir öryggið á þremur vefjum sem við höfum smíðað. 27. nóvember fengu [draumabilar.is](https://draumabilar.is) og [jarnverk.is](https://jarnverk.is) öryggishausa, og 28. nóvember fékk wobo.is þá líka. Fyrirspurnarformið hér á síðunni fékk um leið vörn gegn ruslpósti.
 
-Ef þú vilt láta skoða vef sem þú átt, [sendu okkur fyrirspurn](/#hafa-samband).
+Ef þú vilt að við skoðum vefinn þinn, [sendu okkur fyrirspurn](/#hafa-samband).

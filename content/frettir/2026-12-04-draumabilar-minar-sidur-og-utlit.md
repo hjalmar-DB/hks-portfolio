@@ -3,7 +3,7 @@ title: Draumabílar: Mínar síður, dökkt útlit og jólaútlit
 description: Nýjungar á draumabilar.is: Mínar síður þar sem þú fylgist með bíl á leiðinni, dökkt útlit og jólaútlit sem hægt er að kveikja á.
 slug: draumabilar-minar-sidur-og-utlit
 date: 2026-12-04
-dateSource: Jólaútlitið kláraðist 3.–4. desember 2026 (færslur í kóðasafni draumabilar.is); Mínar síður 5. og 26. nóvember, dökkt útlit 20. nóvember
+dateSource: Jólaútlitið kláraðist 3.–4. desember 2026 (færslur í kóðasafni draumabilar.is); viðskiptavinaaðgangur og Mínar síður 5. nóvember (d0758d6), að fylgjast með bíl á leiðinni á Mínum síðum 26. nóvember (e69d3bf), dökkt útlit 20. nóvember
 author: Wobo
 cover: /assets/jol-Draum28.webp
 coverAlt: Jólaútlit á forsíðu draumabilar.is
@@ -29,4 +29,4 @@ Aðgangurinn kom fyrst 5. nóvember. 26. nóvember bættist við að þú getur 
 
 ## Jólaútlit
 
-Við bjuggum til jólaútlit 3. og 4. desember sem er kveikt eða slökkt á í stillingum. Í því keyrir jólasveinn á sportbíl yfir síðuna, það snjóar, starfsfólkið fær jólahúfur og jólasveinar fela sig á nokkrum stöðum.
+Við bjuggum til jólaútlit 3. og 4. desember og hægt er að kveikja eða slökkva á því í stillingum. Í því keyrir jólasveinn á sportbíl yfir síðuna, það snjóar, starfsfólkið fær jólahúfur og jólasveinar fela sig á nokkrum stöðum.

@@ -34,8 +34,8 @@ const P = {
   intro: "Vefsíða fyrir Járn verktakar ehf.",
   goal: "Þjónustan, tækin og beiðni um tilboð á einum stað.",
   need: "Járn verktakar ehf. er verktakafyrirtæki í Reykjavík sem hefur starfað frá árinu 2014. Aðalverkið er mokstur í kringum lagnir og strengi fyrir veitufyrirtæki, og fyrirtækið sinnir líka jarðvegsþjónustu, yfirborðsfrágangi, húsgrunnum, drenlögnum, mokstri fyrir palla og snjóþjónustu.",
-  did: "Við hönnuðum og smíðuðum vefsíðuna fyrir Járn verktaka. Hún er dökk með gulum áherslulitum, merki fyrirtækisins og ljósmyndum af tækjunum og vinnusvæðinu. Þjónustan, tækjakosturinn og upplýsingar um fyrirtækið eru á sínum síðum, og á síðunni er eyðublað þar sem hægt er að biðja um tilboð.",
-  now: "Á forsíðunni sérðu þjónusturnar sjö. Þú getur lesið meira um þjónustuna og tækin, kynnt þér fyrirtækið og sent beiðni um tilboð.",
+  did: "Við hönnuðum og smíðuðum vefsíðuna fyrir Járn verktaka. Hún er dökk með gulum áherslulitum, merki fyrirtækisins og ljósmyndum af tækjunum og vinnusvæðinu. Þjónustan, tækjakosturinn og upplýsingar um fyrirtækið eru á sínum síðum, og á vefnum er eyðublað þar sem hægt er að biðja um tilboð.",
+  now: "Á forsíðunni sérðu sjö þjónustur. Þú getur lesið meira um þjónustuna og tækin, kynnt þér fyrirtækið og sent beiðni um tilboð.",
   colors: ["#111416", "#1D2125", "#F5DF23", "#F4F4F4"],
   fonts: ["Barlow Condensed", "Barlow"],
   stack: ["Custom HTML, CSS, and JavaScript", "Cloudflare"],
@@ -47,7 +47,7 @@ const P = {
       en: "The homepage opens with a large photo and the heading “Jarðvinna og lagnaþjónusta í jörðu.” Below it, seven service cards link to the services page.",
       title: "Forsíða",
       description:
-        "Efst er stór mynd með fyrirsögninni „Jarðvinna og lagnaþjónusta í jörðu.“ Fyrir neðan eru sjö þjónustuspjöld sem tengja á þjónustusíðuna.",
+        "Efst er stór mynd með fyrirsögninni „Jarðvinna og lagnaþjónusta í jörðu.“ Fyrir neðan eru sjö þjónustuspjöld sem vísa á þjónustusíðuna.",
     },
     {
       key: "Jarnverk services",
@@ -55,7 +55,7 @@ const P = {
       en: "The services page shows the seven services as cards: underground utility work, earthworks, surface finishing, house foundations, drainage, excavation for decks, and snow service. Below them are frequently asked questions.",
       title: "Þjónusta",
       description:
-        "Á þjónustusíðunni eru þjónusturnar sjö á spjöldum: lagnaþjónusta í jörðu, jarðvegsþjónusta, yfirborðsfrágangur, húsgrunnar, drenlagnir, mokstur fyrir palla og snjóþjónusta. Fyrir neðan eru algengar spurningar.",
+        "Á þjónustusíðunni eru sjö þjónustur á spjöldum: lagnaþjónusta í jörðu, jarðvegsþjónusta, yfirborðsfrágangur, húsgrunnar, drenlagnir, mokstur fyrir palla og snjóþjónusta. Fyrir neðan eru algengar spurningar.",
     },
     {
       key: "Jarnverk equipment",
@@ -71,7 +71,7 @@ const P = {
       en: "The about page tells that the company is in Reykjavík and has operated since 2014, with its address and company ID. A row titled “Við höfum unnið fyrir” shows the logos of Veitur, HS Veitur, Bláa lónið and Ístak.",
       title: "Um okkur",
       description:
-        "Á síðunni Um okkur kemur fram að fyrirtækið er í Reykjavík og hefur starfað frá 2014, ásamt heimilisfangi og kennitölu. Þar er líka röðin „Við höfum unnið fyrir“ með merkjum Veitna, HS Veitna, Bláa lónsins og Ístaks.",
+        "Á síðunni Um okkur kemur fram að fyrirtækið er í Reykjavík og hefur starfað frá 2014. Þar eru líka heimilisfang og kennitala. Þar er líka röðin „Við höfum unnið fyrir“ með merkjum Veitna, HS Veitna, Bláa lónsins og Ístaks.",
     },
     {
       key: "Jarnverk quote",
@@ -79,7 +79,7 @@ const P = {
       en: "The contact page has a quote request form asking for name, company, email, phone, project location, project type, estimated start date and a description. When it is sent, the visitor’s email program opens with the request ready to send to jarnverk@jarnverk.is.",
       title: "Beiðni um tilboð",
       description:
-        "Á síðunni Hafa samband er eyðublað þar sem beðið er um nafn, fyrirtæki, netfang, síma, staðsetningu verkefnis, tegund verkefnis, áætlaðan upphafsdag og lýsingu. Þegar þú sendir það opnast tölvupóstforritið þitt með beiðninni tilbúinni á jarnverk@jarnverk.is.",
+        "Á síðunni Hafa samband er eyðublað þar sem þú skrifar nafn, fyrirtæki, netfang og síma, auk staðsetningar, tegundar verks, áætlaðs upphafsdags og lýsingar. Þegar þú sendir það opnast tölvupóstforritið þitt með beiðninni tilbúinni á jarnverk@jarnverk.is.",
     },
     {
       key: "Jarnverk phone",
