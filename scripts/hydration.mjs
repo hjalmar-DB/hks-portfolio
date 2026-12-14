@@ -92,7 +92,9 @@ if (mode === "strip") {
     await page.route("**/*", (rt) =>
       rt.request().resourceType() === "document"
         ? rt.fulfill({ body: html.slice(0, r.a) + html.slice(r.b), contentType: "text/html" })
-        : rt.continue(),
+        : /\/assets\/fp-(fx|pre)\.js/.test(rt.request().url())
+          ? rt.abort() // forsíðubrellurnar eru ekki hluti af React og eiga ekki að breyta DOM hér
+          : rt.continue(),
     );
     await page.goto(base + route2, { waitUntil: "networkidle" });
     await page.waitForTimeout(500);
