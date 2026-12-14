@@ -92,7 +92,7 @@ check(!fs.existsSync(path.join(root, "blogg", "hvad-fylgir-vefsidu")), "removed 
 const articleSource = parseFrontmatter(read("content/blogg/hvad-kostar-vefsida.md"), "hvad-kostar-vefsida.md");
 validatePost(articleSource.data, "hvad-kostar-vefsida.md");
 check(articleSource.data.draft === true, "cost article should be an unpublished draft");
-for (const file of ["content/blogg/stofna-vefverslun.md", "content/blogg/hvernig-velja-bokunarkerfi.md", "content/blogg/hvad-er-crm-kerfi.md"]) {
+for (const file of ["content/blogg/stofna-vefverslun.md", "content/blogg/hvernig-velja-bokunarkerfi.md", "content/blogg/hvad-er-crm-kerfi.md", "content/blogg/fyrirtaeki-a-google.md"]) {
   const source = parseFrontmatter(read(file), file);
   validatePost(source.data, file);
   check(source.data.draft !== true, `${file} is a draft`);
@@ -118,6 +118,7 @@ check(!blog.includes("/blogg/hvad-kostar-vefsida/"), "unpublished cost article i
 check(blog.includes("/blogg/stofna-vefverslun/"), "shop article missing from the blog index");
 check(blog.includes("/blogg/hvernig-velja-bokunarkerfi/"), "booking article missing from the blog index");
 check(blog.includes("/blogg/hvad-er-crm-kerfi/"), "crm article missing from the blog index");
+check(blog.includes("/blogg/fyrirtaeki-a-google/"), "google article missing from the blog index");
 check(!blog.includes("hvad-fylgir-vefsidu"), "removed slug leaked into the blog index");
 
 const article = read("blogg/hvad-kostar-vefsida/index.html");
@@ -156,6 +157,11 @@ checkPublishedArticle(
   "Hvað er CRM-kerfi og þarf lítið fyrirtæki slíkt?",
   "Hvað er CRM-kerfi? Einföld útskýring fyrir lítil fyrirtæki, merki um að pósthólfið dugi ekki, HubSpot, Pipedrive eða sérsmíði, og hvernig þú byrjar.",
 );
+checkPublishedArticle(
+  "fyrirtaeki-a-google",
+  "Hvernig kemst fyrirtækið þitt á Google? Sjö skref",
+  "Svona kemst fyrirtækið þitt á Google: fyrirtækjaprófíll, Search Console, síðukort, titill og lýsing, umsagnir og hvað gervigreindin sér.",
+);
 
 const feed = read("blogg/feed.xml");
 check(feed.includes("<rss version=\"2.0\">"), "feed is not rss");
@@ -164,6 +170,7 @@ check(!feed.includes("hvad-kostar-vefsida"), "feed still lists the unpublished c
 check(feed.includes("https://wobo.is/blogg/stofna-vefverslun/"), "feed is missing the shop article");
 check(feed.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/"), "feed is missing the booking article");
 check(feed.includes("https://wobo.is/blogg/hvad-er-crm-kerfi/"), "feed is missing the crm article");
+check(feed.includes("https://wobo.is/blogg/fyrirtaeki-a-google/"), "feed is missing the google article");
 check(!feed.includes("hvad-fylgir-vefsidu"), "feed still lists the removed post");
 
 const sitemap = read("sitemap.xml");
@@ -179,7 +186,11 @@ check(
   sitemap.includes("https://wobo.is/blogg/hvad-er-crm-kerfi/</loc><lastmod>2026-12-10</lastmod>"),
   "sitemap is missing the crm article",
 );
-check(sitemap.includes("https://wobo.is/blogg/</loc><lastmod>2026-12-10</lastmod>"), "sitemap blog index lastmod is not the newest article");
+check(
+  sitemap.includes("https://wobo.is/blogg/fyrirtaeki-a-google/</loc><lastmod>2026-12-14</lastmod>"),
+  "sitemap is missing the google article",
+);
+check(sitemap.includes("https://wobo.is/blogg/</loc><lastmod>2026-12-14</lastmod>"), "sitemap blog index lastmod is not the newest article");
 check(sitemap.includes("https://wobo.is/vefsidugerd/"), "sitemap lost an existing url");
 check(!sitemap.includes("hvad-fylgir-vefsidu"), "sitemap still lists the removed post");
 
@@ -190,6 +201,7 @@ for (const bit of [
   "https://wobo.is/blogg/stofna-vefverslun/",
   "https://wobo.is/blogg/hvernig-velja-bokunarkerfi/",
   "https://wobo.is/blogg/hvad-er-crm-kerfi/",
+  "https://wobo.is/blogg/fyrirtaeki-a-google/",
   "Bókunarkerfi",
   "Reykjavík",
 ]) {
@@ -244,7 +256,7 @@ check(encoded, "client blog payload missing");
 const blogState = encoded ? JSON.parse(decodeURIComponent(encoded[1])) : {};
 check(!blogState.indexHtml?.includes("Greinar koma brátt"), "client blog still shows the empty state");
 check(blogState.indexRobots === "index, follow", "client blog robots are not indexable");
-const publishedSlugs = ["stofna-vefverslun", "hvernig-velja-bokunarkerfi", "hvad-er-crm-kerfi"];
+const publishedSlugs = ["stofna-vefverslun", "hvernig-velja-bokunarkerfi", "hvad-er-crm-kerfi", "fyrirtaeki-a-google"];
 check(
   Array.isArray(blogState.posts) &&
     blogState.posts.length === publishedSlugs.length &&
@@ -315,6 +327,7 @@ check(!blogRes.text.includes("hvad-kostar-vefsida"), "/blogg/ links the unpublis
 check(blogRes.text.includes("/blogg/stofna-vefverslun/"), "/blogg/ is missing the shop article");
 check(blogRes.text.includes("/blogg/hvernig-velja-bokunarkerfi/"), "/blogg/ is missing the booking article");
 check(blogRes.text.includes("/blogg/hvad-er-crm-kerfi/"), "/blogg/ is missing the crm article");
+check(blogRes.text.includes("/blogg/fyrirtaeki-a-google/"), "/blogg/ is missing the google article");
 check(!blogRes.text.includes("noindex"), "/blogg/ response is noindex");
 
 const articleRes = await get("/blogg/hvad-kostar-vefsida/");
@@ -326,6 +339,7 @@ for (const [slug, title] of [
   ["stofna-vefverslun", "Hvernig stofnar þú vefverslun?"],
   ["hvernig-velja-bokunarkerfi", "Hvernig velur þú bókunarkerfi?"],
   ["hvad-er-crm-kerfi", "Hvað er CRM-kerfi"],
+  ["fyrirtaeki-a-google", "Hvernig kemst fyrirtækið þitt á Google"],
 ]) {
   const res = await get(`/blogg/${slug}/`);
   check(res.response.status === 200, `${slug} was not served`);
@@ -342,6 +356,7 @@ check(!feedRes.text.includes("hvad-kostar-vefsida"), "served feed lists the unpu
 check(feedRes.text.includes("https://wobo.is/blogg/stofna-vefverslun/"), "served feed is missing the shop article");
 check(feedRes.text.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/"), "served feed is missing the booking article");
 check(feedRes.text.includes("https://wobo.is/blogg/hvad-er-crm-kerfi/"), "served feed is missing the crm article");
+check(feedRes.text.includes("https://wobo.is/blogg/fyrirtaeki-a-google/"), "served feed is missing the google article");
 
 // ---- Fréttir (news) ----
 {
