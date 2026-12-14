@@ -1,6 +1,6 @@
 /**
- * Tilraunasíðan /demo/effektar/ (tíu vefbrellur). Aðeins á preview.
- * Frumskrár eru í content/effektar/ (index.html, effektar.css, effektar.js).
+ * Tilraunasíðan /demo/effektar/ (tuttugu vefbrellur). Aðeins á preview.
+ * Frumskrár eru í content/effektar/ (index.html, effektar.css, effektar.js og myndir).
  * Þetta skript afritar þær í demo/effektar/ í lok build, svo önnur patch-skript
  * (sem ganga yfir allar .html skrár) breyta síðunni aldrei varanlega.
  * Síðan er noindex, ekki í sitemap, ekki í valmynd og ekki í llms.txt.
@@ -13,6 +13,7 @@ const root = process.cwd();
 const from = path.join(root, "content", "effektar");
 const to = path.join(root, "demo", "effektar");
 const FILES = ["index.html", "effektar.css", "effektar.js"];
+const BIN = ["jol-aligned.webp", "jol-mobile-aligned.webp"];
 
 if (!fs.existsSync(from)) {
   fs.rmSync(path.join(root, "demo"), { recursive: true, force: true });
@@ -27,6 +28,7 @@ if (!fs.existsSync(from)) {
     }
     fs.writeFileSync(path.join(to, f), text);
   }
+  for (const f of BIN) fs.copyFileSync(path.join(from, f), path.join(to, f));
   for (const f of ["sitemap.xml", "llms.txt"]) {
     const p = path.join(root, f);
     if (fs.existsSync(p) && fs.readFileSync(p, "utf8").includes("/demo/")) throw new Error("Effektar: /demo/ má ekki vera í " + f);

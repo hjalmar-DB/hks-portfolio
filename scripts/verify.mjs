@@ -404,6 +404,10 @@ if (fs.existsSync(path.join(root, "content", "effektar"))) {
       check(read("demo/effektar/" + f) === read("content/effektar/" + f).replace(/\r\n/g, "\n"), "demo/effektar/" + f + " is out of date (run npm run build)");
     }
   }
+  for (const f of ["jol-aligned.webp", "jol-mobile-aligned.webp"]) {
+    const built = path.join(root, "demo", "effektar", f);
+    check(fs.existsSync(built) && fs.readFileSync(built).equals(fs.readFileSync(path.join(root, "content", "effektar", f))), "demo/effektar/" + f + " is missing or out of date (run npm run build)");
+  }
   const demo = fs.existsSync(path.join(root, "demo/effektar/index.html")) ? read("demo/effektar/index.html") : "";
   check(demo.includes('<meta name="robots" content="noindex, nofollow">'), "demo page is not noindex");
   check(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(demo), "demo page has an inline script (blocked by CSP)");
