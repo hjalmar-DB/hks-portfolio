@@ -1,0 +1,58 @@
+/* Forsíða: fjórar brellur úr /demo/effektar/ (aðeins preview). */
+
+/* 1a. WOBO-orðmerkið í hero teiknast sem línur */
+.fp-pre .hero-mark svg{opacity:0}
+.hero-mark.fp-draw svg{overflow:visible}
+.hero-mark.fp-draw .fp-lines{pointer-events:none}
+.hero-mark.fp-draw .fp-lines *{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-width:2.2px;stroke-dasharray:1 1;stroke-dashoffset:1;animation:fp-draw 1.1s cubic-bezier(.6,0,.3,1) forwards;animation-delay:calc(.1s + var(--i,0)*.16s)}
+.hero-mark.fp-draw .fp-fill{opacity:0;transition:opacity .7s ease 1.15s}
+.hero-mark.fp-draw.is-filled .fp-fill{opacity:1}
+.hero-mark.fp-draw.is-filled .fp-lines{opacity:0;transition:opacity .5s ease .25s}
+@keyframes fp-draw{to{stroke-dashoffset:0}}
+
+/* 1b. Fyrirsögnin birtist orð fyrir orð */
+.fp-pre #hero-title{opacity:0}
+.fp-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em .03em .14em;margin:-.06em -.03em -.14em}
+.fp-w>span{display:inline-block;transform:translateY(112%);opacity:0;transition:transform .85s cubic-bezier(.2,.75,.2,1),opacity .6s ease;transition-delay:calc(.55s + var(--i,0)*.11s)}
+#hero-title.fp-split.is-in .fp-w>span{transform:none;opacity:1}
+
+/* 2. Viðskiptavinaborði */
+.fp-marquee{width:100%;overflow:hidden;padding:clamp(.6rem,2vw,1.2rem) 0;border-top:1px solid #f5f5f014;border-bottom:1px solid #f5f5f014}
+.fp-mq-row{overflow:hidden;white-space:nowrap}
+.fp-mq-track{display:inline-flex;will-change:transform}
+.fp-mq-item{display:inline-flex;align-items:center;gap:clamp(1.2rem,3vw,2.6rem);padding-right:clamp(1.2rem,3vw,2.6rem);font-size:clamp(1.9rem,4.6vw,3.8rem);line-height:1.15;letter-spacing:-.04em;font-weight:500;color:#f5f5f0d9}
+.fp-mq-item i{display:inline-flex;align-items:center;font-style:normal;color:var(--accent,#a2df0b)}
+.fp-mq-item i svg{width:.42em;height:.42em;display:block}
+.fp-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+
+/* 3. Fyrir og eftir á Draumabílum */
+.fp-ba-sec{width:min(90rem,100%);margin:0 auto;padding:0 var(--gutter,1.5rem) clamp(3rem,7vw,5rem)}
+.fp-ba-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid #f5f5f014}
+.fp-ba-copy h3{margin:0 0 .6rem;font-size:clamp(1.8rem,3.4vw,2.8rem);letter-spacing:-.04em;font-weight:500;line-height:1}
+.fp-ba-copy p{margin:0 0 1.2rem;color:var(--muted,#a8aea9);max-width:30rem}
+.fp-ba-wrap{display:flex;justify-content:center}
+.fp-ba{position:relative;overflow:hidden;border-radius:18px;border:1px solid #f5f5f01f;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;--x:50%;aspect-ratio:1400/834;width:100%;outline-offset:4px;background:#111416}
+.fp-ba picture{display:block;width:100%;height:100%}
+.fp-ba img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;pointer-events:none}
+.fp-ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.fp-ba-handle{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:var(--accent,#a2df0b);transform:translateX(-1px);box-shadow:0 0 18px #a2df0b66;pointer-events:none}
+.fp-ba-handle span{position:absolute;top:50%;left:50%;width:48px;height:48px;border-radius:50%;background:var(--accent,#a2df0b);transform:translate(-50%,-50%);box-shadow:0 6px 24px rgba(0,0,0,.45),0 0 0 6px #a2df0b26}
+.fp-ba-handle span::before,.fp-ba-handle span::after{content:"";position:absolute;top:50%;width:0;height:0;border:6px solid transparent;transform:translateY(-50%)}
+.fp-ba-handle span::before{left:10px;border-right:8px solid #0c0e0d}
+.fp-ba-handle span::after{right:10px;border-left:8px solid #0c0e0d}
+.fp-ba-label{position:absolute;top:1rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(12,14,13,.78);color:#f5f5f0;padding:.35rem .6rem;border-radius:6px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+.fp-ba-l{left:1rem}.fp-ba-r{right:1rem}
+@media (max-width:860px){.fp-ba-grid{grid-template-columns:1fr}}
+@media (max-width:700px){.fp-ba{aspect-ratio:390/760;width:min(100%,360px)}}
+.fp-ba-sec{padding-left:clamp(1.15rem, 3vw, 2.75rem);padding-right:clamp(1.15rem, 3vw, 2.75rem)}
+@media (max-width:720px){.fp-ba-sec{padding-left:.75rem;padding-right:.75rem}}
+
+/* 4. Segulmagnaður hnappur */
+.fp-magnet{will-change:transform}
+.fp-magnet>span{display:inline-block;will-change:transform;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .hero-mark.fp-draw .fp-lines *{animation:none}
+  .fp-w>span{transition:none;transform:none;opacity:1}
+  .fp-magnet,.fp-magnet>span{transform:none!important}
+}
