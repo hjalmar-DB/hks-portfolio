@@ -1,4 +1,4 @@
-/* Forsíða: fjórar brellur úr /demo/effektar/ (aðeins preview). */
+/* Forsíða: brellur úr /demo/effektar/ (aðeins preview). */
 
 /* 1a. WOBO-orðmerkið í hero teiknast sem línur */
 .fp-pre .hero-mark svg{opacity:0}
@@ -16,22 +16,13 @@
 .fp-w>span{display:inline-block;transform:translateY(112%);opacity:0;transition:transform .85s cubic-bezier(.2,.75,.2,1),opacity .6s ease;transition-delay:calc(.55s + var(--i,0)*.11s)}
 #hero-title.fp-split.is-in .fp-w>span{transform:none;opacity:1}
 
-/* 2. Viðskiptavinaborði */
-.fp-marquee{width:100%;overflow:hidden;padding:clamp(.6rem,2vw,1.2rem) 0;border-top:1px solid #f5f5f014;border-bottom:1px solid #f5f5f014}
-.fp-mq-row{overflow:hidden;white-space:nowrap}
-.fp-mq-track{display:inline-flex;will-change:transform}
-.fp-mq-item{display:inline-flex;align-items:center;gap:clamp(1.2rem,3vw,2.6rem);padding-right:clamp(1.2rem,3vw,2.6rem);font-size:clamp(1.9rem,4.6vw,3.8rem);line-height:1.15;letter-spacing:-.04em;font-weight:500;color:#f5f5f0d9}
-.fp-mq-item i{display:inline-flex;align-items:center;font-style:normal;color:var(--accent,#a2df0b)}
-.fp-mq-item i svg{width:.42em;height:.42em;display:block}
-.fp-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-
-/* 3. Fyrir og eftir á Draumabílum */
+/* 2. Fyrir og eftir: gamli vefurinn og núverandi vefur */
 .fp-ba-sec{width:min(90rem,100%);margin:0 auto;padding:0 var(--gutter,1.5rem) clamp(3rem,7vw,5rem)}
 .fp-ba-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid #f5f5f014}
 .fp-ba-copy h3{margin:0 0 .6rem;font-size:clamp(1.8rem,3.4vw,2.8rem);letter-spacing:-.04em;font-weight:500;line-height:1}
 .fp-ba-copy p{margin:0 0 1.2rem;color:var(--muted,#a8aea9);max-width:30rem}
 .fp-ba-wrap{display:flex;justify-content:center}
-.fp-ba{position:relative;overflow:hidden;border-radius:18px;border:1px solid #f5f5f01f;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;--x:50%;aspect-ratio:1400/834;width:100%;outline-offset:4px;background:#111416}
+.fp-ba{position:relative;overflow:hidden;border-radius:18px;border:1px solid #f5f5f01f;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;--x:50%;aspect-ratio:1440/900;width:100%;outline-offset:4px;background:#111416}
 .fp-ba picture{display:block;width:100%;height:100%}
 .fp-ba img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;pointer-events:none}
 .fp-ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
@@ -42,12 +33,17 @@
 .fp-ba-handle span::after{right:10px;border-left:8px solid #0c0e0d}
 .fp-ba-label{position:absolute;top:1rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(12,14,13,.78);color:#f5f5f0;padding:.35rem .6rem;border-radius:6px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
 .fp-ba-l{left:1rem}.fp-ba-r{right:1rem}
+.fp-ba-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.2rem}
+.fp-ba-tabs button{appearance:none;cursor:pointer;font:inherit;font-size:.92rem;font-weight:500;line-height:1;color:#f5f5f0d9;background:transparent;border:1px solid #f5f5f02e;border-radius:999px;padding:.6rem 1rem;min-height:40px;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.fp-ba-tabs button:hover{border-color:#f5f5f080}
+.fp-ba-tabs button[aria-selected="true"]{background:var(--accent,#a2df0b);border-color:var(--accent,#a2df0b);color:#0c0e0d}
+.fp-ba-tabs button:focus-visible{outline:2px solid var(--accent,#a2df0b);outline-offset:3px}
+.fp-ba-link{display:inline-block}
 @media (max-width:860px){.fp-ba-grid{grid-template-columns:1fr}}
-@media (max-width:700px){.fp-ba{aspect-ratio:390/760;width:min(100%,360px)}}
 .fp-ba-sec{padding-left:clamp(1.15rem, 3vw, 2.75rem);padding-right:clamp(1.15rem, 3vw, 2.75rem)}
 @media (max-width:720px){.fp-ba-sec{padding-left:.75rem;padding-right:.75rem}}
 
-/* 4. Segulmagnaður hnappur */
+/* 3. Segulmagnaður hnappur */
 .fp-magnet{will-change:transform}
 .fp-magnet>span{display:inline-block;will-change:transform;pointer-events:none}
 

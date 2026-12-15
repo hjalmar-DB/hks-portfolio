@@ -1,8 +1,8 @@
 /* Forsíða wobo.is: fjórar brellur úr /demo/effektar/ (aðeins preview).
    1) Hero: WOBO-orðmerkið teiknast sem línur og fyrirsögnin birtist orð fyrir orð.
-   2) Viðskiptavinaborði með nöfnum viðskiptavina.
-   3) Fyrir og eftir sleði á Draumabílum (venjulegt / jólaútlit).
-   4) Segulmagnaðir "Hafa samband" hnappar (í hero og á sambandsreitnum).
+   2) Fyrir og eftir sleði: gamli vefur viðskiptavinar (raunveruleg mynd úr Wayback Machine)
+      og núverandi vefur, með flipum til að velja viðskiptavin.
+   3) Segulmagnaðir "Hafa samband" hnappar (í hero og á sambandsreitnum).
    Allt er sett inn með JS eftir að React hefur vökvað síðuna, svo ekkert í frum-HTML breytist. */
 (function () {
   "use strict";
@@ -11,8 +11,6 @@
   var RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var FINE = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var SVGNS = "http://www.w3.org/2000/svg";
-  var NAMES = ["Draumabílar", "Kjarnaverk", "Þruman", "Járnverk"];
-  var SPARK = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z" fill="currentColor"/></svg>';
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -91,72 +89,7 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.add("is-in"); }); });
   }
 
-  /* ---------- 2. Viðskiptavinaborði ---------- */
-  var mq = null;
-  function marquee() {
-    var hero = doc.querySelector("main > .hero-studio");
-    if (!hero) return;
-    if (mq && mq.el.isConnected) return;
-    var el = doc.createElement("div");
-    el.className = "fp-marquee";
-    el.setAttribute("role", "img");
-    el.setAttribute("aria-label", "Viðskiptavinir: " + NAMES.join(", "));
-    var row = doc.createElement("div"), track = doc.createElement("div");
-    row.className = "fp-mq-row"; track.className = "fp-mq-track";
-    var html = "";
-    for (var k = 0; k < 2; k++) {
-      html += '<span class="fp-mq-item">';
-      for (var j = 0; j < 4; j++) html += "<span>" + NAMES[j] + "</span><i>" + SPARK + "</i>";
-      html += "</span>";
-    }
-    track.innerHTML = html;
-    row.appendChild(track); el.appendChild(row);
-    hero.insertAdjacentElement("afterend", el);
-    var st = { el: el, track: track, x: 0, w: 0, copies: 2, hover: false, rate: 1, dir: 1, curDir: 1, boost: 0, lastY: window.scrollY, vis: false, raf: 0, last: 0 };
-    mq = st;
-    function measure() {
-      var item = track.firstElementChild;
-      st.w = item.getBoundingClientRect().width;
-      if (!st.w) return;
-      var need = Math.ceil((window.innerWidth + st.w) / st.w) + 1;
-      while (st.copies < need) { track.appendChild(item.cloneNode(true)); st.copies++; }
-    }
-    measure();
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(measure);
-    var rw = window.innerWidth;
-    window.addEventListener("resize", function () { if (window.innerWidth !== rw) { rw = window.innerWidth; measure(); } });
-    if (RM) return;
-    function tick(t) {
-      st.raf = 0;
-      if (!st.vis || !el.isConnected) return;
-      var dt = st.last ? Math.min(50, t - st.last) : 16;
-      st.last = t;
-      var f = dt / 16.667;
-      st.rate = damp(st.rate, st.hover ? 0 : 1, 0.08, dt);
-      st.curDir = damp(st.curDir, st.dir, 0.05, dt);
-      st.boost *= Math.pow(0.94, f);
-      if (st.w) {
-        st.x -= (0.8 + st.boost) * st.curDir * st.rate * f;
-        st.x = ((st.x % st.w) + st.w) % st.w - st.w;
-        track.style.transform = "translate3d(" + st.x.toFixed(2) + "px,0,0)";
-      }
-      if (st.hover && st.rate < 0.01) { st.last = 0; return; }
-      st.raf = requestAnimationFrame(tick);
-    }
-    function wake() { if (st.vis && !st.raf && el.isConnected) { st.last = 0; st.raf = requestAnimationFrame(tick); } }
-    new IntersectionObserver(function (es) { st.vis = es[es.length - 1].isIntersecting; wake(); }).observe(el);
-    window.addEventListener("scroll", function () {
-      var y = window.scrollY, d = y - st.lastY;
-      if (Math.abs(d) > 1) st.dir = d > 0 ? 1 : -1;
-      st.boost = Math.min(5, st.boost + Math.abs(d) * 0.05);
-      st.lastY = y;
-      wake();
-    }, { passive: true });
-    el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") st.hover = true; });
-    el.addEventListener("pointerleave", function () { st.hover = false; wake(); });
-  }
-
-  /* ---------- 3. Fyrir og eftir ---------- */
+  /* ---------- 2. Fyrir og eftir ---------- */
   function beforeAfter() {
     var work = doc.getElementById("verkefni");
     if (!work || !work.querySelector(".flip-grid")) return;
@@ -164,14 +97,30 @@
     var sec = doc.createElement("section");
     sec.className = "fp-ba-sec";
     sec.setAttribute("aria-labelledby", "fp-ba-title");
+    var CLIENTS = [
+      { id: "draumabilar", name: "Draumabílar", domain: "draumabilar.is", href: "/verkefni/draumabilar/",
+        before: "/assets/fp-ba-draum-fyrir.webp", after: "/assets/fp-ba-draum-eftir.webp",
+        altBefore: "Gamli vefur Draumabíla á draumabilar.is, eins og hann leit út áður en Wobo endurgerði hann (mynd úr Wayback Machine frá 22. september 2026)",
+        altAfter: "Núverandi vefur Draumabíla á draumabilar.is" },
+      { id: "thruman", name: "Þruman", domain: "thruman.is", href: "/verkefni/thruman/",
+        before: "/assets/fp-ba-thruman-fyrir.webp", after: "/assets/fp-ba-thruman-eftir.webp",
+        altBefore: "Gamli vefur Þrumunnar á thruman.is, eins og hann leit út áður en Wobo endurgerði hann (mynd úr Wayback Machine frá 11. apríl 2026)",
+        altAfter: "Núverandi vefur Þrumunnar á thruman.is" }
+    ];
+    var tabs = CLIENTS.length > 1
+      ? '<div class="fp-ba-tabs" role="tablist" aria-label="Veldu viðskiptavin">' + CLIENTS.map(function (c, i) {
+          return '<button type="button" role="tab" id="fp-ba-tab-' + c.id + '" aria-controls="fp-ba-panel" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + c.name + "</button>";
+        }).join("") + "</div>"
+      : "";
     sec.innerHTML =
-      '<div class="fp-ba-grid"><div class="fp-ba-copy"><h3 id="fp-ba-title">Draumabílar</h3>' +
-      '<p>Dragðu sleðann til hliðar og berðu saman venjulegt útlit Draumabíla og jólaútlitið.</p>' +
-      '<a class="text-link" href="/verkefni/draumabilar/">Skoða verkefni</a></div>' +
-      '<div class="fp-ba-wrap"><div class="fp-ba" tabindex="0" role="slider" aria-label="Fyrir og eftir sleði: venjulegt útlit og jólaútlit Draumabíla" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' +
-      '<picture><source media="(max-width: 700px)" srcset="/assets/fp-jol-mobile-aligned.webp"><img src="/assets/fp-jol-aligned.webp" alt="Forsíða Draumabíla með jólaútliti" width="1400" height="834" loading="lazy" decoding="async"></picture>' +
-      '<div class="fp-ba-before"><picture><source media="(max-width: 700px)" srcset="/assets/mobile-Draum27b.webp"><img src="/assets/hero-Draum27b.webp" alt="Forsíða Draumabíla með venjulegu útliti" width="1400" height="875" loading="lazy" decoding="async"></picture></div>' +
-      '<span class="fp-ba-label fp-ba-l">Venjulegt</span><span class="fp-ba-label fp-ba-r">Jólaútlit</span>' +
+      '<div class="fp-ba-grid"><div class="fp-ba-copy"><h3 id="fp-ba-title">Fyrir og eftir</h3>' +
+      '<p>Svona litu vefir viðskiptavina okkar út áður en við tókum við þeim. Dragðu sleðann til hliðar og berðu gamla vefinn saman við þann nýja.</p>' +
+      tabs +
+      '<a class="text-link fp-ba-link" href="' + CLIENTS[0].href + '">Skoða verkefnið ' + CLIENTS[0].name + "</a></div>" +
+      '<div class="fp-ba-wrap" id="fp-ba-panel"' + (tabs ? ' role="tabpanel" aria-labelledby="fp-ba-tab-' + CLIENTS[0].id + '"' : "") + '><div class="fp-ba" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' +
+      '<img class="fp-ba-after" src="' + CLIENTS[0].after + '" alt="" width="1440" height="900" loading="lazy" decoding="async">' +
+      '<div class="fp-ba-before"><img class="fp-ba-beforeimg" src="' + CLIENTS[0].before + '" alt="" width="1440" height="900" loading="lazy" decoding="async"></div>' +
+      '<span class="fp-ba-label fp-ba-l">Fyrir</span><span class="fp-ba-label fp-ba-r">Eftir</span>' +
       '<span class="fp-ba-handle" aria-hidden="true"><span></span></span>' +
       '</div></div></div>';
     work.insertAdjacentElement("afterend", sec);
@@ -215,6 +164,40 @@
       if (e.key === "End") { set(100); e.preventDefault(); }
     });
     set(50);
+    var cur = -1;
+    var imgAfter = ba.querySelector(".fp-ba-after"), imgBefore = ba.querySelector(".fp-ba-beforeimg");
+    var link = sec.querySelector(".fp-ba-link"), panel = sec.querySelector("#fp-ba-panel");
+    var tabEls = Array.prototype.slice.call(sec.querySelectorAll('[role="tab"]'));
+    function show(i) {
+      if (i === cur) return;
+      cur = i;
+      var c = CLIENTS[i];
+      imgAfter.src = c.after; imgAfter.alt = c.altAfter;
+      imgBefore.src = c.before; imgBefore.alt = c.altBefore;
+      ba.setAttribute("aria-label", "Fyrir og eftir sleði fyrir " + c.name + ": gamli vefurinn á " + c.domain + " og núverandi vefur");
+      link.href = c.href; link.textContent = "Skoða verkefnið " + c.name;
+      tabEls.forEach(function (t, k) {
+        t.setAttribute("aria-selected", String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+      });
+      if (tabEls[i]) panel.setAttribute("aria-labelledby", tabEls[i].id);
+      set(50);
+    }
+    tabEls.forEach(function (t, k) {
+      t.addEventListener("click", function () { show(k); });
+      t.addEventListener("keydown", function (e) {
+        var n = tabEls.length, to = -1;
+        if (e.key === "ArrowRight") to = (k + 1) % n;
+        else if (e.key === "ArrowLeft") to = (k + n - 1) % n;
+        else if (e.key === "Home") to = 0;
+        else if (e.key === "End") to = n - 1;
+        if (to < 0) return;
+        e.preventDefault(); show(to); tabEls[to].focus();
+      });
+    });
+    // Hlaða myndum hinna viðskiptavinanna fyrir fram svo skiptin séu hnökralaus.
+    CLIENTS.slice(1).forEach(function (c) { [c.before, c.after].forEach(function (u) { var im = new Image(); im.src = u; }); });
+    show(0);
     if (RM) return;
     // Ein stutt vísbending um að sleðinn hreyfist.
     new IntersectionObserver(function (es, ob) {
@@ -233,7 +216,7 @@
     }, { threshold: 0.6 }).observe(ba);
   }
 
-  /* ---------- 4. Segulmagnaðir hnappar ---------- */
+  /* ---------- 3. Segulmagnaðir hnappar ---------- */
   function magnet(btn) {
     if (btn.__fpMag) return;
     btn.__fpMag = 1;
@@ -295,7 +278,6 @@
     if (!isHome()) return;
     try { heroMark(); } catch (e) { root.classList.remove("fp-pre"); }
     try { heroTitle(); } catch (e) { root.classList.remove("fp-pre"); }
-    try { marquee(); } catch (e) {}
     try { beforeAfter(); } catch (e) {}
     try { magnets(); } catch (e) {}
   }

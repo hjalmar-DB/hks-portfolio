@@ -1,10 +1,10 @@
 /**
- * Forsíða: fjórar brellur úr /demo/effektar/ (aðeins á preview).
+ * Forsíða: brellur úr /demo/effektar/ (aðeins á preview): hero, fyrir og eftir, segulmagnaðir hnappar.
  * Frumskrár í content/frontpage/. Keyrir síðast í build og setur í index.html:
  *   - <script src="/assets/fp-pre.js"> í <head> (felur hero fyrir fyrstu teikningu)
  *   - <link rel="stylesheet" href="/assets/fp-fx.css">
  *   - <script src="/assets/fp-fx.js" defer> fyrir </body>
- * og afritar skrárnar og jólamyndirnar í assets/. Ef content/frontpage/ er ekki til
+ * og afritar skrárnar og fyrir/eftir-myndirnar í assets/. Ef content/frontpage/ er ekki til
  * er öllu fjarlægt aftur. Ekkert inline script. Forsíðan helst index, follow.
  *   node scripts/frontpage-fx.mjs
  */
@@ -18,12 +18,15 @@ const ASSETS = {
   "fp-pre.js": "fp-pre.js",
   "fp-fx.js": "fp-fx.js",
   "fp-fx.css": "fp-fx.css",
-  "jol-aligned.webp": "fp-jol-aligned.webp",
-  "jol-mobile-aligned.webp": "fp-jol-mobile-aligned.webp",
+  "ba-draum-fyrir.webp": "fp-ba-draum-fyrir.webp",
+  "ba-draum-eftir.webp": "fp-ba-draum-eftir.webp",
+  "ba-thruman-fyrir.webp": "fp-ba-thruman-fyrir.webp",
+  "ba-thruman-eftir.webp": "fp-ba-thruman-eftir.webp",
 };
 const PRE = '<script src="/assets/fp-pre.js"></script>';
 const CSS = '<link rel="stylesheet" href="/assets/fp-fx.css">';
 const JS = '<script src="/assets/fp-fx.js" defer></script>';
+const STALE = ["fp-jol-aligned.webp", "fp-jol-mobile-aligned.webp"];
 
 // Allar síður fá skrárnar, svo brellurnar komi líka þegar farið er aftur á forsíðuna
 // innan vefsins (React-leiðaval skiptir um síðu án nýrrar hleðslu). Á öðrum síðum gera þær ekkert.
@@ -65,5 +68,6 @@ if (!fs.existsSync(src)) {
     fs.writeFileSync(f, html);
   }
   for (const [from, to] of Object.entries(ASSETS)) fs.copyFileSync(path.join(src, from), path.join(root, "assets", to));
-  console.log("Forsíðubrellur: fjórar brellur settar á forsíðuna (" + files.length + " síður hlaða þeim).");
+  for (const f of STALE) fs.rmSync(path.join(root, "assets", f), { force: true });
+  console.log("Forsíðubrellur: brellur settar á forsíðuna (" + files.length + " síður hlaða þeim).");
 }
