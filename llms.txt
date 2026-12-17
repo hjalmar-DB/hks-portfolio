@@ -28,6 +28,7 @@ Wobo gefur ekki upp heimilisfang skrifstofu og birtir ekki símanúmer. Hægt er
 
 ## Blogg
 
+- [Lén og hýsing: það sem þú þarft að vita áður en vefurinn fer í loftið](https://wobo.is/blogg/len-og-hysing/): Lén og hýsing: munurinn á léni og hýsingu, .is eða .com, hvað .is-lén kostar hjá ISNIC, á hvers nafni lénið á að vera og netfang á eigin léni.
 - [Hvernig kemst fyrirtækið þitt á Google? Sjö skref](https://wobo.is/blogg/fyrirtaeki-a-google/): Svona kemst fyrirtækið þitt á Google: fyrirtækjaprófíll, Search Console, síðukort, titill og lýsing, umsagnir og hvað gervigreindin sér.
 - [Hvað er CRM-kerfi og þarf lítið fyrirtæki slíkt?](https://wobo.is/blogg/hvad-er-crm-kerfi/): Hvað er CRM-kerfi? Einföld útskýring fyrir lítil fyrirtæki, merki um að pósthólfið dugi ekki, HubSpot, Pipedrive eða sérsmíði, og hvernig þú byrjar.
 - [Hvernig velur þú bókunarkerfi? Noona, Calendly eða bókanir á eigin vef](https://wobo.is/blogg/hvernig-velja-bokunarkerfi/): Bókunarkerfi fyrir lítið fyrirtæki: Noona, Calendly, SimplyBook.me eða eigið form á vefnum. Kostir, gallar og spurningar sem gott er að spyrja áður en þú velur.
