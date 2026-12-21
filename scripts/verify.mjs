@@ -92,7 +92,7 @@ check(!fs.existsSync(path.join(root, "blogg", "hvad-fylgir-vefsidu")), "removed 
 const articleSource = parseFrontmatter(read("content/blogg/hvad-kostar-vefsida.md"), "hvad-kostar-vefsida.md");
 validatePost(articleSource.data, "hvad-kostar-vefsida.md");
 check(articleSource.data.draft === true, "cost article should be an unpublished draft");
-for (const file of ["content/blogg/stofna-vefverslun.md", "content/blogg/hvernig-velja-bokunarkerfi.md", "content/blogg/hvad-er-crm-kerfi.md", "content/blogg/fyrirtaeki-a-google.md", "content/blogg/len-og-hysing.md"]) {
+for (const file of ["content/blogg/stofna-vefverslun.md", "content/blogg/hvernig-velja-bokunarkerfi.md", "content/blogg/hvad-er-crm-kerfi.md", "content/blogg/fyrirtaeki-a-google.md", "content/blogg/len-og-hysing.md", "content/blogg/wordpress-wix-eda-sersmidi.md"]) {
   const source = parseFrontmatter(read(file), file);
   validatePost(source.data, file);
   check(source.data.draft !== true, `${file} is a draft`);
@@ -120,6 +120,7 @@ check(blog.includes("/blogg/hvernig-velja-bokunarkerfi/"), "booking article miss
 check(blog.includes("/blogg/hvad-er-crm-kerfi/"), "crm article missing from the blog index");
 check(blog.includes("/blogg/fyrirtaeki-a-google/"), "google article missing from the blog index");
 check(blog.includes("/blogg/len-og-hysing/"), "domain article missing from the blog index");
+check(blog.includes("/blogg/wordpress-wix-eda-sersmidi/"), "wordpress article missing from the blog index");
 check(!blog.includes("hvad-fylgir-vefsidu"), "removed slug leaked into the blog index");
 
 const article = read("blogg/hvad-kostar-vefsida/index.html");
@@ -168,6 +169,11 @@ checkPublishedArticle(
   "Lén og hýsing: það sem þú þarft að vita áður en vefurinn fer í loftið",
   "Lén og hýsing: munurinn á léni og hýsingu, .is eða .com, hvað .is-lén kostar hjá ISNIC, á hvers nafni lénið á að vera og netfang á eigin léni.",
 );
+checkPublishedArticle(
+  "wordpress-wix-eda-sersmidi",
+  "WordPress, Wix eða sérsmíðuð vefsíða: hvað hentar þínu fyrirtæki?",
+  "WordPress, Wix, Squarespace eða sérsmíðuð vefsíða? Heiðarlegur samanburður á hraða, viðhaldi, eignarhaldi og því hvort þú getur flutt vefinn annað seinna.",
+);
 
 const feed = read("blogg/feed.xml");
 check(feed.includes("<rss version=\"2.0\">"), "feed is not rss");
@@ -178,6 +184,7 @@ check(feed.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/"), "feed 
 check(feed.includes("https://wobo.is/blogg/hvad-er-crm-kerfi/"), "feed is missing the crm article");
 check(feed.includes("https://wobo.is/blogg/fyrirtaeki-a-google/"), "feed is missing the google article");
 check(feed.includes("https://wobo.is/blogg/len-og-hysing/"), "feed is missing the domain article");
+check(feed.includes("https://wobo.is/blogg/wordpress-wix-eda-sersmidi/"), "feed is missing the wordpress article");
 check(!feed.includes("hvad-fylgir-vefsidu"), "feed still lists the removed post");
 
 const sitemap = read("sitemap.xml");
@@ -201,7 +208,11 @@ check(
   sitemap.includes("https://wobo.is/blogg/len-og-hysing/</loc><lastmod>2026-12-17</lastmod>"),
   "sitemap is missing the domain article",
 );
-check(sitemap.includes("https://wobo.is/blogg/</loc><lastmod>2026-12-17</lastmod>"), "sitemap blog index lastmod is not the newest article");
+check(
+  sitemap.includes("https://wobo.is/blogg/wordpress-wix-eda-sersmidi/</loc><lastmod>2026-12-21</lastmod>"),
+  "sitemap is missing the wordpress article",
+);
+check(sitemap.includes("https://wobo.is/blogg/</loc><lastmod>2026-12-21</lastmod>"), "sitemap blog index lastmod is not the newest article");
 check(sitemap.includes("https://wobo.is/vefsidugerd/"), "sitemap lost an existing url");
 check(!sitemap.includes("hvad-fylgir-vefsidu"), "sitemap still lists the removed post");
 
@@ -214,6 +225,7 @@ for (const bit of [
   "https://wobo.is/blogg/hvad-er-crm-kerfi/",
   "https://wobo.is/blogg/fyrirtaeki-a-google/",
   "https://wobo.is/blogg/len-og-hysing/",
+  "https://wobo.is/blogg/wordpress-wix-eda-sersmidi/",
   "Bókunarkerfi",
   "Reykjavík",
 ]) {
@@ -268,7 +280,7 @@ check(encoded, "client blog payload missing");
 const blogState = encoded ? JSON.parse(decodeURIComponent(encoded[1])) : {};
 check(!blogState.indexHtml?.includes("Greinar koma brátt"), "client blog still shows the empty state");
 check(blogState.indexRobots === "index, follow", "client blog robots are not indexable");
-const publishedSlugs = ["stofna-vefverslun", "hvernig-velja-bokunarkerfi", "hvad-er-crm-kerfi", "fyrirtaeki-a-google", "len-og-hysing"];
+const publishedSlugs = ["stofna-vefverslun", "hvernig-velja-bokunarkerfi", "hvad-er-crm-kerfi", "fyrirtaeki-a-google", "len-og-hysing", "wordpress-wix-eda-sersmidi"];
 check(
   Array.isArray(blogState.posts) &&
     blogState.posts.length === publishedSlugs.length &&
@@ -341,6 +353,7 @@ check(blogRes.text.includes("/blogg/hvernig-velja-bokunarkerfi/"), "/blogg/ is m
 check(blogRes.text.includes("/blogg/hvad-er-crm-kerfi/"), "/blogg/ is missing the crm article");
 check(blogRes.text.includes("/blogg/fyrirtaeki-a-google/"), "/blogg/ is missing the google article");
 check(blogRes.text.includes("/blogg/len-og-hysing/"), "/blogg/ is missing the domain article");
+check(blogRes.text.includes("/blogg/wordpress-wix-eda-sersmidi/"), "/blogg/ is missing the wordpress article");
 check(!blogRes.text.includes("noindex"), "/blogg/ response is noindex");
 
 const articleRes = await get("/blogg/hvad-kostar-vefsida/");
@@ -354,6 +367,7 @@ for (const [slug, title] of [
   ["hvad-er-crm-kerfi", "Hvað er CRM-kerfi"],
   ["fyrirtaeki-a-google", "Hvernig kemst fyrirtækið þitt á Google"],
   ["len-og-hysing", "Lén og hýsing"],
+  ["wordpress-wix-eda-sersmidi", "WordPress, Wix eða sérsmíðuð vefsíða"],
 ]) {
   const res = await get(`/blogg/${slug}/`);
   check(res.response.status === 200, `${slug} was not served`);
@@ -372,6 +386,7 @@ check(feedRes.text.includes("https://wobo.is/blogg/hvernig-velja-bokunarkerfi/")
 check(feedRes.text.includes("https://wobo.is/blogg/hvad-er-crm-kerfi/"), "served feed is missing the crm article");
 check(feedRes.text.includes("https://wobo.is/blogg/fyrirtaeki-a-google/"), "served feed is missing the google article");
 check(feedRes.text.includes("https://wobo.is/blogg/len-og-hysing/"), "served feed is missing the domain article");
+check(feedRes.text.includes("https://wobo.is/blogg/wordpress-wix-eda-sersmidi/"), "served feed is missing the wordpress article");
 
 // ---- Fréttir (news) ----
 {
